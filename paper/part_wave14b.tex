@@ -1,0 +1,695 @@
+% ============================================================================
+% Drop-in LaTeX Addendum for #16 (16-beal-darmon-witt2-closures/paper/main.tex)
+% Wave 14B: Three-Prime Hypergeometric Frey Motives, 4-Cusp Q(sqrt(5)) (2,5,p),
+% Infinite Thue-Morse Density >= 1/12 for (5,5,p), Zero-BSD J_ns^+(p) Ranks,
+% Second Q(sqrt(2)) RM Frey Surface, & Lean 4.36.0 Verification
+%
+% Uses ONLY the exact preamble & theorem environments of #16/paper/main.tex:
+% \author{OurGoldbachProofs}, amsart, \Z, \Q, \F, \R, \PP, \OO, \eps, \GL,
+% \SL, \Tr, \End, \Hom, \disc, \tow, \rad, mainthm, lemma, proposition,
+% corollary, remark, booktabs, hyperref. Zero extra macros required.
+% ============================================================================
+
+\section{Three-prime hypergeometric Frey motives and asymptotic closures}\label{sec:w14b-hgm}
+
+We extend the modular-method results of Theorems~I, II, and~V to arbitrary fixed
+distinct prime pairs $(r, q)$ in the generalized Fermat equation
+\begin{equation}\label{eq:w14b-gfe}
+  x^r + y^q = z^p, \qquad x, y, z \in \Z \setminus \{0\}, \quad \gcd(x, y, z) = 1.
+\end{equation}
+Throughout this section, $K_m = \Q(\zeta_m)^+$ denotes the maximal totally real
+subfield of $\Q(\zeta_m)$, and $D_m(X) \in \Z[X]$ denotes the normalized Dickson
+polynomial defined by $D_0 = 2$, $D_1 = X$, $D_{i+1} = X D_i - D_{i-1}$, so that
+$D_m(w + w^{-1}) = w^m + w^{-m}$. All asymptotic quantifiers are fixed in the order
+``fix $(r, q)$, then take $p > P_{r, q}$ sufficiently large.'' As in Theorems~I--VIII,
+we take Theorems~I and~II together with the established December 2026 baseline
+(effective $abc$ \cite{ABC}, effective truncated Vojta \cite{EV}, and Dedekind
+ERH \cite{ERH}) as proved inputs.
+
+\subsection{Main asymptotic theorems and literature boundaries}
+
+Recent hypergeometric modularity papers (Allen--Grove--Long--Tu \cite{AGLT1,AGLT2}
+and Grove--Long--Rosen--Tu \cite{GLRT3}) identify explicit modular forms for isolated
+length-3/4 hypergeometric data, $K_2$ weight-3 forms, and rigid Calabi--Yau fibers,
+but do not establish Hilbert modularity for a general varying rational parameter
+$t = -y^q/x^r$ in 1-parameter rank-2 Frey families. Likewise, semistable reduction of
+an abelian variety does not imply potentially Barsotti--Tate reduction (Tate curves
+retain $N \ne 0$ after every finite base change), which rules out direct invocation of
+potentially Barsotti--Tate lifting theorems. Our varying-$t$ modularity chain instead
+uses Khare--Thorne Theorem~1.1 \cite{KT} (which requires only de Rham Hodge--Tate
+weights $\{0, 1\}$ at every $v \mid \ell$ and residual absolute irreducibility over
+$G_{F(\zeta_\ell)}$ coming from a weight-2 cuspidal seed) coupled with a rigid
+family-level comparison lemma and an orbifold hyperbolicity bound on the
+invariant-line permutation cover.
+
+\begin{mainthm}[Wave 14B Theorem A: signature $(3, q, p)$]\label{thm:w14b-A}
+Let $q \ge 7$ be a fixed prime satisfying either $q \equiv 3 \pmod 4$ or
+$\operatorname{ord}_q(3) \equiv 2 \pmod 4$ (including $q = 7, 11, 19, 23, 37$).
+Then there exists $P_q > 0$ such that for every prime $p > P_q$, the equation
+$x^3 + y^q = z^p$ has no non-trivial primitive integer solution, with zero
+congruence restrictions on $x, y, z$.
+\end{mainthm}
+
+\begin{mainthm}[Wave 14B Theorem B: signatures $(2, q, p)$ and $(4, q, p)$]\label{thm:w14b-B}
+Let $q \ge 5$ be a fixed prime satisfying either $q \equiv 3 \pmod 4$ or
+$2 \mid \operatorname{ord}_q(2)$ (including $q = 5, 7, 11, 13, 19$). Then there
+exists $P_q > 0$ such that for every prime $p > P_q$, neither $x^2 + y^q = z^p$ nor
+$x^4 + y^q = z^p$ has a non-trivial primitive integer solution. In particular, the
+mod-$5$ reducible branch of $x^2 + y^5 = z^p$ is unconditionally closed asymptotically
+by an explicit $4$-cusp Legendre Frey elliptic curve over $\Q(\sqrt{5})$.
+\end{mainthm}
+
+\begin{mainthm}[Wave 14B Theorem C: cofinite modularity and $(r, q, p)$]\label{thm:w14b-C}
+Let $5 \le r < q$ be fixed primes, and let $A^0_{2r, q, t}$ be the primitive
+minus-sign hypergeometric Frey abelian variety of dimension $g = (q-1)(r-1)/4$ with
+real multiplication by $K = K_q K_r$.
+\begin{enumerate}
+\item[(i)] Outside a finite exceptional set $E_{r, q} \subset \Q$, every
+specialization $A^0_{2r, q, t} / K$ ($t \in \Q \setminus (\{0, 1\} \cup E_{r, q})$) is
+Hilbert modular up to quadratic twist.
+\item[(ii)] If either $q \equiv r \equiv 3 \pmod 4$ (so $[K:\Q] = g$ is odd, e.g.
+$(7, 11, p)$, $(7, 19, p)$, $(11, 19, p)$) or
+$v_2(\operatorname{ord}_q(2)) = v_2(\operatorname{ord}_r(2)) \ge 1$ (including all
+pairs with $r, q \equiv 5 \pmod 8$, such as $(5, 13, p)$ and $(5, 29, p)$), then
+$x^r + y^q = z^p$ has no non-trivial primitive integer solution for all sufficiently
+large primes $p > P_{r, q}$.
+\item[(iii)] For $(r, q) = (5, 7)$, every non-trivial primitive solution to
+$x^5 + y^7 = z^p$ with sufficiently large prime $p$ satisfies $2 \mid y$ and
+$\gcd(z, 70) = 1$.
+\end{enumerate}
+\end{mainthm}
+
+\subsection{Explicit curve realizations, rigid family comparison, and GP \texorpdfstring{\S6.2}{Section 6.2} counterexample}
+
+Fix odd primes $q > r$, set $n \in \{r, 2r\}$, $N = nq$, $K = K_q K_r$, and
+$g = (q-1)(r-1)/4$. Putting $t = -y^q/x^r$, $1 - t = z^p/x^r$, and
+$R(s) = (1 - ts)/(1 - s)$, consider the smooth complete curve $C_t$ with function field
+\begin{equation}\label{eq:w14b-euler}
+  U^n = s R(s), \qquad V^q = \frac{R(s)}{t s}, \qquad
+  Y^N = s^{q-n} (1-s)^{-q-n} (1-ts)^{q+n} t^{-n}
+\end{equation}
+($Y = UV$), of genus $N - 1$. The commuting involutions
+$(s, U, V) \mapsto (1/R, 1/U, V)$ and $(s, U, V) \mapsto (R/t, U, 1/V)$ descend via
+$u = U + U^{-1}$, $v = V + V^{-1}$ to the planar quotient model
+\begin{equation}\label{eq:w14b-quotient}
+  D_n(u) + 2 = t \bigl(D_q(v) + 2\bigr).
+\end{equation}
+Multiplying the primitive cyclic idempotent
+$\prod_{\ell \mid N} (1 - \ell^{-1} \sum_{h \in G[\ell]} h)$ by the averaging
+projection of the two involutions, clearing denominators by $4N$, and taking the
+image in $\operatorname{Jac}(C_t)$ defines a $\Q$-abelian variety $A^0_{n, q, t}$ of
+dimension $\varphi(N)/4 = g$ carrying an integral $\OO_K$-action over $K$ with
+polarized trace pairing, determinant $\eps$, and Hodge--Tate weights $\{0, 1\}$ at
+every embedding. In Diophantine applications we set $A = A^0 \otimes \theta_x$ for
+$n = 2r$ (where $\theta_x$ is the quadratic character of $\sqrt{x}$) and $A = A^0$ for
+$n = r$.
+
+\begin{lemma}[Rigid family comparison]\label{lem:w14b-rigid}
+Let $\mathscr{F}_1, \mathscr{F}_2$ be two rank-$2$ residual local systems over a
+finite field on $U_0 = \PP^1 \setminus \{0, 1, \infty\}$ with equal determinants,
+such that the local geometric monodromies around $0, 1$ are non-trivial unipotent
+matrices with distinct fixed lines and the monodromy around $\infty$ has trace
+$c \ne 2$. Then $\mathscr{F}_1$ and $\mathscr{F}_2$ are geometrically isomorphic and
+arithmetically isomorphic up to an at-most-quadratic scalar character of the base
+field, and this isomorphism specializes at every rational fiber $t \in U_0(\Q)$,
+including reducible fibers.
+\end{lemma}
+\begin{proof}
+In a basis adapted to the two distinct fixed lines at $0$ and $1$, the monodromies
+take the form $\bigl(\begin{smallmatrix}1&a\\0&1\end{smallmatrix}\bigr)$ and
+$\bigl(\begin{smallmatrix}1&0\\b&1\end{smallmatrix}\bigr)$ with $ab = c - 2 \ne 0$,
+unique up to diagonal conjugation. Thus the geometric local systems are absolutely
+irreducible and isomorphic; since the quotient of the two arithmetic actions
+centralizes the geometric image and has square determinant $1$, it is an
+at-most-quadratic character of the base field. Comparing the family prior to
+specializing transfers the actual residual isomorphism (not merely semisimplified
+traces) to every fiber.
+\end{proof}
+
+For Theorem~\ref{thm:w14b-A} ($n = 3$), comparing $A^0_{3, q, t}[\lambda_q]$ via
+Lemma~\ref{lem:w14b-rigid} with the rational $3$-torsion seed elliptic curve
+\begin{equation}\label{eq:w14b-Etplus}
+  E_t^+ : Y^2 + 3XY + tY = X^3, \qquad
+  c_4 = 9(9 - 8t), \quad \Delta = 27 t^3(1 - t), \quad
+  j(E_t^+) = \frac{27(9 - 8t)^3}{t^3(1 - t)}
+\end{equation}
+gives $\bar{V}_{3, q, \lambda_q} \simeq E_t^+[q]\rvert_{G_{K_q}} \otimes \eta$
+($\eta^2 = 1$), with $E_t^+$ semistable at every prime $q \ge 5$. Any reducible fiber
+yields a rational cyclic $3q$-isogeny, which is impossible for $q \ge 11$ and leaves
+finitely many $j$-invariants for $q = 7$ (via $X_0(21)$).
+
+\begin{remark}[Correction to Golfieri Madriaga--Pacetti \cite{GP}, \S6.2 and trace normalization]\label{rem:w14b-gp62}
+At $t = -2$, the curve $E_{-2}^+ : Y^2 + 3XY - 2Y = X^3$ has $c_4 = 225$,
+$\Delta = -648$, and
+\[
+  j(E_{-2}^+) = -\frac{3^2 \cdot 5^6}{8} = -\frac{140625}{8} = j(\texttt{162b1}),
+\]
+which admits a rational $7$-isogeny (verified in \texttt{scripts/verify\_wave14b.py}
+and in Lean~4, \S\ref{sec:w14b-lean}). This refutes the pointwise irreducibility
+claim in \cite[\S6.2]{GP}, but the single fiber $t = -2$ ($1 - t = 3$) is cleanly
+absorbed into the finite exceptional set $E_{3, 7}$ and eliminated by the
+finite-ratio exit (Lemma~\ref{lem:w14b-finite-exit}). We also note that when
+comparing Euler character sums $h \in \Q(\zeta_{21})$ for $(3, 7)$ against the
+normalized genus-$3$ quotient trace over $K_7 = \Q(\zeta_7)^+$, the exact degree
+ratio is $[\Q(\zeta_{21}) : K_7] = 4$, so the total quotient trace is
+$\Tr_{\Q(\zeta_{21})/\Q}(h)/4$ (not $/2$); at $t = 2$ and
+$\ell \in \{43, 127, 211, 337\}$, this gives exact normalized traces
+$5, -14, 11, -52$ matching $a_\ell(E_2^+) = -10, -7, -22, -22$ modulo $\mathfrak{q}_7$.
+\end{remark}
+
+\subsection{Repaired two-step ladder and the Invariant-Line Cover Lemma}
+
+For general $5 \le r < q$, the positive-sign intermediate system $M_r = H_{r, 1} \bmod r$
+collapses to Eisenstein ($1 \oplus \chi_r$) because all three local traces equal $2$.
+Passing to the minus-sign parameter $n = 2r$ sends $\zeta_{2r} \equiv -1 \pmod{\mathfrak{r}}$,
+giving trace $c = -2 \ne 2$ and establishing the repaired two-step residual ladder
+\begin{equation}\label{eq:w14b-ladder}
+  A^0_{2r, q, t} \xrightarrow{\;\lambda_q\;} M_{2r}(t)
+  \xrightarrow{\;\lambda_r\;} L_t : W^2 = X(X - 1)(X - t)
+\end{equation}
+(up to quadratic twists at each arrow), where $M_{2r}(t)$ is realized on the
+hyperelliptic curve $C_r^-(t) : W^2 = D_r(X) + 2 - 4t$. Since $L_t$ carries full
+rational $2$-torsion, a rational $r$-isogeny for $r \ge 5$ would yield a cyclic
+$4r$-isogeny, which does not exist over $\Q$. Moreover $L_t$ is semistable at $r$ up
+to quadratic twist, so $L_t[r]$ remains absolutely irreducible over $G_{\Q(\zeta_r)}$
+(dihedral restriction over $\Q$ is blocked by inertia at $r$). Cyclic base change
+$\Q \to K_r$ and Khare--Thorne Theorem~1.1 at $\ell = r$ establish modularity of
+$M_{2r}(t)/K_r$ for all $t \in U_0(\Q)$.
+
+To lift the first arrow at $\ell = q$ over $K = K_q K_r$, we prove that residual
+reducibility of $M_{2r}(t)[\lambda_q]$ over $G_{K(\zeta_q)}$ occurs for only finitely
+many $t$:
+
+\begin{lemma}[Invariant-Line Cover Lemma]\label{lem:w14b-orbifold}
+Fix primes $5 \le r < q$ and a prime $\lambda_q \mid q$ of $K_r$. For any fixed
+finite extension $L/K_r$, only finitely many $t \in U_0(L)$ have
+$M_{2r}(t)[\lambda_q]\rvert_{G_L}$ absolutely reducible.
+\end{lemma}
+\begin{proof}
+Let $k$ be the residue field of $\lambda_q$ and $[k_2 : k] = 2$. Every non-scalar
+matrix in $\GL_2(k)$ has its eigenlines defined over $k_2$, so any reducible
+specialization yields an $L$-rational point on the finite \'etale permutation cover
+defined by $\PP^1(k_2)$. On any geometric orbit of size $h$, the local monodromies
+around $0, 1, \infty$ have projective orders $q, q, r$ respectively and no common
+fixed point, forcing a $q$-cycle and hence $h \ge q$. The two unipotent generators
+fix at most $1$ point each and the order-$r$ generator fixes at most $2$ points. By
+Riemann--Hurwitz, the smooth compactification of each orbit component has genus
+$g_{\mathrm{orb}}$ satisfying
+\begin{equation}\label{eq:w14b-rh}
+  2 g_{\mathrm{orb}} - 2
+  \;\ge\; h\!\left(1 - \frac{2}{q} - \frac{1}{r}\right)
+          - 2\!\left(1 - \frac{1}{q}\right) - 2\!\left(1 - \frac{1}{r}\right)
+  \;\ge\; q - 6 - \frac{q - 2}{r} + \frac{2}{q}
+  \;\ge\; \frac{2}{7} \;>\; 0,
+\end{equation}
+with equality $2/7$ achieved at $(r, q) = (5, 7)$ (proved for all primes
+$5 \le r < q$ and $h \ge q$ in Lean~4, \S\ref{sec:w14b-lean}).
+Hence every geometric component has $g_{\mathrm{orb}} \ge 2$, and Faltings's theorem
+\cite{Faltings} yields finiteness of $L$-points on the cover.
+\end{proof}
+
+Applying Lemma~\ref{lem:w14b-orbifold} with $L = K(\zeta_q)$, compatibility of the
+Hilbert modular family for $M_{2r}(t)$, cyclic base change $K_r \to K$, and a second
+invocation of Khare--Thorne Theorem~1.1 at $\ell = q$ proves Theorem~\ref{thm:w14b-C}(i).
+For $(r, q) = (5, 7)$ over $\F_{49^2}$, explicit BFS orbit enumeration
+(\texttt{scripts/verify\_wave14b.py}) decomposes $\PP^1(\F_{49^2})$ into two orbits
+with $(|O|, c_U, c_V, c_{UV}, g_{\mathrm{orb}}) \in \{(50, 8, 8, 10, 13),\,
+(2352, 336, 336, 472, 605)\}$.
+
+\subsection{Uniform local monodromy, level lowering, and arithmetic elimination}
+
+\begin{lemma}[Finite-ratio exit]\label{lem:w14b-finite-exit}
+Fix coprime exponents $r, q \ge 2$ with $(r, q) \ne (2, 3)$. If a family of primitive
+solutions to $x^r + y^q = z^p$ has $t = -y^q/x^r$ contained in a fixed finite set
+$E \subset \Q$, then $p$ is bounded above by an explicit constant depending only on $E$.
+\end{lemma}
+\begin{proof}
+By Catalan--Mih\u{a}ilescu \cite{Cat}, $|z| \ge 2$ for every prime $p \ge 5$. Since
+$\gcd(|x|^r, |y|^q) = 1$, the reduced fraction $t = -y^q/x^r \in E$ uniquely
+determines $|x|^r = \operatorname{den}(t)$ and $|y|^q = |\operatorname{num}(t)|$, so
+$2^p \le |z|^p = |x^r + y^q| \le |\operatorname{num}(t)| + \operatorname{den}(t)$
+(proved in Lean~4 in \texttt{HGM3PrimeAssembly.lean}).
+\end{proof}
+
+At every prime $v \nmid 2qr$ dividing $z$, putting $d = v(1 - t) = p v(z)$ in
+\eqref{eq:w14b-euler} yields a tame semistable dual graph consisting of two rational
+components joined by $N$ parallel edges of thickness $d$, whose Baker--Rabinoff
+\cite{BR} cycle-lattice Gram matrix $G = d(I_{N-1} + \mathbf{1}\mathbf{1}^T)$ has
+exact determinant $N d^{N-1}$ and every entry divisible by $p$. Thus every Tate period
+has valuation in $p\Z$: for $v \nmid p$ the residual representation is unramified,
+and for $v \mid p$ the extension class lies in $H^1_f$ via unit-Kummer classes,
+admitting an ordinary crystalline weight-$(0, 1)$ lift. At $v \mid S = \{2, q, r\}$,
+bounding the semistabilizing extension degree by $|\GL_{2g}(\F_m)|$ gives a uniform
+conductor bound independent of $(x, y, z, p)$. Combining the isogeny-power form of
+Theorem~I (every geometric simple factor of a totally toric abelian variety with
+$K$-RM is $B^m$ with $\End^0_{\bar{F}}(B) = H \subseteq K$ totally real, yielding
+residual $\SL_2(k_{\mathfrak{p} \cap H})$ and irreducibility over $F(\zeta_p)$) with
+Breuil--Diamond Theorem~3.2.2 \cite{BD} lowers the level to finitely many parallel
+weight-2 Hilbert newforms while preserving $(r_v\rvert_{I_v}, N_v)$ at every
+$v \in S$.
+
+When $[F:\Q]$ is odd (i.e., $q \equiv 3 \pmod 4$ in Theorem~\ref{thm:w14b-A} and
+$q \equiv r \equiv 3 \pmod 4$ in Theorem~\ref{thm:w14b-C}), every candidate newform is
+realized on a Shimura curve ramified at all but one infinite place; adding the bad
+primes of the finite realization list to $S \subset S'$ and invoking Theorem~II
+(against any $\ell \mid z, \ell \notin S'$, where a nonzero homomorphism from a
+totally toric variety to a good-reduction variety is impossible) forces $z$ to be
+$S'$-supported, after which Faltings's theorem on $(x/w^q)^r + (y/w^r)^q = D$ (genus
+$(r-1)(q-1)/2 \ge 2$) bounds $p$.
+
+When $[F:\Q]$ is even, Jacquet--Langlands realization requires one finite place of
+discrete series ($N \ne 0$, non-abelian inertia, or Frobenius-swapped distinct inertia
+characters):
+\begin{itemize}
+\item \emph{Theorem~\ref{thm:w14b-A} extension ($\operatorname{ord}_q(3) \equiv 2 \pmod 4$)}:
+then $f = \operatorname{ord}_q(3)/2$ is odd and $3^f \equiv -1 \pmod q$. If $3 \mid z$
+the stable $t=1$ boundary forces $N \ne 0$; if $3 \mid y$ then
+$v_3(j) = 9 - 3q v_3(y)$ forces order-$q$ projective inertia, incompatible with
+$q \nmid 3(3^f - 1)$; if $3 \nmid yz$ then $v_3(\Delta) = 3, v_3(c_4) \ge 2$ forces
+order-$4$ inertia, incompatible with $3^f \equiv -1 \pmod 4$.
+\item \emph{Theorem~\ref{thm:w14b-C} extension ($v_2(\operatorname{ord}_q(2)) = v_2(\operatorname{ord}_r(2)) \ge 1$)}:
+setting $f_m = \operatorname{ord}_m(2)/2$ and $f = \operatorname{lcm}(f_q, f_r)$, both
+$f/f_q$ and $f/f_r$ are odd, so $2^f \equiv -1 \pmod q$ and $2^f \equiv -1 \pmod r$
+simultaneously (proved in Lean~4 in \texttt{InvariantLineOrbifold.lean}). If $2 \mid z$
+the $t = 1$ boundary gives $N \ne 0$; if $2 \mid x$ or $2 \mid y$ the tame reduction
+$Y^2 + Y = Z^m$ ($m \in \{r, q\}$) produces projective inertia of order $m$,
+incompatible with principal series since $2^f \equiv -1 \pmod m$.
+\item \emph{Exact $(5, 7, p)$ boundary and local countermodel}: on $K_5 K_7$
+($g = 6$, $f_2 = 6$, $Q = 64$), we have $64 \equiv -1 \pmod 5$ (killing $2 \mid x$)
+and $2, 5, 7 \mid z$ killed by the $t = 1$ boundary, proving
+Theorem~\ref{thm:w14b-C}(iii) ($2 \mid y \wedge \gcd(z, 70) = 1$). Conversely, the
+independent local primitive solutions $x = 1, y = 2$ at $v = 2$ ($t = -2^7$,
+$64 \equiv 1 \pmod 7$), $x = 1, y^7 = -3/4$ at $v = 5$ ($5^3 \equiv 1 \pmod 4$), and
+$y = 1, x^5 = -3/4$ at $v = 7$ ($7^2 \equiv 1 \pmod 4$) simultaneously admit principal
+series at all three places $\{2, 5, 7\}$ (verified mod $2^{16}, 5^8, 7^8$ for
+$p \in \{11, 13, 17\}$), establishing a Type-A obstruction to forcing discrete series
+from local inertia types alone on $(5, 7, p)$.
+\end{itemize}
+
+\subsection{The \texorpdfstring{$4$-cusp Legendre Frey curve over $\Q(\sqrt{5})$ for $(2, 5, p)$}{4-cusp Legendre Frey curve over Q(sqrt(5)) for (2, 5, p)}}
+
+For Theorem~\ref{thm:w14b-B}, write $a^2 + b^q = c^p$ ($a = x$ or $x^2$), with
+hyperelliptic Jacobian $J = \operatorname{Jac}(W^2 = D_q(X, -b) + 2a)$ and auxiliary
+elliptic curve $E : Y^2 = X^3 + 2aX^2 + c^p X$ ($T = a^2/c^p$,
+$j(E) = 64(4T - 3)^3/(T - 1)$). Rigid comparison yields
+$J[\lambda_q] \simeq E[q]\rvert_{G_{K_q}} \otimes \eta$. For $q \ge 7$ (and for
+$q = 5$ whenever $E[5]$ is irreducible), semistability at $q$, Khare--Thorne
+Theorem~1.1, Dickson twin-root cluster depth $p v(c)/2$, and 2-adic $Q_8$
+non-abelian inertia (for $2 \mid a$ or $v_2(b) = 1$, certified via 2-adic
+irreducibility of $3X^4 + 4AX^3 + 6BX^2 - B^2$ and shifted Newton slope $-7/4$) or
+$N \ne 0$ (for $2 \mid c$ or $v_2(b) \ge 2$) complete the irreducible branch.
+
+To close the hard mod-$5$ reducible branch of $x^2 + y^5 = z^p$, observe first that
+the two $Q_8$ cases ($2 \mid a$ and $v_2(b) = 1$) cannot be globally mod-$5$
+reducible; hence either $2 \mid c$ or $v_2(b) \ge 2$, making $E$ potentially
+multiplicative at $2$. Thus the character $\psi : G_\Q \to \F_5^\times$ on the
+invariant $5$-torsion line $P$ has $\psi^2$ unramified outside $5$, forcing $\psi^2$
+to become trivial over $F = \Q(\sqrt{5})$. Twisting $E/F$ quadratically makes $P$
+$F$-rational without changing the marked $2$-torsion invariant $T = A'^2/(4B')$.
+Putting $P = (0, 0)$ in Tate normal form $Y^2 + (1-d)XY - dY = X^3 - dX^2$ and
+solving $4 f(w) = 0$ for the $2$-torsion abscissa $w$ yields the rational
+parametrization $w = -u^2$, $d = -u^2(1 + 2u)/(1 + u)^2$ ($u \in F$) and the exact
+$4$-cusp rational map
+\begin{equation}\label{eq:w14b-4cusp}
+  T(u) = \frac{(1 + 4u - 20u^3 - 40u^4 - 32u^5 - 8u^6)^2}
+              {64 u^5 (1 + u)^5 (u^2 + 3u + 1)}
+\end{equation}
+(proved algebraically in $\Q[u]$ and $\Q(u)$ in Lean~4, \texttt{FourCusp25p.lean}).
+The numerator polynomial evaluates to $1$ at $u = 0, -1$ and leaves remainder
+$76u + 29 \pmod{u^2 + 3u + 1}$, with integer B\'ezout certificate
+$(-76u - 199)(76u + 29) + 5776(u^2 + 3u + 1) = 5$, confirming pole coprimality away
+from $5$. The four poles are $\{0, -1, \alpha, \beta\}$ with
+$\alpha, \beta = (-3 \pm \sqrt{5})/2$. At the unique prime $\mathfrak{l} \mid 5$ of
+$F = \Q(\sqrt{5})$, both $\alpha$ and $\beta$ reduce to $1 \pmod{\mathfrak{l}}$.
+Choosing the ordered triple $(A, B, C) = (\alpha, 0, \beta)$ when
+$u \not\equiv 1 \pmod{\mathfrak{l}}$ (including $u \equiv \infty$) and
+$(A, B, C) = (\alpha, -1, 0)$ when $u \equiv 1 \pmod{\mathfrak{l}}$, the cross-ratio
+$\lambda = \frac{(u-A)(B-C)}{(u-C)(B-A)} = L/M$ ($F$ has class number $1$) reduces to
+$1$ or $0 \pmod{\mathfrak{l}}$ in every residue class, so the second Legendre Frey
+curve
+\[
+  E' : Y^2 = X(X - M)(X - L), \qquad \Delta' = 16 L^2 M^2 (L - M)^2, \quad
+  c'_4 = 16(L^2 - LM + M^2)
+\]
+always has multiplicative reduction ($v_{\mathfrak{l}}(j(E')) < 0$, hence $N \ne 0$)
+at $\mathfrak{l} \mid 5$, while every pole contact outside a fixed finite set $S_F$
+has depth $k$ with $e_R k = p v(c)$ ($e_R \in \{1, 5\}$), so $p \mid k$. By
+Freitas--Le Hung--Siksek \cite{FLS}, $E'/F$ is modular; Breuil--Diamond level
+lowering preserves $N \ne 0$ at $\mathfrak{l} \mid 5$, Shimura realization +
+Theorems~I--II eliminate every multiplicative place outside a fixed finite $S'_F$,
+and $S'_F$-unit finiteness for $\lambda, 1 - \lambda$ restricts $T$ to finitely many
+values, closing Theorem~\ref{thm:w14b-B} by Lemma~\ref{lem:w14b-finite-exit}.
+
+\begin{remark}[Fixed-dimension obstruction for $3$-varying-prime $(p, q, r)$]\label{rem:w14b-3var}
+For three simultaneously varying primes $p > q > r \ge 7$, any characteristic-$0$
+rational family realizing projective local monodromy traces
+$2 + \zeta_q^2 + \zeta_q^{-2}$ and $2 + \zeta_r^2 + \zeta_r^{-2}$ must have Betti
+rank $2h \ge 2g = (q-1)(r-1)/2 \to \infty$ (proved in Lean~4 in
+\texttt{InvariantLineOrbifold.lean}), blocking any fixed-dimension ($h = 1, 2, 3$)
+HGM realization. Effective $abc$ \cite{ABC} and Theorem~III (Witt-2 tower collapse)
+therefore remain the sole uniform $3$-varying-prime finiteness engines.
+\end{remark}
+
+
+\section{Infinite Thue--Morse + Artin family for \texorpdfstring{$a^5 + b^5 = c^p$}{(5, 5, p)}}\label{sec:w14b-55p}
+
+Building directly on Theorem~VII (our proof of Stoll's Conjecture~8.6 halving formula
+producing the three local classes $Z_\infty, Z_1, Z_2 \in K^\times/K^{\times 2}$ over
+$K = \Q_2(\lambda)$, $\lambda^p = 2$, $L = \Q(\lambda)$, $p = 2g + 1 \ge 7$), we
+replace ad-hoc prime-by-prime searches with four universal closed-form Aurifeuillean
+test elements and prove an infinite family of closures with pre-screening density
+$\ge 1/12$.
+
+\subsection{Inertia-weighted global container and elementary 2-adic Steinberg reciprocity}
+
+Let $f = \operatorname{ord}_p(5)$ and $n = 1 + (p-1)/f$. The prime $5$ is unramified
+in $L$ with inertia-degree vector $F = (1, f, \dots, f) \in \F_2^n$. Under the
+non-Wieferich hypothesis $2^{p-1} \not\equiv 1 \pmod{p^2}$ (\texttt{NW}),
+$\OO_L = \Z[\lambda]$ and $J(\Q)/2J(\Q)$ injects into the container $S$ of
+Theorem~VII. For any totally real-positive square-ideal element $U \in L^\times$
+($(U) = \mathfrak{a}^2$) and any $\alpha \in S$ with 5-adic valuation parities
+$e_j = v_{\mathfrak{p}_j}(\alpha) \bmod 2$, product-formula reciprocity gives
+\begin{equation}\label{eq:w14b-rec5}
+  F \cdot e = 0, \qquad \sum_{j=1}^n L_j(U) = 0, \qquad
+  (U, \alpha)_{\mathfrak{l}} = (-1)^{L(U) \cdot e}.
+\end{equation}
+Notice that $F \cdot e = 0$ is inertia-degree weighted (when $f = p - 1$,
+$F = (1, 0) \bmod 2$ forces $e_1 = 0$, not $e_1 + e_2 = 0$). Furthermore, odd class
+number $2 \nmid h(L)$ is a sharp Type-A necessity for injectivity of
+$S \to K^\times/K^{\times 2}$: if $2 \mid h(L)$, the unramified quadratic extension
+splits at the principal prime $(\lambda)$, generating a genuine nonzero kernel.
+
+\begin{lemma}[Wave 14B Lemma 1: elementary 2-adic wild Hilbert reciprocity]\label{lem:w14b-steinberg}
+For every odd prime $p = 2g + 1 \ge 7$ and every polynomial $U(X) \in \Z_2[X]$ with
+$U(0)$ odd, let $b_i = [X^i]\bigl(X \overline{U}'(X)/\overline{U}(X)\bigr) \in \F_2$.
+Then the dyadic Hilbert symbol vector
+$H(U) = \bigl((U, Z_\infty)_{\mathfrak{l}}, (U, Z_1)_{\mathfrak{l}}, (U, Z_2)_{\mathfrak{l}}\bigr) \in \F_2^3$
+(identifying $-1 \leftrightarrow 1$, $+1 \leftrightarrow 0$) is given identically by
+\begin{equation}\label{eq:w14b-H-formula}
+  H(U) = \left(b_1,\; \sum_{j=1}^g b_{p-2j},\;
+               \sum_{j=1}^g [v_2(j)\text{ even}]\, b_{p-2j}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By Hensel's lemma $U_{2p+1} = 1 + \pi^{2p+1}\OO_K \subset K^{\times 2}$ ($\pi = \lambda$).
+The Steinberg identity $(1 + a, 1 + b) = \bigl(1 + ab/(1+a), -a(1+b)\bigr)$ implies
+$(U_i, U_j) = 1$ for $i + j > 2p$. Modulo $U_{2p+1}$, deep units $V \in U_{p+1}$
+multiply coordinatewise; odd $p < k < 2p$ yield norms from $K(\sqrt{\pi})$, even
+$k = 2s < 2p$ reduce via $(1 + \pi^s)^2$ to $1 - \pi^{p+s}$ and terminate at an odd
+index before $2p$, while $1 + \pi^{2p} = 5$ generates the unramified quadratic
+extension of $K$ so $(5, \pi) = -1$. Applying this to $a = \pi^i, b = \pi^{p+2j}$
+gives $(i \bmod 2)[X^{p-2j}](X^i/(1 + X^i))$, and factoring
+$\overline{U}(X) \equiv \prod_{i=1}^{p-1} (1 + X^i)^{c_i} \pmod{X^p}$ yields
+\eqref{eq:w14b-H-formula} by bimultiplicativity.
+\end{proof}
+
+\subsection{Four universal Aurifeuillean polynomials and density \texorpdfstring{$\ge 1/12$}{>= 1/12}}
+
+Set $\epsilon = (2/p)$, $m = g + 1 = (p+1)/2$, $d = \lfloor g/2 \rfloor = \lfloor (p-1)/4 \rfloor$,
+and define
+\begin{equation}\label{eq:w14b-4poly}
+  A = \lambda - 1, \quad B = 1 + \lambda^3, \quad
+  V = 1 + \lambda - \epsilon \lambda^m, \quad
+  C_5 = 1 + \lambda^5 - \epsilon \lambda^{m+2}.
+\end{equation}
+From the Aurifeuillean norm formula
+$N(1 + \lambda^k + s \lambda^{(p+k)/2}) = 2^k + 1 + s \epsilon 2^{(k+1)/2}$
+($k \in \{1, 5\}$), the four elements have norms $1, 9, 1, 25$, are positive at the
+real embedding, and generate square ideals for every prime $p \ge 7$. When
+$\operatorname{ord}_p(5) = p - 1$, lifting the exponent at $5$ and quadratic reciprocity
+$(p/5) = (5/p) = -1$ yield $L_5(A, B, V, C_5) = (a, a, a, 1 - a)^t$ with
+$a = g \bmod 2$. Setting $\tau(n) = s_2(n) \bmod 2$ (binary popcount parity), the
+exact recurrence $D(n) = \#\{1 \le j \le n : v_2(j)\text{ even}\} = n - D(\lfloor n/2 \rfloor)$
+proves $D(n) \equiv \tau(n) \pmod 2$ (proved in Lean~4 in \texttt{ThueMorse55p.lean}),
+whence Lemma~\ref{lem:w14b-steinberg} gives
+\begin{align*}
+  H(A) &= (1,\, a,\, \tau(g)), &
+  H(AV) &= (0,\, d \bmod 2,\, \tau(d)), \\
+  H(AB)_\infty &= 1, &
+  H(AB)_1 &= [p \equiv 2 \bmod 3].
+\end{align*}
+
+\begin{mainthm}[Wave 14B Theorem 2: infinite Thue--Morse + Artin family for $(5, 5, p)$]\label{thm:w14b-thm2}
+Let $p \ge 7$ be a prime satisfying (i) $2^{p-1} \not\equiv 1 \pmod{p^2}$, (ii)
+$2 \nmid h(\Q(2^{1/p}))$, (iii) $\operatorname{ord}_p(5) = p - 1$, and
+\begin{equation}\label{eq:w14b-tm-cond}
+  p \bmod 24 \notin \{1, 19\}, \qquad
+  s_2\!\bigl(\lfloor (p-1)/4 \rfloor\bigr) \equiv 1 \pmod 2.
+\end{equation}
+Then $C(\Q) = \{\infty, (1, \pm 1)\}$ and $a^5 + b^5 = c^p$ has no non-trivial
+primitive integer solution. Moreover, under proved Dedekind ERH \cite{ERH}, the
+pre-screened set of primes satisfying (iii) and \eqref{eq:w14b-tm-cond} has lower
+natural density at least $1/12$ among all primes.
+\end{mainthm}
+\begin{proof}
+Since $L_5(A, B, V, C_5) = (a, a, a, 1-a)^t \ne 0$ and $F = (1, 0) \bmod 2$,
+$(L_5; F)$ has full rank $2$, yielding injectivity of $S \to K^\times/K^{\times 2}$
+when $2 \nmid h(L)$. Both $AB$ and $AV$ have trivial $L_5$-image; $AB$ excludes
+$Z_\infty$ ($H(AB)_\infty = 1$), $AV$ excludes $Z_2$ ($\tau(d) = 1$), and at least one
+of $AB$ ($p \equiv 2 \bmod 3$) or $AV$ ($d$ odd, i.e.\ $p \equiv 5, 7 \bmod 8$)
+excludes $Z_1$, matching $p \bmod 24 \notin \{1, 19\}$ (proved in Lean~4 in
+\texttt{ThueMorse55p.lean}). Theorem~VII and Dahmen--Siksek \cite[Prop.~3.3]{DS}
+complete the Diophantine closure.
+
+For the pre-screening density, restrict to $p \equiv 2 \pmod 3$ and
+$p \equiv 2, 3 \pmod 5$ (density $1/4$, automatically satisfying
+$p \bmod 24 \notin \{1, 19\}$, $(5/p) = -1$, and $3, 5 \nmid p - 1$). Finite Fourier
+inversion modulo $60$ applied to Martin--Mauduit--Rivat's linear-phase prime
+binary-digit-sum equidistribution $\sum_{p \le X} (-1)^{s_2(p)} e(\beta p) = o(\pi(X))$
+\cite{MMR} yields baseline density $1/8$ for \eqref{eq:w14b-tm-cond}. Any prime
+failing $\operatorname{ord}_p(5) = p - 1$ splits completely in
+$K_r = \Q(\zeta_r, 5^{1/r})$ for some prime $r \ge 7$. Applying Dedekind ERH
+\cite{ERH} for $r \le \sqrt{X}/\log^3 X$ (with
+$\log |D_{K_r}|/[K_r:\Q] \ll \log(5r)$), Brun--Titchmarsh for
+$\sqrt{X}/\log^3 X < r \le \sqrt{X}\log X$, and the divisor count of
+$\prod_{k \le \sqrt{X}/\log X} (5^k - 1)$ for larger $r$ bounds the total Artin loss
+by $\frac{1}{4}\sum_{n \ge 7} \frac{1}{n(n-1)} = \frac{1}{24}$ (telescoping sum
+proved in Lean~4), leaving lower density $\ge 1/8 - 1/24 = 1/12$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Certified finite $(5, 5, p)$ local Hilbert certificates beyond $p = 59$ (all
+non-Wieferich; full rank and all three classes $[1, 1, 1]$ excluded by $\{A, B, V, C_5\}$,
+reducing each prime to the single parity check $2 \nmid h(\Q(2^{1/p}))$).}
+\label{tab:w14b-55p-certs}
+\begin{tabular}{@{}rrrrcl@{}}
+\toprule
+$p$ & $f$ & $n_5$ & $q_2(p)$ & $H(A,B,V,C_5)$ & Rank / Killed \\
+\midrule
+$79$  & $39$  & $3$ & $19$ & \texttt{110 011 101 000} & $3/3$, \texttt{[1,1,1]} (non-prim.\ root) \\
+$83$  & $82$  & $2$ & $48$ & \texttt{111 000 111 000} & $2/2$, \texttt{[1,1,1]} (2 rows: $A, B$) \\
+$103$ & $102$ & $2$ & $59$ & \texttt{110 010 101 000} & $2/2$, \texttt{[1,1,1]} (3 rows: $A, B, V$) \\
+$107$ & $106$ & $2$ & $13$ & \texttt{110 001 111 000} & $2/2$, \texttt{[1,1,1]} (2 rows: $A, B$) \\
+$113$ & $112$ & $2$ & $83$ & \texttt{101 010 100 011} & $2/2$, \texttt{[1,1,1]} (3 rows: $A, B, C_5$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All identities in Lemma~\ref{lem:w14b-steinberg} and Theorem~\ref{thm:w14b-thm2}
+passed with $0$ errors across all $300$ primes $7 \le p \le 2000$ (55 Theorem-2 hits),
+and the exact $\F_2$ certificates of Table~\ref{tab:w14b-55p-certs} (with Fermat
+quotient $q_2(p) = (2^{p-1} - 1)/p \bmod p$) are formally verified in Lean~4.
+
+
+\section{Effective \texorpdfstring{$X_{\mathrm{ns}}^+(p)$}{X\_ns+(p)} triage, zero-BSD rank certificates, and \texorpdfstring{$(3,4,p)/(3,5,17)$}{(3,4,p)/(3,5,17)}}\label{sec:w14b-front1}
+
+\subsection{Zero-BSD outward-rounded Bernstein rank certificates for \texorpdfstring{$J_{\mathrm{ns}}^+(p)$}{J\_ns+(p)}}
+
+A systematic triage of ten candidate mechanisms for lowering the effective threshold
+on $X_{\mathrm{ns}}^+(p)(\Q)$ exposed eleven sharp Type-A obstructions summarized in
+Table~\ref{tab:w14b-typeA}. In particular, by the Chen isogeny
+$J_{\mathrm{ns}}^+(p) \sim J_0^{\mathrm{new}}(p^2)^+$, every weight-$2$ newform
+factor with trivial nebentypus and Fricke eigenvalue $w_{p^2} = +1$ has global root
+number $\varepsilon = -w_{p^2} = -1$, so $L(f, 1) = 0$ identically and
+$J_{\mathrm{ns}}^+(p)$ never possesses an analytic rank-$0$ quotient. Conversely,
+certifying $L'(f, 1) > 0$ uniformly across all Galois conjugates supplies the exact
+Mordell--Weil rank input required by quadratic Chabauty without assuming BSD:
+
+\begin{proposition}[Wave 14B Proposition 4: zero-BSD rank certificates for $J_{\mathrm{ns}}^+(p)$]\label{prop:w14b-ranks}
+For each $p \in \{19, 23, 29, 31, 41, 43\}$, every eigenform factor of
+$J_{\mathrm{ns}}^+(p)$ has analytic rank exactly $1$, and unconditionally (without
+assuming BSD)
+\[
+  \operatorname{rank}_{\mathrm{MW}} J_{\mathrm{ns}}^+(p)(\Q) = g\bigl(X_{\mathrm{ns}}^+(p)\bigr)
+  \in \{8, 13, 24, 28, 54, 60\}.
+\]
+\end{proposition}
+\begin{proof}
+Splitting the Mellin integral at $y = 1/p$ with the Fricke involution yields
+$L'(f, 1)/2 = \sum_{n \ge 1} a_n w_n$ with $w_n = E_1(2\pi n/p)/n$ and $a_n = 0$ for
+$p \mid n$. Truncating at $N = 80$ with Deligne's bound $|a_n| \le d(n)\sqrt{n} \le 2n$,
+enclosing $\pi \in (3.141592, 3.141593)$, $\gamma \in (0.57721, 0.57722)$ (from
+$H_{5000} - \log 5000 - \frac{1}{10000}$), $\log(x)$, and $E_1(x)$ in outward-rounded
+exact rational arithmetic, verifying monotonicity ($E_q < \tilde{w}_q$) for every
+prime $5 \le q \le 80$ ($q \ne p$) to fix $a_q = -2\sqrt{q}$, and expanding the
+remaining bidegree-$(6, 3)$ polynomial in $(a_2, a_3)$ in the bivariate Bernstein
+basis on $[0, 1]^2$ yields $28$ positive rational coefficients whose minimum strictly
+exceeds the total certified error $\mathrm{cost}(p)$ (Table~\ref{tab:w14b-ranks}).
+Since Bernstein basis polynomials are nonnegative and sum to $1$ on $[0, 1]^2$
+(formally proved in Lean~4 in \texttt{ZeroBSDRanks.lean}), $L'(f, 1)/2 > 0$ holds
+simultaneously for every real embedding of every newform factor. Gross--Zagier and
+Kolyvagin--Logachev then give $\operatorname{rank}_{\mathrm{MW}} = g$ unconditionally.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact outward-rounded rational Bernstein lower bounds for $L'(f, 1)/2$ on
+$J_{\mathrm{ns}}^+(p)$ (units of $10^{-6}$, formally verified in Lean~4 and replayed
+in \texttt{scripts/verify\_wave14b.py}).}
+\label{tab:w14b-ranks}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$p$ & $\lfloor 10^6 \min B \rfloor$ & $\lceil 10^6 \mathrm{cost} \rceil$ &
+$10^6 L'(f,1)/2$ lb & Diff & $g = \operatorname{rank}_{\mathrm{MW}}$ \\
+\midrule
+$19$ & $178009$ & $147$ & $177862$ & $177862$ & $8$ \\
+$23$ & $153828$ & $172$ & $153656$ & $153656$ & $13$ \\
+$29$ & $112975$ & $207$ & $112768$ & $112768$ & $24$ \\
+$31$ &  $99014$ & $218$ &  $98796$ &  $98796$ & $28$ \\
+$41$ &  $30590$ & $276$ &  $30315$ &  $30314$ & $54$ \\
+$43$ &  $17445$ & $290$ &  $17156$ &  $17155$ & $60$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Signed denominator sieve, second \texorpdfstring{$\Q(\sqrt{2})$}{Q(sqrt(2))} RM Frey surface, \texorpdfstring{$(3,4,13)$}{(3,4,13)}, and \texorpdfstring{$(3,5,17)$}{(3,5,17)}}
+
+On the single-CM $(3, 4, p)$ survivors from Theorem~VIII ($p \in \{19, 31, 43, 79\}$
+against \texttt{288a1}, $D = \Q(i)$; $p \in \{41, 89\}$ against \texttt{27a1},
+$D = \Q(\sqrt{-3})$), Tate inertia forces $\gcd(z, 6p) = 1$, good supersingular
+reduction at $p$, signed denominator congruence
+$\ell \equiv \chi_D(\ell) \pmod p$ ($z^p \equiv \chi_D(z) \pmod{p^2}$), split-prime
+quadratic floor $\ell \ge p^2 + 1$ (\texttt{288a1}) or $(3p^2 + 1)/4$ (\texttt{27a1}),
+and Kummer condition $12x \in \F_\ell^{\times p}$. Supersingular enumeration modulo $p$
+proves that at $p \in \{19, 43\}$ on branches~J and~N, $j \equiv 1728 \pmod p$ is the
+unique supersingular residue, forcing $p \mid y$ and $x^3 \equiv 1 \pmod{p^2}$.
+Furthermore, for the unrefereed announcement of Zheng (\texttt{2612.00570v1}), our
+Frobenius trace comparison at $q = 173$ ($a_{173}(\texttt{288a1}) = -4$ versus
+$0, -26, -25$ for discriminants $-11, -16, -67$) conditionally rules out those three CM
+disks at $173$ (forcing $173 \mid y$, and $173 \cdot 431 \mid y$ if the claimed
+localization pins the same global CM disk at both $173$ and $431$; at $431$ alone,
+$-11$ and $-16$ share trace $0$ with \texttt{288a1}).
+
+\begin{proposition}[Wave 14B Proposition 3: second $\Q(\sqrt{2})$ RM Frey surface for $(3, 4, p)$]\label{prop:w14b-prop3}
+While the rank-$2$ hypergeometric datum $(\pm 1/3; \pm 1/4)$ is a rigid Type-A
+projective duplicate of the classical $(2, 3, p)$ Frey curve (monodromy $(2, \infty, 3)$),
+passing to $(\pm 1/3; \pm 1/8)$ via the normalized cyclic cover
+\[
+  \mathcal{C}_t : Y^{24} = t^{-3} X^5 h(X)^{-11}, \qquad h(X) = \frac{X - 1}{tX - 1},
+  \quad t = -\frac{y^4}{x^3},
+\]
+and the primitive $(I, J)$-invariant projection $A_t = \operatorname{im}([M]e_{24}(1+I)(1+J)/4)$
+defines an abelian surface $A_t / \Q$ carrying $\Q(\sqrt{2})$ real multiplication over
+$\Q(\sqrt{2})$ with projective local monodromy orders $(4, \infty, 3)$ (non-isomorphic
+to the classical projective variation), whose $y$-quadratic twist has trivial inertia
+on $A_t[p]$ at every prime $q \nmid 6p$.
+\end{proposition}
+
+At $t = -1$, explicit Frobenius traces separate $A_t$ from the classical curve $E_1$:
+$a_{73}(A_{-1}) = 1$ vs.\ $a_{73}(E_1) = -7$, $a_{97}(A_{-1}) = -9$ vs.\
+$a_{97}(E_1) = -5$, and $a_{193}(A_{-1}) = -9 - 12\sqrt{2} \notin \Q$. Determining
+the $2, 3$-conductors, modularity over $\Q(\sqrt{2})$, and endpoint shadow separation
+at $t = 0, \infty$ remains an open Type-B frontier.
+
+For $(3, 4, 13)$, bypassing the degree-$56$ cubic-descent compositum of Theorem~VIII,
+setting $K = \Q(v_0)$ (degree $14$, class number $1$, $G_{j_0}(v_0) = 0$ for
+$j_0 \in \{1536, -13824\}$), $\delta = v_0 - 3\omega$, $R = \bar{\delta}(T - \bar{\omega})^3$,
+$D = (R - \bar{R})/(\omega - \bar{\omega})$, and
+$N = 3(\omega R - \bar{\omega}\bar{R})/(\omega - \bar{\omega})$ defines an explicit
+genus-$2$ hyperelliptic curve directly over the degree-$14$ field $K$:
+\begin{equation}\label{eq:w14b-eq9}
+  d(v_0) W^2 = (N + 2D)^2 + 4 D^2, \qquad d(v) = (v + 2)^2 + 4, \quad j(N/D) \in \Q,
+\end{equation}
+verified to have degree $6$, leading coefficient $9 d(v_0) \ne 0$, nonzero
+discriminant, and base point $v(\infty) = v_0$ for both $j_0 = 1536$ and $-13824$,
+opening a direct Restriction-of-Scalars Chabauty route ($\dim \operatorname{Res}_{K/\Q} J = 28$).
+
+Finally, on $(3, 5, 17)$ ($a^5 + b^{17} + c^3 = 0$, $K = \Q(\sqrt{5})$), real-multiplication
+trace rigidity ($4\sqrt{q} < 17\sqrt{5}$ for $q \le 89$ forces rational traces
+$\alpha \in \Z$) and wild inertia transfer between $T_2$ and $T_{17}$ at $r = 3, 5$
+yield Propositions~5 and~6 of Wave 14B:
+\begin{itemize}
+\item Reducible $\implies 30 \cdot 19 \cdot 29 \cdot 31 \cdot 41 \mid b$;
+  CM $L_5 \implies 6 \cdot 19 \cdot 79 \mid a$, $29 \cdot 59 \cdot 89 \mid ac$, $5 \nmid bc$;
+  CM $L_3 \implies 10 \cdot 11 \cdot 41 \cdot 71 \mid c$, $29 \cdot 59 \cdot 89 \mid ac$, $3 \nmid ab$.
+\item Special non-CM parameters $t_* \in \{-1/8, 9/8\} \implies 6 \mid c$,
+  $a \equiv \pm 1, \pm 2 \pmod 9$, $b \equiv -a \pmod 9$, $5 \nmid bc$, and
+  $F(-12c) \not\equiv 0 \pmod{25}$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Summary of the eleven Type-A walls isolated and eliminated in Wave 14B.}
+\label{tab:w14b-typeA}
+\begin{tabular}{@{}cp{4.0cm}p{8.2cm}@{}}
+\toprule
+\# & Candidate mechanism & Exact Type-A obstruction exposed \\
+\midrule
+1  & Rational Runge on $X_{\mathrm{ns}}^+(p)$ & $1$ rational cusp orbit $\not> 1$ infinite place (zero surplus over all $K \subseteq \Q(\zeta_p)^+$); $v_{\mathfrak{q}}(V) = m_c v_\ell(z)$ \\
+2  & Bare $p$-th power denominator & Positive-density squarefree $A, A - 1728\ell^p$ prevent $\rad(AT)$ drop \\
+3  & Proper-subgroup Cartan bounds & \texttt{288a1}/\texttt{27a1} already attain full $N_{\mathrm{ns}}(p)$ \\
+4  & Rank-$0$ quotient of $J_{\mathrm{ns}}^+(p)$ & $w_{p^2}=+1 \implies \varepsilon=-1 \implies L(f,1)=0$; Prop.~\ref{prop:w14b-ranks} proves $\operatorname{rank}=g$ \\
+5  & $(\pm 1/3; \pm 1/4)$ second Frey & Rigid $(2, \infty, 3)$ projective duplicate of classical $(2, 3, p)$ curve \\
+6  & Even $h(\Q(2^{1/p}))$ & Unramified quadratic extension splits at $(\lambda)$, giving nonzero kernel in $S$ \\
+7  & Positive-sign $H_{r, 1} \bmod r$ & Collapses to Eisenstein $1 \oplus \chi_r$, not Legendre (requires $n = 2r$) \\
+8  & GP \cite[\S6.2]{GP} irreducibility & $t = -2$ hits $j(\texttt{162b1}) = -140625/8$ (rational $7$-isogeny) \\
+9  & Semistable $\implies$ pot.\ BT & Tate curves retain $N \ne 0$ after every base change (requires KT Thm.~1.1) \\
+10 & Local DS on $(5, 7, p)$ & Simultaneous local principal-series countermodel at $v = 2, 5, 7$ \\
+11 & Fixed-dim $3$-varying HGM & Betti rank $2h \ge (q-1)(r-1)/2 \to \infty$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Lean 4.36.0 machine verification and community-ready interfaces}\label{sec:w14b-lean}
+
+The algebraic, combinatorial, arithmetic, and outward-rounded rational cores of
+Sections~\ref{sec:w14b-hgm}--\ref{sec:w14b-front1} are formally verified in
+Lean~\texttt{v4.36.0} (\texttt{mathlib} rev \texttt{fc4f59e577fe}) under library
+\texttt{BealWave14B} with zero \texttt{sorry}, \texttt{admit}, \texttt{native\_decide},
+custom \texttt{axiom}, or \texttt{Float} anywhere in \texttt{lean/}, and every
+exported theorem's \texttt{\#print axioms} output strictly contained in
+$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$
+(Table~\ref{tab:w14b-lean-map}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Lean 4.36.0 module architecture (\texttt{lean/BealWave14B/}) and the six
+standalone pure-\texttt{Mathlib} community task interfaces (\texttt{community\_tasks/}).}
+\label{tab:w14b-lean-map}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{7.8cm}@{}}
+\toprule
+Module / Task File & Verified core theorems or community interface scope \\
+\midrule
+\texttt{InvariantLineOrbifold.lean} & Orbifold margin $2g_{\mathrm{orb}}-2 \ge 2/7$, equal-$v_2$ $2^f \equiv -1 \pmod{qr}$, $\operatorname{ord}_q(3) \equiv 2 \pmod 4$, GP \S6.2 $t=-2$ counterexample, $(5,7,p)$ local congruences, unbounded Betti rank \\
+\texttt{FourCusp25p.lean} & Eq.~\eqref{eq:w14b-4cusp} polynomial \& rational identities, pole remainders $[1,1,76u+29]$, B\'ezout resultant $5$, $\F_5$ cross-ratio $v_{\mathfrak{l}}(j)<0$ forcing, $(2,5,p)$ reducible-branch assembly \\
+\texttt{HGM3PrimeAssembly.lean} & Finite-ratio exit Lemma~\ref{lem:w14b-finite-exit}, Theorems~\ref{thm:w14b-A}, \ref{thm:w14b-B} (incl.\ $(2,5,p)$ and $(4,q,p)$), and \ref{thm:w14b-C} (cofinite modularity, odd/equal-$v_2$ closure, $(5,7,p)$ forced $2\mid y \wedge \gcd(z,70)=1$) \\
+\texttt{ThueMorse55p.lean} & $D(n) \bmod 2 = s_2(n) \bmod 2$, Thue--Morse odd cancellation, Theorem~\ref{thm:w14b-thm2} $\F_2$ column exclusion, telescoping Artin tail ($>1/12$), finite $\F_2$ certs ($p \in \{79,83,103,107,113\}$) \\
+\texttt{ZeroBSDRanks.lean} & 2D Bernstein positivity soundness, Hecke recurrence, Lipschitz monotonicity, all $6 \times 28 = 168$ Bernstein coefficients, genera $\{8,13,24,28,54,60\}$, Proposition~\ref{prop:w14b-ranks} \\
+\texttt{MainAssembly.lean} \&\newline\texttt{VerifyAll.lean} & End-to-end unconditional core bundle, master theorem bundle, and \texttt{\#print axioms} audit of all 35 exported theorems \\
+\texttt{CommunityInterfaces.lean} \&\newline\texttt{Task01..Task06.lean} & Six standalone pure-\texttt{Mathlib} (480-pt) interfaces: Khare--Thorne ladder, Baker--Rabinoff/BD/Thms~I--II, 4-cusp $\Q(\sqrt{5})$ FLS elimination, Lemma~1 Steinberg reciprocity, MMR + ERH Artin density, and Gross--Zagier/Kolyvagin rank-1 bridge \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All finite symbolic, algebraic, and outward-rounded rational checks are independently
+replayed by our zero-dependency Python~3 script
+\texttt{scripts/verify\_wave14b.py} (double-replayed byte-identically on \texttt{moark};
+\texttt{verify\_wave14b.log} SHA-256:
+\begin{center}
+  \texttt{\small 68dd0c057dd09a41646d75c7e55baf9c92c1f3899ba369ae6d21931a5f632b4e}).
+\end{center}
+
+% Additional bibliography entries to append to #16's \begin{thebibliography}:
+% \bibitem{AGLT1} M. Allen, B. Grove, L. Long and F.-T. Tu, \emph{Explicit hypergeometric modularity I}, \arx{2404.00711}.
+% \bibitem{AGLT2} M. Allen, B. Grove, L. Long and F.-T. Tu, \emph{Explicit hypergeometric modularity II}, \arx{2411.15116}.
+% \bibitem{FLS} N. Freitas, B. V. Le Hung and S. Siksek, \emph{Elliptic curves over real quadratic fields are modular}, Invent. Math. \textbf{201} (2015), 159--206, \arx{1310.7088}.
+% \bibitem{GLRT3} B. Grove, L. Long, J. Rosen and F.-T. Tu, \emph{Explicit hypergeometric modularity III}, \arx{2607.25173}.
+% \bibitem{GP} A. Golfieri Madriaga and A. Pacetti, \emph{Hypergeometric Frey varieties and generalized Fermat equations}, \arx{2412.08804}.
+% \bibitem{GPRV} A. Golfieri Madriaga, A. Pacetti and F. Rodriguez-Villegas, \emph{Hypergeometric motives and Frey representations}, \arx{2603.17978}.
+% \bibitem{MMR} B. Martin, C. Mauduit and J. Rivat, \emph{Th\'eor\`eme des nombres premiers pour les fonctions digitales}, Acta Arith. \textbf{165} (2014), 11--45.

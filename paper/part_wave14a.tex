@@ -1,0 +1,1185 @@
+\section{Carry interpolation and the length-two Witt tower}
+
+Write $U_1+U_2=U_3$, where $U_i=A_i^{e_i}$, $A_i\ge1$, $e_i\ge2$,
+$(U_1,U_2)=1$ and $\sum_i1/e_i<1$. Put $H=\log U_3$ and
+$\tow_0(x)=x$, $\tow_{j+1}(x)=2^{\tow_j(x)}$. The ranges of
+Theorem D of \href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{Effective $abc$ (ABC)}
+are $\mathcal I_j=[2^{2^j},2^{2^{j+1}})$ for $j\ge0$.
+The following refinement of Theorem III concerns pure powers.
+In each row we count the union of occupied ranges over all admissible
+signatures in that row.
+
+\begin{mainthm}[Tower collapse]
+With the row parameters specified below, $H<(900X+3\log X)e^{399X}$.
+The entries in the last two columns are strict upper bounds.
+\[
+\begin{array}{clcc}
+\toprule
+ M&\text{Additional condition}&U_3&\#\{\mathcal I_j\text{ occupied}\}\\
+\midrule
+42&\text{none}&\tow_4(331)&\tow_3(331)\\
+12&\min e_i\ge3&\tow_4(320)&\tow_3(320)\\
+1&\min e_i\ge K_1=2^{P_1}&\tow_3(556)&\tow_2(557)\\
+\bottomrule
+\end{array}
+\]
+In the last row one has more precisely $U_3<\tow_2(576X_1+1)$.
+\end{mainthm}
+
+\subsection{Interpolation at a prescribed point}
+Use Witt coordinates $X=(x,\xi)$ and $Y=(y,\upsilon)$ of weights
+$1,p$ over a field of odd characteristic $p$. Set
+\[
+ z=x+y,\quad c(x,y)=\frac{x^p+y^p-(x+y)^p}{p}\pmod p,\quad
+ W=y^p\xi-x^p\upsilon ,
+\]
+dividing over $\Z$ first. For integers $d_i\ge2$ put
+$(A,B',C)=(p-\lceil p/d_i\rceil)_{i=1}^3$,
+$D=A+B'+C-2p$ and $r=\lfloor D/2\rfloor$.
+
+\begin{lemma}[Carry interpolation]
+If $D\ge2$, the following system of weight $3p-r$ and positive-slot
+degree at most $R_0=1$ has no geometric base point over
+$\PP^1\setminus\{0,-1,\infty\}$:
+\[
+ F=x^{p-A}y^{p-B'}z^{p-C}(x^Ay^{B'}a+bW),\qquad
+ x^Ay^{B'}a\equiv y^pc(x,y)b\pmod {z^C}.
+\]
+Here $a,b$ are binary forms of degrees $C-r,D-r$. In coordinates
+$(X,Y),(Y,X),(X+Y,Y)$ respectively, each monomial has first-variable
+exponents $(\iota,I)$ satisfying $\iota+p(1-1/d_i)I\ge p$.
+\end{lemma}
+\begin{proof}
+Allow degrees $C-s',D-s'$ for $s'=r,r+1$. On $y=1$ use $t=x+1$
+and $u=p-A$. The congruence reads $a\equiv bh\bmod t^C$, where
+\[
+ h=c(t-1,1)(t-1)^{-A}
+ \equiv(-1)^A(1-t)^u\sum_{j=1}^{C-1}t^j/j .
+\]
+Indeed $(-1)^{p-j}\binom pj/p\equiv1/j$ and $(1-t)^p=1-t^p$.
+For $u<n<C$ we obtain the Cauchy--beta identity
+\[
+ h_n=(-1)^A\sum_{i=0}^u\frac{(-1)^i\binom ui}{n-i}
+     =\frac{(-1)^{A+u}u!}{\prod_{i=0}^u(n-i)} .
+\]
+After clearing denominators the polynomials agree at $0,\ldots,u$
+and have degree at most $u$.
+
+The first $C-s'+1$ equations solve for $a$. For the remaining
+$m=s'-1$ use the first $m$ coefficients of $b$, available since
+$2s'\le D+2$. The minor has entries $h_{n-j}$ for $C-m\le n<C$,
+$0\le j<m$. If $m>0$, then $n-j\ge C-D+1>u$.
+Multiplying row $n$ by $\prod_{i=0}^{u+m-1}(n-i)/((-1)^{A+u}u!)$
+gives evaluations of
+\[
+ P_j(n)=\prod_{i=0}^{j-1}(n-i)\prod_{i=j+u+1}^{u+m-1}(n-i).
+\]
+All row factors are units. At $0,\ldots,m-1$ the matrix is triangular
+with nonzero diagonal since $u+m-1<p$. Thus these polynomials form a
+basis in degrees $<m$, and evaluation at our $m$ distinct nodes is
+invertible. Including the empty minor, the rank is $C$ and the kernel
+has dimension $D+2-2s'$.
+
+Over the algebraic closure, pairs vanishing at a given point with
+$xyz\ne0$ are exactly its linear factor times the second kernel, since
+the factor is prime to $z$. The dimension drops by two, so evaluation
+of the first kernel onto the two fibres is surjective. Prescribing
+$(1,0)$ in local frames works even when $c=\xi=\upsilon=0$.
+Some member of an $\F_p$-basis therefore works at the point.
+In direction one the $\xi$ term contains $x^{p-A}$ and all other
+terms contain $x^p$. Interchange the variables for direction two.
+For $Z=X+Y$, substitute $W=y^pZ_1-z^p\upsilon-y^pc$.
+The congruence supplies $z^p$ in the constant term and the $Z_1$
+term has $z^{p-C}$. This proves all three inequalities.
+\end{proof}
+
+Thus one can omit \texttt{aux:elimination} altogether in the
+pure-power application of
+\href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{Effective Vojta and Strong Bombieri--Lang (EV)}.
+Even in the former kernel with $(T_0,R_0,h)=(60000,20000,20040)$
+one may use $F^l(xyz)^{(h-l)p}x^{lr-120p}$ with $l=10081$ whenever
+$r/p\ge1/84-3/p$ and $p$ is sufficiently large. Its weight is $T_0p$
+and its three contacts are at least $hp$. The open set here excludes
+the entire reduction fibres of the marks.
+
+\subsection{Encoding and the two Taylor blocks}
+We prove the tower theorem. Put $w_i=\log U_i/H$, with $w_1\le w_2$,
+and take $K=2^P$ from the certificate below. We work by contradiction
+above the asserted threshold, so $H>K^{100}$. Write
+\[
+ g=49/(100M),\quad \zeta=1/(50M),\quad
+ \rho=\begin{cases}1/(10M)&M>1,\\9/20&M=1,\end{cases}
+ \qquad C_*=1+4\rho .
+\]
+Write $G_i=A_i^{j_i}$, $d_i=\lfloor e_i/j_i\rfloor$,
+$Y_i=A_i^{e_i-j_id_i}$ and $a_i=G_i^{d_i}Y_i$.
+Labels need only satisfy $a_1+a_2=a_3$.
+
+For $M>1$, ordering the signatures gives $\sum1/e_i\le1-1/M$
+(the extremal triples are $(2,3,7)$ and $(3,3,4)$).
+Take $E=4096M$, $j_i=\lceil e_i/E\rceil$. Then $d_i\le E$,
+$d_i\ge E/2$ if $e_i>E$, and $\log Y_i\le w_iH/E$.
+Expand each of the six integers in independent digits with common
+variable radix $\lceil e^{H/K}\rceil$, all variables of weight one.
+With $k_i=\deg_\omega a_i$ and $f=f_{\rm lab}$ the variable count,
+\[
+ \sum1/d_i\le1-1/M+6/E,\quad k_i\le Kw_i+E+1,\quad
+ f\le7+K(\sum1/d_i+3/E)\le K .
+\]
+The unit digits ensure polynomial coprimality over every field.
+
+For $M=1$ take $D_i=\max(1024,\lceil Kw_i\rceil)$ and
+$j_i=\lfloor e_i/D_i\rfloor$. Now $D_i\le K\le e_i$, whence
+$D_i\le d_i<2D_i$. Use precisely the six variables $G_i,Y_i$,
+giving each pair weight $\omega_i=D_i/d_i$. Thus $f_{\rm lab}=6$ and
+\[
+ \tfrac12<\omega_i\le1,\quad
+ \log Y_i\le\log G_i\le w_iH/d_i\le\omega_i H/K,\qquad
+ k_i=(d_i+1)\omega_i\le Kw_i+1025 .
+\]
+Only ordinary row degrees and archimedean sizes use these weights.
+In both cases $r/p\ge(1-\sum1/d_i)/2-3/p\ge g$ for large $p$.
+
+Put $T=\lceil H\rceil$, $J=\lfloor\rho T\rfloor$, $j_*=\lfloor J/2\rfloor$,
+$k_{\max}=\max k_i$. Use the blocks $I_a=\{1,2\},I_b=\{3\}$ with
+\[
+\begin{gathered}
+ \mu_a=k_1+(2-g)k_{\max},\qquad \mu_b=(3-g)k_{\max},\\
+ b_1=d_1T,\quad b_2=d_2T,\quad b_3=\lfloor(d_3-(d_3+1)\rho)T\rfloor,\\
+ h_\nu=\prod_{i\in I_\nu}G_i^{(b_i-2J)_+},\qquad
+ L_\nu=\lceil\mu_\nu T\rceil+J-\deg_\omega h_\nu .
+\end{gathered}
+\]
+At label $z$ block $\nu$ has entries
+$[u^R]h_\nu(z+u)(z+u)^I$ for $\deg_\omega t^I\le L_\nu$,
+$|R|\le J$, extended by zero on the other rows. Restrict the target
+to $|R|\le j_*$. Here and below $p$ may avoid any fixed finite set.
+
+For clarity we verify the jet hypotheses of EV, \S4. Choose $F$
+nonzero at the target. In the first block substitute the Witt
+polynomials $a_1(Z),a_2(Z)$ in $F^T$. In the third direction expand
+$F^T$ in $(a_3+\delta,a_2)$, retaining $\delta$-weight at most
+$\rho Tp$, then put $\delta=a_1+a_2-a_3$. The two expressions agree
+on the required jets at every label by the Witt translation rule
+of ABC, \S\S2--4. Their weighted degrees are at most $\mu_\nu Tp$,
+since the first argument has partial weight at least $Tp$ in block
+$a$. By the length-two multiplication law and the contact inequalities
+they contain $\prod_{i\in I_\nu}G_i(U)^{b_i}$, $U=Z_0^p$.
+Indeed a positive slot of $G^dY$ contains $G_0^{p(d-1)}$,
+and a shift of weight $l$ costs at most $(d+1)l/p$ in the exponent
+over $U$ by the shifted divisibility lemma of ABC. The two factors
+in block $a$ are coprime. Hence $L_\nu\ge J$, and translation on
+monomials of degree at most $J$ gives full column rank at the target.
+
+After removing these factors reduce bottom exponents modulo $p$
+and restore the factors in $Q(U)$. Each term is $m(Z)Q(U)$ with
+$\deg m\le Tp+f(p-1)$ by the positive-slot bound. Replace $Q$ by
+\[
+ \sum_{|I|\le2J}([v^I]Q(t+v))(U-t)^I .
+\]
+On product jets $U-t=\xi_0^p-u$ in centred coordinates, so this
+retains both truncations. Each coefficient retains $h_\nu(t)$.
+The weight removed by coefficient extraction pays for the powers
+of $t$, and $f\le\rho T$ gives Witt weight at most $(1+3\rho)Tp$.
+Multiply by the truncated quotient of $u^\alpha$ by the common
+target unit jet, $|\alpha|\le j_*$. Translating back adds at most
+$J$ in ordinary weight and $\rho Tp$ in Witt weight. Extracting
+$t^I$ after division by $h_\nu$ gives the desired left inverse on
+the target and annihilates the full block differences at the other
+labels. This costs at most $C_*Tp$ and requires no elimination.
+
+Writing $r_s,d_s$ for matrix dimensions, ordinary degrees are at most
+$8KT$ and $j_*\ge\rho T/3$, so
+\[
+ r_s\le2(8KT+1)^f,\quad \log r_s\le H,\qquad
+ r_s/d_s\le2\prod_{j=1}^f(8KT+j)/(j_*+j)\le2(48K/\rho)^f .
+\]
+At infinity translation costs $\omega_j H/K+\log3$ per variable
+factor. With $\Delta=E+1$ or $1025$ the total rounding and coefficient
+error in units $TH$ is bounded by
+\[
+ (3\Delta+2)/K+
+ (3E\log(K+1)+8K\log3)/H+3/T<1/(1000M),
+\]
+omitting the $E$ term for monomials. Use block $a$ at infinity,
+at cost $w_1+2-g$ plus this error. At a finite place choose the
+block containing the unique divisible $G_i$, retaining exponent
+$(b_i-3J)_+$. Since $1-w_2\le\log2/H$, the net saving is bounded below by
+\[
+ g-\frac1{1000M}-
+ \begin{cases}3/E+(9/2)\rho&M>1,\\
+ 3/K+(1+10/1024)\rho&M=1
+ \end{cases}>\zeta .
+\]
+Here the coefficient of $\rho$ bounds
+$(d_3+1)\log G_3/H+3\sum\log G_i/H$, and the rounding budget
+absorbs $\log2/H$.
+
+\subsection{The numerical certificate}
+We give the four-point parameters to specify exactly which estimates
+of EV, \S\S4--5, are used. Write $e$ for the geometric gap in the
+following formulas, using $\exp$ for exponentiation. Set
+\[
+\begin{gathered}
+ r_0=17/16,\quad C_s=90\cdot16\cdot96/(\sqrt{r_0}-1),\quad
+ \gamma=1/(40000C_*),\quad a=\rho\gamma/4,\\
+ \beta=a/16,\quad C_{\rm dim}=(32/a)^4,\quad
+ \kappa=10000/\beta,\quad\lambda=1/1024,\\
+ j=\min\{i\ge0:\lambda r_0^i\ge\kappa+1\},\quad v=r_0^j,\quad
+ G=2v,\quad c_0=\beta\lambda/10000,\\
+ t=c_0/(100(1005+v)),\quad l_A=\sqrt{1+t^2},\quad l_M=\sqrt{G^2+t^2},\\
+ s_A=1.01+G,\quad e=(l_A-1+l_M-G)/2,\quad w=s_A+e,\\
+ \alpha=(2+80/\zeta)^{-1},\qquad L_c=1+w\log(3/(2^\alpha-1)),\\
+ B=1+\left\lfloor\frac{L_c+l_M+s_A\log C_{\rm dim}+(2w+e)\log2}{85e}\right\rfloor,
+ \quad L_-=B/8,\quad L_+=vL_-,\\
+ P=\left\lceil\frac{L_+/32+\log(4C_s(20r_0+2^{-512})/(\gamma\zeta))}
+ {\log2}\right\rceil,\quad K=2^P,\quad X=nB .
+\end{gathered}
+\]
+Use $(Q,n)=(K,K^2)$ for $M>1$. For $M=1$ take $Q=8$ and
+$n=64\lceil(\log2+6\log(48K/\rho))/64\rceil$, so $4P<n<5P$.
+Thus $f\le Q$, $Q^2\mid n$ and $\log(r_s/d_s)\le n$ even in the
+six-variable case. Concatenate successive digit lines within each entry.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$M,j$& &Exact integer\\
+\midrule
+$42,610$&$B$&\texttt{1801007536460269859984963313883096266884093708365581}\\
+&&\texttt{5207503864231155005784725605637529}\\
+&$P$&\texttt{1167085637238990954731254089953481801522358302219156}\\
+&&\texttt{405848081352817508272785630906732424825070416752}\\
+\addlinespace
+$12,590$&$B$&\texttt{3808516762602312457412547393163811100776118533187235}\\
+&&\texttt{0512712003635022779865644372316}\\
+&$P$&\texttt{7341153266516476797020928771787139843579172914176070}\\
+&&\texttt{56537387790828324565096409400484885624658679}\\
+\addlinespace
+$1,540$&$B$&\texttt{9148762374034808889658259286636120148469704861932987}\\
+&&\texttt{594194063422396351487843}\\
+&$P$&\texttt{8509887744766810249537411315173903750122652826984521}\\
+&&\texttt{191826401617957086102565249050260267}\\
+&$n$&\texttt{3539162818300047605046789703712681719408882515409381}\\
+&&\texttt{3121979781823420525680458653251882752}\\
+&$X$&\texttt{3237895962764646849948570246865925001146808266504251}\\
+&&\texttt{3843691194458951278503320857156102552768184289206683}\\
+&&\texttt{6518459073087176400684060477774395065460002925102996}\\
+&&\texttt{189383936}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The interval calculation uses multiples of $2^{-768}$, rounding
+outwards, with integer square roots. Reduce logarithms to $1\le u\le2$
+and sum $2\sum_{i<250}x^{2i+1}/(2i+1)$, $x=(u-1)/(u+1)$.
+The tail is at most $2\cdot3^{-501}/(501(1-1/9))$.
+For $2^\alpha$ use degree 150 with remainder bounded by
+$2^{ -150}/151!$. Both endpoints give the same integer at each
+rounding. The comparisons needed below include
+\[
+\begin{gathered}
+ \log4<\beta\lambda B/4,\quad G\log C_{\rm dim}+l_M<19c_0B,\quad
+ 100e<c_0,\\
+ l_A-1+v(l_M-G)<5e,\quad l_A+.01-\sqrt{1.01^2+t^2}<e/10,\\
+ 2^{45}<v<2^{56},\quad 2^{210}<B<2^{310},\quad
+ L_+/32<P<L_+/20,\quad X>2^{410}.
+\end{gathered}
+\]
+
+\subsection{Transport and the four-point comparison}
+We detail the changes to the uniform thresholds in EV. Let $R$ be
+the maximum of $10^6+1$ and the elementary constants in the threshold
+list of EV, \S5 (before taking powers). Direct substitution gives
+$R<2^{152}$, $100RB<X$, $\log K<X/100$ and
+$R^{30}X^{10}<\exp(X/100)$. Suppose $V=H\exp(-399X)\ge900X+3\log X$.
+On $.99V\le\log\ell\le V$ we have $\ell>H^2$ since
+$.99V-2\log V>798X$. There are at least $\exp(V)/(4V)$ primes
+there. Indeed for $l=\lfloor\exp(V)/2\rfloor$ each prime contributes
+at most $V$ to $\log\binom{2l}l\ge2l\log2-\log(2l+1)$, and the
+discarded interval costs at most $\exp(.99V)$. Removing divisors of
+$\prod G_i$ costs at most $4\exp(399X)$, leaving enough to choose
+$\lceil\exp(900X)\rceil$ primes.
+
+Lift each $G_i$ modulo $\ell^2$ to its least positive representative.
+Their powered product $P'$ is at most $\ell^{12K}$. Take multiples
+$x_1,x_2$ of $P'$ congruent to $U_1,U_2$ modulo $\ell^2$ and at most
+$P'\ell^2$, set $x_3=x_1+x_2$ and divide by the corresponding
+powered lifts to obtain the new $Y_i$. In the digit case lift radix
+and higher digits first and correct unit digits last. The resulting
+label $z_\ell$ has logarithmic size at most $20K\log\ell$.
+Translate full columns to restricted ones by reducing
+$\binom{R'}{\alpha'}(z_*-z_\ell)^{R'-\alpha'}$ modulo $\ell^{b_s}$,
+where $z_*$ is the target and $b_s=\lfloor T\exp(-10X)\rfloor$.
+Discarded terms have valuation at least $2(J+1-j_*)\ge b_s$.
+The translated block difference thus simulates the target difference
+with logarithmic size at most $K^3T\log\ell\le TH\exp(-150X)$ by
+the preceding degree and row bounds.
+
+For the Hermite construction take $k=K$, $q=\lfloor T/(\gamma n)\rfloor$.
+Then $\gamma nq\le T\le2\gamma nq$, $C_*T\le nq/20000$ and
+$a+16\beta=\rho\gamma/2$. Round $H\exp(-388X),H\exp(-300X),10H/K$
+up on the $r_0$ grid from $L_+$ to obtain $L_{\rm sk},L_b,L_{\rm end}$.
+Each rounding costs at most $r_0$ and
+\[
+ L_+<L_{\rm sk}<L_b/2,\quad H^{1/5}\le L_b<10H/K,\quad
+ L_{\rm end}/L_{\rm sk}<\exp(500X).
+\]
+On a path from $L_*$ to $L'$ use
+$\sigma_L=\exp(-L/32)+\exp(-L_*/32)\sqrt{L/L'}+\eta$,
+where $L_*=L_\pm$ and $\eta=\exp(-X)$ on the skeleton and zero
+otherwise. Repairs use $\sigma=\exp(-X)$. Since $L'\le20H$,
+$H^{1/6}>\sqrt{20}\exp(L_+/32)$, whence
+\[
+ H^{-2/3}\le\sigma<\min(1/4,a/8),\quad q\sigma>4,\quad
+ \nu=\lfloor\sigma q\rfloor,\quad
+ m=\lceil16q/(\sigma\nu)\rceil\le48H^{4/3}<\ell .
+\]
+This last inequality makes $(m!)^{2\nu}$ a unit. These checks replace
+both $k<n$ and the stronger cutoff $\log\ell\ge H^{9/10}$.
+
+For precision, the dimension ratio is at most $C_{\rm dim}$,
+the ordinary leakage at most $(2+32/a)\sigma$ by
+$(1+2\sigma/a)^4\le1+16\sigma/a$, and the repair term
+$C_{\rm dim}b_s/\nu\le8Rn\exp(-9X)$. Summing the EV step bounds
+uses $\sum\sqrt{L/L'}\le48$ and
+$\sum\exp(-L/64)\le2\exp(-L_*/64)$. Thus a path loses at most
+$R^{10}(\exp(-L_*/64)+X\exp(-X))\le\exp(-L_*/128)$.
+The common path loses at most $\exp(-\lambda B)$. For the other
+paths the intermediate shifts have logarithmic size at most
+$R^{20}H\exp(-380X)<L_b/2$ by the six-step commutator decomposition
+of EV. With at most $R^{10}X$ repair layers their combined loss is
+at most $4\exp(-(\kappa+1)B)+R^{20}X\exp(-X)\le\exp(-\kappa B)$.
+The path height uses $\sum L/\sigma_L\le48\exp(L_*/32)L'$.
+In units $TH$ the target and joint auxiliary costs are bounded by
+\[
+\begin{aligned}
+ &\frac{C_s\exp(L_+/32)}{\gamma}
+ \left(\frac{20r_0}K+\frac{L_++2L_b}H\right)\le\zeta/4,\\
+ &\exp(X)(L_++2L_b)/H+R^{20}X\exp(-369X)\le\exp(-200X).
+\end{aligned}
+\]
+Indeed $K(L_++2L_b)/H<2^{-512}$. The transport length satisfies
+$\log D_{\rm tr}\le R^{10}(H/K+L_b+L_++\log^2H)\le H$.
+
+Apply the local transfer, insertion and position recovery inequalities
+of EV, \S5, with $m_*=\lceil\exp(100X)\rceil$ and
+$N_*=\lceil\exp(1000X)\rceil$. The stacks have at most
+$N_*D_{\rm tr}^{4n}r_s^2\le\exp(10XH)$ entries. Thus the corrected
+height is at most $5TH$ and the precision at least
+$TH\exp(-410X)/2$. The entropy argument is at most $10\exp(-102X)$,
+so the transfer cost after $m_*$ insertions is at most
+$40(1+102X)\exp(-X)<1$. The old stack and Euclidean correction
+cost at most $4\exp(-50X)TH$ and
+$(101X+20\exp(100X)XH)/2$, respectively, each below $\zeta TH/8$.
+Together with transport this leaves saving $\zeta TH/2$.
+
+For more than $\beta n$ discrepancies split their number as $u_1+u_2$.
+The horizontal rank factor is bounded by
+\[
+ \exp(-\lambda Bu_1)\min(1,N_*\exp(-\kappa Bu_2))
+ \le\max(\exp(-\lambda\beta X/2),2\exp(-4000X)).
+\]
+Summing $3^n$ choices saves $\lambda\beta X/4$ in logarithmic rank.
+The unsplit vertical cost is at most $t(1005+v)X\le c_0X$.
+At horizontal weight $1/100$ the saving is $25c_0X$ before costs,
+so even after $n(G\log C_{\rm dim}+l_M)$ the error gains $c_0X$.
+For at most $\beta n$ discrepancies use exact decoding.
+The ideal excess in position recovery is at least
+$-5eX+.9e\log m_*\ge85eX$. Splitting equality and inequality at
+the tested position costs at most $(w+e)\log2$ since $100e<c_0$.
+The sum inequality and the limit through $p\equiv1\bmod4$ now give
+\[
+ 85enB\le L_c+n(l_M+s_A\log C_{\rm dim})+(2w+e)\log2 ,
+\]
+contrary to the choice of $B$. All characteristic-zero data were
+fixed before taking this limit.
+
+Consequently $H<2^{576X}$ since $399<576\log2$, and
+$U_3<\tow_2(576X+1)$. In particular occupied indices satisfy
+$j<576X+1$, giving even fewer than $2^{1445X}$ ranges. For
+$M=42,12$ respectively, $577B<2^{293},2^{285}$ and
+$1445B<2^{294},2^{286}$, with $2P+294<2^{331}$ and
+$2P+286<2^{320}$ in the respective rows. Finally
+$576X_1+1<2^{556}$ and $1445X_1<2^{557}$. This proves the theorem.
+
+\subsection{Structural lower bounds within EV}
+The positive Hermite cost alone requires
+$K\ge80r_0C_s\exp(L_+/32)/(\gamma\zeta)$.
+With fixed decoding tables, covering every integer up to $\exp(H/d)$
+by $f$ coordinates of size at most $\exp(2H/K)$ requires
+$f\ge K/(2d)$ by counting as $H\to\infty$. The condition $n\ge f^2$
+therefore transmits the exponential cost for bounded $d$.
+Six weighted coordinates break this dependence. The simulation window
+itself requires $\exp(900X)\le\exp(H\exp(-399X))$, hence
+$H\ge900X\exp(399X)$, and recovery of $U_3=\exp H$ adds the last
+exponential. These are restrictions on the stated estimates.
+
+A single-target deduction from ACTH has a counterexample (Type A).
+At $z=0$ take $S_1=(1,0)^t$, $S_2=(0,D)^t$,
+$D=\lceil\exp(TH)\rceil$. Both have rank one, the finite local
+minima sum to $-\log D$, and $(1,D^{-1})$ inverts both on every
+jet away from divisors of $D$. Its tensor powers invert all
+$2^m$ choices with saving $m\log D$. ACTH applies to these rational
+tensors. The missing constraint is compatibility across labels.
+
+\section{Non-iterative height bounds and the Shimura curve exponent}
+
+Let $a=A^x$, $b=B^y$, $c=C^z=a+b$ be coprime with bases $>1$
+and exponents at least three. Put $H=\log c$, $L_i=\log A_i$ for
+$(A_1,A_2,A_3)=(A,B,C)$, $e_p=v_p(abc)$, $R=\rad(abc)$,
+$W=\log R$ and $s=\omega(R)$. We first modify the prime selection
+in \href{https://arxiv.org/abs/2612.02284v1}{Pasten, December 2026,
+Lemma 4.1}. The resulting zero-tower bound uses the specified bases
+or supports as inputs, independently of the absolute cutoff above.
+
+\subsection{A fourth moment on dyadic primes}
+\begin{lemma}
+Let $d\ge1000$, $\mathcal P=\{q\text{ prime}:d/2<q\le d\}$,
+$P=|\mathcal P|$ and $\widehat\mu(t)=P^{-1}\sum_{q\in\mathcal P}
+\exp(2\pi iqt/d)$. Then
+$\sum_{t\bmod d}|\widehat\mu(t)|^4\le10^{28}$.
+If $J\subset\Z/d\Z$ has $n_J>10^{54}m^9$ elements, $m\ge2$
+integral, some $q\in\mathcal P$ makes $qJ/d$ meet every open arc
+of radius $1/(4m)$ on $\R/\Z$.
+\end{lemma}
+\begin{proof}
+The \href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf}{Rosser--Schoenfeld bounds (3.5)--(3.6)}
+give $P\ge d/(10\log d)$. Let $r(h)$ count ordered prime pairs
+of difference $h$ and $D(h)=\prod_{\ell\mid h}(1-1/\ell)^{-1}$
+over prime divisors. For $0<h<d$ sieve $n(n+h)$ at primes
+$\ell\nmid30h$, with $Z=d^{1/10}$. On squarefree indices $l\le Z$
+supported there put $f(l)=2^{\omega(l)}/l$,
+$g(l)=\prod_{\ell\mid l}2/(\ell-2)$, $\mathcal G=\sum_lg(l)$.
+The Selberg square has main form
+\[
+ \sum_{l,k}\lambda_l\lambda_k f([l,k])
+ =\sum_r g(r)^{-1}\left(\sum_{r\mid l}f(l)\lambda_l\right)^2 .
+\]
+This follows by expanding $1/f((l,k))$ over divisors. Prescribe the
+inner sum to be $\mu_{\rm Mob}(r)g(r)/\mathcal G$ with the
+M\"obius function. Inversion gives $\lambda_1=1$ and
+$|\lambda_l|\le1/f(l)\le Z$. Each pair of indices has counting
+error at most $2^{\omega([l,k])}\le Z^2$. Both primes exceed $Z$,
+so $r(h)\le d/\mathcal G+Z^6$.
+
+The sum $\mathcal G$ dominates $\sum1/(ab)$ over $a,b\le\sqrt Z$
+with $(ab,30h)=1$ and $ab$ squarefree, by counting ordered
+factorizations. Before imposing squarefreeness each harmonic sum
+is at least $\varphi(30h)\log(\sqrt Z)/(30h)$ by removing the
+Euler factors supported on $30h$. Squares in either coordinate or
+a common prime cost at most $3\sum_{j\ge7}j^{-2}\le1/2$ of the
+product. Thus $\mathcal G\ge(\log d)^2/(11250D(h)^2)$ and
+$r(h)\le2\cdot10^4dD(h)^2/(\log d)^2$. Also
+\[
+ \sum_{h\le d}D(h)^4\le d\prod_\ell
+ \left(1+\frac{(1-1/\ell)^{-4}-1}{\ell}\right)
+ \le d\exp(30\sum_{n\ge2}n^{-2})<d\exp(30).
+\]
+Two prime sums congruent modulo $d$ coincide since both lie in
+$(d,2d]$. Orthogonality now gives the moment as
+$d(P^2+2\sum_{h>0}r(h)^2)/P^4\le10^{28}$.
+
+For $b\ge1$ let $S_b(q)$ average $\exp(2\pi ibqj/d)$ over $j\in J$.
+For independent $j,j'$ the largest atom of $b(j-j')$ is at most
+$b/n_J$. Expanding the second moment and applying H\"older gives
+\[
+ \mathbb E_q|S_b(q)|\le
+ (\mathbb E_{j,j'}|\widehat\mu(b(j-j'))|)^{1/2}
+ \le10^4(b/n_J)^{1/8}.
+\]
+The triangular Fej\'er cap $(1-\|t\|/\xi)_+$, $\xi=1/(4m)$, has
+mean $\xi$ and Fourier coefficients bounded for $b\ne0$ by
+$\min(\xi,1/(\xi b^2))$. The expected supremum over translated
+centres of the absolute error is at most
+\[
+ 2\cdot10^4 n_J^{-1/8}\sum_{b\ge1} b^{1/8}\min(\xi,1/(\xi b^2))
+ \le10^5(n_J\xi)^{-1/8}<\xi .
+\]
+Split at $4m$ and use $10^{40}4^9<10^{54}$. A single prime therefore
+works for all centres, with no $\log d$ loss.
+\end{proof}
+
+\subsection{The simplex determinant}
+Choose a term divisible by $Q_0^d$, $Q_0\ge2$. According as the
+term is $a,b,c$, set $Z_0=b/c,a/c,-a/b$, respectively.
+Write $Z_0=\pm g^E$ using pairwise coprime integer generators $g_l>1$
+of the other two terms. Both signed parts of $E$ have logarithmic
+weight at most $H$. For positive integral box counts $b_l$ put
+$B_{\rm box}=\prod b_l$, $\Delta=\sum(\log g_l)/b_l$.
+
+\begin{mainthm}[Explicit zero-tower bound]
+For $T\ge10^{16}$ take $m$ maximal with $16(m+1)^22^m\le T$,
+so $m\ge36$, and put $G=32T/(m+1)$. If
+\[
+ H/d\le2.1T,\qquad 7T/8\le\log Q_0\le1.1T,\qquad
+ \Delta\le T/(m+1),
+\]
+then $d\le\mathcal D(T,B_{\rm box})$ and
+$H\le2.1T\mathcal D(T,B_{\rm box})$, where
+\[\mathcal D(T,B)=1000+6\cdot10^{54}m^9B\exp(G).\]
+\end{mainthm}
+\begin{proof}
+Suppose $d>\mathcal D$. For $0\le j\le d/3$ round $jE/d$ to
+$F(j)$ and partition each rounding error interval into $b_l$ equal
+parts. Group pairs $(j,\rho)$, $1\le\rho\le Q_0\exp(-G)$, by box
+and residue $\rho g^{F(j)}\bmod Q_0$. Since $G\le7T/8$, one group
+contains at least $d\exp(-G)/(6B_{\rm box})$ distinct indices.
+Divide the modulus and multipliers by the gcd of the residue and
+$Q_0$. The new multipliers are units modulo the new $Q$ and at most
+$\exp(t)$, $t=\log Q-G\ge0$.
+
+Choose $q$ by the lemma and fix $j_*$ in this group. Targeting
+$qj_*/d+i/m$ for $0\le i<m$ gives $j_i$ such that
+\[
+ \lambda_i=(j_i-j_*)/d,\quad |mq\lambda_i-v_i|<1/4,\quad
+ v_i\equiv i\pmod m,\quad |v_i|\le mq/2 .
+\]
+With $w_i=g^{F(j_i)-F(j_*)}$ we have $\rho_iw_i\equiv\rho_*\bmod Q$.
+Set $D=(m+1)q$, $K_0=(m+2)q$ and
+\[
+ V=\{(u,Y)\in\Z\times\Z_{\ge0}^m:|Y|\le K_0,\
+ 0\le mqu+v\cdot Y<K_0\},\quad S=V\cup(V+(1,0)).
+\]
+Let $b_s$ denote primitive integral coordinates of
+$(Z_0^uw^Y)_{s\in S}$, $h_S=\log\max|b_s|$. On $S$ the oscillation
+of $u+\lambda\cdot Y$ is at most $2+2/m+K_0/(2mq)=5/2+3/m$.
+The residual exponent in coordinate $l$ has oscillation at most
+$K_0/b_l$ by convexity, including the zero displacement.
+Subtracting coordinate minima charges the positive and negative
+parts by distances to opposite endpoints. Hence
+$h_S\le(5/2+3/m)H+K_0\Delta$.
+
+Put $n=u+\lceil K_0/2\rceil$, $B_0=\lfloor(D-1)/2\rfloor$.
+Use rows, with multi-index binomials,
+\[
+ \mathcal A_{r,\nu}(s)=\binom nr\binom Y\nu\quad(qr+|\nu|<D),
+ \qquad
+ \mathcal C_\beta(s)=b_s\binom Y\beta\rho_*^{K_0-|Y|}\rho^{Y-\beta}
+ \quad(|\beta|\le B_0),
+\]
+taking zero for $Y\ngeq\beta$. By Pasten's simplex interpolation
+lemma (Lemma 2.1 of the December paper), evaluation on $V$ is
+injective in weight $<D$. In a row relation shift $u$ by one and
+subtract $Z_0$ times the relation. The polynomial part then satisfies
+$P(u+1,Y)-Z_0P(u,Y)=0$ on $V$, impossible for nonzero leading
+part since $Z_0\ne1$. The remaining polynomial in $Y$ vanishes
+by the same lemma. Thus a full row minor is nonzero.
+
+Write $N_0,N_1$ for the respective row counts and $N=N_0+N_1$.
+Expand $Z_0^n\prod(\rho_iw_i/\rho_*)^{Y_i}$ around the units $1$
+by the binomial theorem. The common scalar normalizing the coordinates
+is a $Q$-unit. After multiplication by $\binom Y\beta$, terms of
+weight $<D$ are removed by the first rows, and higher terms contain
+$Q^{D-|\beta|}$ since $Q^q\mid Z_0-1$ locally. Thus the minor
+contains $Q^{\sigma DN_1}$, where averaging $|\beta|$ gives
+$\sigma=1-mB_0/((m+1)D)>1/2$. Hadamard's inequality, using
+$n+|Y|\le4D$, gives
+\[
+ \sigma G\le h_S/D+t/(m+1)+
+ (K_0/D+4N_0/N_1)\log2+N\log N/(2DN_1).
+\]
+Indeed the multiplier degree is $K_0-|\beta|$. Writing
+$\nu=2\beta+\eta$ with binary $\eta$ gives $N_0/N_1\le(m+1)2^m$,
+and $N\le(m+2)2^{D+m}$ gives $\log N\le2D$. The last two terms
+total at most $5(m+1)2^m$. Dividing by $T/(m+1)$ yields
+\[
+ 16<(m+1)\sigma G/T\le
+ (5/2+3/36)\cdot4.2+38/37+1.1+5/16<16 ,
+\]
+as required.
+\end{proof}
+
+\subsection{Eliminating the unknown base}
+Put $S_0=\rad(AB)$, $W_{12}=\log S_0$, $s_{12}=\omega(S_0)$,
+$T=\max(10^{16},8W_{12})$, $B_{12}=[2(m+1)]^{s_{12}}$.
+For the larger summand $U_i$ take $d=\lfloor\log U_i/T\rfloor$,
+$Q_0=\prod_{p\mid U_i}p^{\lfloor e_p/d\rfloor}$. If $d<1000$
+use $H<2000T$ directly. Otherwise
+$\log U_i/d-W_{12}\le\log Q_0\le\log U_i/d$ and $H/d\le2.1T$.
+Give each prime of the other summand $2(m+1)$ boxes and give $C$
+exactly $\lceil2(m+1)L_3/T\rceil$ boxes. This ensures the required
+$\Delta$ bound. Dividing by $L_3\ge\log2$ removes $C$:
+\[
+ z\le Z=2.1T\left[\frac{1000}{\log2}
+ +6\cdot10^{54}m^9 B_{12}\exp(G)
+ \left(\frac1{\log2}+\frac{2(m+1)}T\right)\right].
+\]
+Thus $\log z\ll_{\rm eff}(1+W_{12})\log\log(10+W_{12})/
+\log(2+W_{12})$ by $s_{12}!\le S_0$. Given the actual bases use
+$T=\max(10^{16},8\log(AB))$ and $B_{12}=2(m+1)$, treating the
+other summand as one generator. For the $(5,p,3)$ application
+(\S S.3a in the manuscript outline), take $B_*$ to be the product
+of the fifth-power and cube bases in absolute value. The larger known
+term is at least $c/2$ in any ordering, and signs affect only $Z_0$.
+Since $m\sim\log T/\log2$ and $p\log C\le H$ for the unknown term,
+\[
+ \log p\le(256\log2+o(1))\frac{\log B_*}{\log\log B_*}.
+\]
+This controls a varying support without supplying an absolute small
+cutoff for that signature.
+
+To pass from $Z$ to height choose $r\mid z$, $r\ge3$, put
+$U=C^{z/r}$, $\beta=b^{1/r}$, $\zeta=\zeta_r$ primitive,
+$F=\Q(\zeta,\beta)$ and $u_j=U-\zeta^j\beta$.
+Their product is $a$, so these are units outside the infinite places
+and primes over $a$, collectively denoted by $S$. Now
+\[
+ (1+\zeta^{-1})u_1/u_0-\zeta^{-1}u_2/u_0=1,\qquad
+ U/\beta=(u_1/u_0-\zeta)/(u_1/u_0-1).
+\]
+Apply \href{https://publi.math.unideb.hu/paper/2308/download/}{Gy\H ory (2019), Theorem A}
+with coefficient heights at most $\log2$. With $d_F=[F:\Q]$,
+$s_F=|S|$, largest finite norm $P_S$, regulator $R_S$ and
+$\log^*u=\max(1,\log u)$, this yields
+\[
+ H\le r(B_F+2\log2),\quad
+ B_F=(16d_Fs_F)^{2(s_F+3)}P_S
+ (1+\log^*R_S/\log^*P_S)R_S .
+\]
+Indeed $(U/\beta)^r=c/b$ has height $H$. For a signed permutation
+use the signed known term for $\beta^r$ and add $\log2$ to the
+height bound since the larger known term has height at least $H-\log2$.
+
+Explicitly set $Z'=\lceil Z\rceil$, $D=(Z')^2$, $s_0=D(1+s_{12})$.
+Replace $r,d_F,s_F,P_S$ by $Z',D,s_0,S_0^D$, the denominator
+$\log^*P_S$ by one and $R_S$ by
+\[
+ R_*=10^{3D}D^2(DZ'S_0)^D\max(1,D\log S_0)^{s_0}.
+\]
+Indeed the splitting field is ramified only over $rb$ and the local
+different bound $e-1+ev_p(e)$ gives
+$|\Delta_F|\le(d_F\rad(rb))^{d_F}$.
+By \href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{Dedekind ERH}
+the paired zero product of $s(s-1)\Lambda_F(s)$ increases on
+$[1,2]$. Comparing endpoints in the class number formula bounds
+$2^{r_1+r_2}h_FR_F/w_F$ by $2|\Delta_F|\zeta_{\Q}(2)^{d_F}$,
+where $w_F\le2d_F^2$ counts roots of unity. The valuation lattice
+gives $R_S\le h_FR_F\prod_{\mathfrak p\in S_f}\log N\mathfrak p$,
+proving the replacement. In particular
+$\log H\ll D(1+s_{12})\log(2DS_0)$. This last substitution still
+costs an exponential in the height estimate.
+
+\subsection{Known bases and short witnesses}
+For three given bases use $r=\lceil10^{16}/L_3\rceil$, $T=rL_3$,
+$d=\lfloor z/r\rfloor$, $Q_0=C^r$ and
+$b_i=\lceil2(m+1)L_i/T\rceil$ for $i=1,2$. This gives
+$H\le T(\mathcal D(T,b_1b_2)+1)$ including small $d$.
+For comparison, a useful self-inversion rule for $D_0,K>0$,
+$B_0\ge10$, $j=1,2$ is
+\[
+ u\le D_0\max(B_0,\log(Ku))^j
+ \ \Longrightarrow\
+ u\le D_0[2\max(B_0,\log(KD_0))]^j .
+\]
+Otherwise $w=(u/D_0)^{1/j}>20$ and $j\log w<w/2$ contradict
+$w\le\max(B_0,\log(KD_0)+j\log w)$.
+
+Choose the even term $U_i$ and let $j,k$ index the others.
+If $\log U_i\ge H/2$, apply
+\href{https://personal.math.ubc.ca/~bennett/BeBu.pdf}{Bugeaud--Laurent in Bennett--Bugeaud, Theorem 2.1}
+at $2$, squaring both odd terms when $i=3$. With $l=\log2$
+the preceding rule applies to $H$ with power two,
+$D_0=96L_iL_jL_k/(l^4v_2(A_i))$, $B_0=10$,
+$K=4\exp(.4)l/(L_jL_k)$ by $n_j\le H/L_j$ for the exponent $n_j$.
+Otherwise the other summand $U_j$ satisfies
+$-\log|1-U_j/c|\ge H/2$. The real
+\href{https://www.dml.cz/bitstream/handle/10338.dmlcz/148061/MathBohem_145-2020-1_3.pdf}{Matveev bound}
+gives power one with $D_0=2.8\cdot30^5\,2^{4.5}L_jL_3$,
+$B_0=10$, $K=\exp(1)/l$. Thus classical bounds are already
+polynomial up to logarithms for known bases. A prescribed rough
+modulus can instead make the local factor $p$ expensive.
+
+For Escape E5 an integral $u$ with $\mathcal Au=0$ and
+$\mathcal C_0u\ne0$ gives, by the same divisibility and the triangle
+inequality, $G\le h_S/D+t/(m+1)+D^{-1}\log\|u\|_1$.
+Balancing $O(T/m)$ against the cost gives the following scales
+apart from $\log B_{\rm box}+9\log m+O(1)$.
+\[
+\begin{array}{llll}
+\toprule
+\text{Normalized cost}&m\text{ of order}&\log d\text{ contribution}&\text{Status}\\
+\midrule
+O(m2^m)&\log T&O(T/\log T)&\text{full minor}\\
+O(m\log(2m))&\sqrt{T/\log T}&O(\sqrt{T\log T})&\text{open}\\
+O(m)&\sqrt T&O(\sqrt T)&\text{open}\\
+O(\log(2m))&T&O(\log T)&\text{open}\\
+\bottomrule
+\end{array}
+\]
+In the first row take $m$ as in the theorem. The Type B question
+is uniform shortness with nonzero pairing for the selected shears.
+Successive minima alone allow all short vectors to annihilate
+$\mathcal C_0$.
+
+\subsection{Effectivity in Pasten's JNT argument}
+\begin{proposition}
+For coprime positive $a+b=c$ the divisor function satisfies
+\[
+ d(abc)\le R^{8/3}\exp\!\left(O_{\rm eff}
+ (s+\sqrt{W\log(2+W)})\right).
+\]
+The power $8/3$ is forced within the degree comparison using
+nonvanishing by counting CM points against the canonical degree.
+\end{proposition}
+\begin{proof}
+We specify the effective replacements in
+\href{https://arxiv.org/abs/1705.09251v4}{Pasten, JNT (2024),
+preprint version 4, Theorem 16.7}. For the Frey curve
+$y^2=x(x-a)(x+b)$ the conductor $N\asymp R$ has $v_2(N)\le8$
+and odd discriminant orders $2e_p$ at $p\mid R$. Write $N=DM$
+with $D>1$ a product of an even number of odd primes and $M$
+retaining at least two odd primes. Put $n=\omega(N)$.
+
+First, in Lemmas 6.5--6.7 take the least $b$ with $\ell^b>16$.
+If $\ell^b$ divided the group orders at density one of the good
+primes, \href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1193.pdf}{Katz's local-global divisibility theorem}
+would give a rationally isogenous curve with rational torsion order
+divisible by $\ell^b$, contrary to Mazur's bound $16$. Thus one
+can avoid any finite set in the auxiliary prime choice. This suffices
+in Lemmas 6.14--6.16 and 10.5. For the odd part of Lemma 6.17(ii)
+use Lemma 6.12. For the even part some odd $r$ has $4\nmid e_r$,
+apart from $1+1=2$. Otherwise the two odd terms are fourth powers
+and the even one is a power of two times a fourth power. In the sum
+case reduction modulo 16 gives $U^4+V^4=2W_0^4$, trivial by
+\href{https://www.math.mcgill.ca/darmon/pub/Articles/Research/18.Merel/paper.pdf}{Darmon--Merel}.
+In the difference case the Pythagorean parameters $U^2,V^2$
+give area $U^2V^2|U^4-V^4|$, a square or twice a square, whereas
+\href{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf}{neither 1 nor 2 is congruent}.
+Hence $v_2(v_r(\Delta_{\min}))\le2$, dispensing with the ineffective
+exceptional set in Lemma 6.10.
+
+For the Manin constant in \S10 fix auxiliary level 5 and the
+seven exponents $2\le v_2(N)\le8$ (the smaller exponents are
+semistable). On the regular models of \S10.3 the map forgetting
+odd level is \'etale away from cusps and tame there, so logarithmic
+dualizing sheaves pull back in codimension one. The component at
+infinity has a single component above it by uniqueness of the
+connected ordinary subgroup and geometric connectedness at prime-to-2
+level. Write the vertical divisor of a differential integral there
+as $\sum a_Cu_CC$ with fibre multiplicities $a_C$. For a base
+component $B$ take $v_B=\min_{C\to B}u_C$. Intersect with a
+minimizing $C$, divide by $\deg(C/B)$ and use the projection formula.
+The horizontal divisor is effective and the whole fibre has zero
+intersection, hence
+\[
+ \sum_{B'\ne B}a_{B'}(B'\cdot B)(v_{B'}-v_B)
+ \le\deg_B\omega_1(\mathrm{cusps}).
+\]
+After subtracting the minimum, a vertex of value $\le U$ has
+neighbours of value $\le D_0+D_1U$, where $D_0$ bounds the positive
+right sides and $D_1$ bounds sums of edge weights. Indeed each
+positive weight is at least one. Propagate from a minimum to infinity
+on the connected graph. Since the original value there was nonnegative,
+this bounds the denominator by computable intersection numbers on
+fixed models. Regularity extends the cleared differential. The lattice
+and isogeny comparisons of \S10 now give an effective $|c_f|\ll1$.
+
+For CM selection adjoin $\sqrt{-1},\sqrt2,\sqrt{p^*}$ for odd
+$p\mid N$, $p^*=(-1)^{(p-1)/2}p$. The required signs and class
+modulo eight select one Frobenius class by square-class independence.
+The logarithmic discriminant is $O(2^n\log(2N))$ by the conductor
+formula. The smoothed Chebotarev estimate of Dedekind ERH gives
+$\gg X/(2^n\log X)$ prime discriminants $-d$ with $X<d<2X$ for
+\[
+ X=C N^{2/3}2^{2n/3}\log^3(2N).
+\]
+Indeed $\sqrt X$ dominates the density-normalized error factor
+$2^n\log(2N)$ effectively since $n!\le N$. The quadratic explicit
+formula truncated at $\log^8(3d)$ gives
+$|L'/L(1,\chi_{-d})|\ll\log\log(3d)$ and $h(-d)\gg\sqrt d/\log(3d)$
+by partial summation. Thus the available points number
+$\gg X^{3/2}/(2^n\log^2 X)$. This exceeds the zero count and
+elliptic corrections for effective $C$, since the genus formula has
+main term $\varphi(D)M\prod_{p\mid M}(1+1/p)/12$ and error $O(2^n)$.
+Conversely $2g-2=N^{1+o(1)}$ while
+$\sum_{d\le X}h(-d)\ll X^{3/2}\log(2X)$ by the class number formula.
+Even all orientations add only $2^{O(n)}$. Counting alone therefore
+requires $X\ge N^{2/3-o(1)}$.
+
+The degree comparison of \S\S13--16 cancels the Faltings heights.
+Up to $O(n+\log\log(3N))$, the logarithm of the product of
+discriminant orders over $D$ is bounded above by
+$2\log|c_f|+2\log\|f\|_2-2\log\|f_{D,M}\|_2$.
+Here $\|f\|_2^2\ll N\log(2N)$ and Proposition 14.2 with Theorem 13.2
+bounds the last term by
+$\log(M^2D)+\log d+2L'/L(1,\chi_{-d})+O(\log\log(3N))$.
+As $M^2D=MN$, the three powers are exactly $1+1+2/3$, giving
+\[
+ \prod_{p\mid D}2e_p\le C_1^{1+n}N^{8/3}M(\log(2N))^{C_2}.
+\]
+Improving prime distribution alone leaves this exponent unchanged.
+
+For $n'\ge5$ odd prime factors of $N$, cyclically leave $b_0=2$
+of them in $M$ if $n'$ is even and three otherwise. Each appears
+$n'-b_0$ times in $D$. Multiply and take that root, using
+$1+e_p\le2e_p$, to obtain
+\[
+ \log d(abc)\le
+ \left(\frac83+\frac{11b_0}{3(n'-b_0)}\right)W+
+ O_{\rm eff}(s+\log(2+W))+\log(1+e_2).
+\]
+For completeness use the effective initial $H\ll R$ from
+\href{https://arxiv.org/abs/2609.17390}{Pasten, Corollaries 1.2--1.3}
+and the \href{https://arxiv.org/abs/2312.03566}{Evertse--Gy\H ory estimate in Pasten, Theorem 2.1}
+on the signed quotient of the other terms. By AM--GM on the product
+of their prime logarithms,
+$\log(1+e_p)\le\log p+O_{\rm eff}(s\log(2+W/s)+\log(2+W))$.
+Summing suffices for $s\le c_1\sqrt{W/\log(2+W)}$ with sufficiently
+small effective $c_1$. Otherwise $W/n'\ll\sqrt{W\log(2+W)}$ for
+large $W$. As $s!\le R$, these estimates first give
+$\prod e_p\le K_3R^3$ effectively. Put $Y=\sqrt{W\log(2+W)}$.
+In the estimate at 2 group all exponents $\le\exp Y$ into one
+rational generator of height at most $W\exp Y$. At most
+$(3W+\log K_3)/Y$ generators remain, each costing $O(\log(2+W))$
+in the logarithm. Thus $\log(1+e_2)\ll_{\rm eff}Y$, as claimed.
+\end{proof}
+
+\subsection{The A5 Frobenius test}
+For an odd prime $\lambda$ and $N=\lambda^k$,
+$t^N+(t+1)^N=(2t+1)^N$ over $\F_\lambda[t]$. All contacts are
+multiples of $N$ while the support is fixed. For the determinant
+take $d=N$, $Q_0=2t+1$, $g=(t,t+1)$, $F(j)=(j,-j)$ and all even
+$j\le d/3$ with $j\ge0$. Their residues are one, the multipliers
+are one and rounding errors vanish. Fix $m\ge36$. For large $k$
+the lemma supplies the shear with $q\ne\lambda$. A nonzero full
+minor of $[\mathcal A;\mathcal C]$ would have degree at most
+$N_1(5/2+3/m)N$ by the oscillation bound. Binomial expansion still
+forces degree at least $\sigma DN_1>N_1(m+1)N/4$, a contradiction.
+This rank drop is a Type A counterexample to deducing an independent
+arithmetic comparison solely from $n_i\mid e_p$.
+
+\section{An unconditional four-dimensional unramified Kummer quotient}
+
+Let $\mathcal C$ be the smooth completion of $X^2-X+Y^5=0$ and
+$J=\operatorname{Jac}(\mathcal C)$. For any coprime positive $a+b=c$ put
+\[
+ s_0=ab/c^2,\qquad K=\Q(s_0^{1/5}),\qquad
+ P=[(a/c,s_0^{1/5})-\infty]\in J(K).
+\]
+The valuations of $s_0$ show that $[K:\Q]=5$, since otherwise
+all three terms would be fifth powers. Rotation $\rho:Y\mapsto\zeta_5Y$
+has rational quotient, so $\Phi_5(\rho)=0$ and $J$ has complex
+multiplication by $\Z[\zeta_5]$. For $p\mid abc$ retain $e_p=v_p(abc)$.
+Define
+\[
+ k_p=\lfloor(e_p-1)/5\rfloor,\quad
+ M=\prod_{\substack{p\mid abc\\p>7}}p^{k_p},\quad L=K(J[M]).
+\]
+\begin{mainthm}[Unramified quotient]
+Choose $[M]Q=P$ and put $L'=L(Q)$. For $M>1$ let $m_P$ be the
+content of $P$ in the free Mordell--Weil lattice and
+$N_*=M/\gcd(M,m_P)$. For $M=1$ set $N_*=1$. Then
+\[
+ \operatorname{Cl}(L)\twoheadrightarrow\operatorname{Gal}(L'/L)
+ \simeq J[N_*]\simeq(\Z/N_*\Z)^4,\qquad
+ N_*\ge M/(C_0\sqrt H)
+\]
+with $C_0$ depending only on $J$. The middle isomorphism respects
+the action of $\operatorname{Gal}(L/K)$.
+\end{mainthm}
+
+\subsection{Division in the entire local group}
+At $v\mid p\ne5$ normalize $v(p)=1$. The classes of $(0,0),(1,0)$
+relative to infinity are killed by 5 by the divisors of $X,X-1$.
+At these centres use $u=Y$, and at infinity $v_0=Y^2/X$.
+Indeed $W_0=Yv_0^2$ satisfies $W_0^2(W_0+1)=v_0^5$ with
+$W_0(0)=-1$. The two charts give good reduction also at 2.
+The centre is $(0,0),(1,0),\infty$ according as $p$ divides
+$a,b,c$. In all cases the parameter has valuation $e_p/5$,
+since in the last case $v(Y)=-2e_p/5$ and $v(X)=-e_p$.
+The Abel map is immersive and multiplication by 5 has invertible
+linear part. Thus the least formal coordinate valuation of $[5]P$
+is exactly $e_p/5$.
+
+\begin{lemma}
+For $p\ge7$ dividing $abc$ and every $v\mid p$,
+\[
+ \max\{k:P\in p^kJ(K_v)\}
+ =\lfloor(e_p-1)/5\rfloor=\lfloor e_p/5-1/(p-1)\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+Local ramification is 1 or 5, so all positive valuations exceed
+$1/(p-1)$. The formal logarithm is isometric onto the full maximal
+ideal in each coordinate. Division there is possible exactly when
+$k<e_p/5$, giving both floors by reduction modulo 5.
+
+To descend a possible root into the formal group, consider first
+$p\not\equiv1\bmod5$. On a prime-to-$p$ rational Tate module over
+a splitting field the four primitive rotation characters occur once
+each by the cyclotomic action on rational homology. Frobenius permutes
+them by $p$. For order four its polynomial is $T^4+p^2$ by the
+cycle and determinant. For order two it swaps each inverse pair
+with similitude $p$, so its square is $-p$ on that pair.
+All eigenvalues have positive $p$-adic valuation, hence every finite
+residue extension has reduction group of order prime to $p$.
+For $p\equiv1\bmod5$ the idempotents of $\Z_p[\rho]=\Z_p^4$
+split the $p$-divisible group into height-one factors, each \'etale
+or of multiplicative type. Residual $p$-power points come entirely
+from the \'etale factors and lift uniquely there by Hensel's lemma.
+A root of $[5]P$ under $[p^k]$ can thus be translated by lifted
+$p^k$-torsion to reduce to zero. Finally multiplication by 5 is
+invertible modulo $p^kJ(K_v)$.
+\end{proof}
+
+\subsection{The two small residue characteristics}
+For $p=2,3$ assume $e_p\ge3$ and write $e_p=5n+r$, $0\le r<5$.
+When $r=0$ the extension is unramified and the depth is $n-1$.
+At 2 the boundary case follows in the pair of Abel coordinates
+below because the logarithm divided by 2 on arguments $(2u,2v)$
+reduces to $(u,u^2-v)$ modulo 2 and is bijective on deeper balls.
+For $r>0$ the depth is zero if $n=0$. Otherwise the table lists
+the residues giving depth $n$, all others giving $n-1$.
+\[
+\begin{array}{ccccc}
+\toprule
+p&\text{cut }h&|\operatorname{im}(\log)\bmod\pi^h|&
+ p\mid ab&p\mid c\\
+\midrule
+2&6&512&4&2,3,4\\
+3&3&81&1,2,3,4&2,3,4\\
+\bottomrule
+\end{array}
+\]
+Indeed $K_v=\Q_p(\pi)$ with $\pi^5=p$ since rational units have
+unique fifth roots. Integrate $(1,Y)dY/(2X-1)$ along the arcs
+from $(1,0)$ and infinity, giving columns $F,I$ with unit tangent
+determinant. The other finite centre changes the sign of $F$.
+Expansion and implicit differentiation of the $W_0$ equation give
+\[
+\begin{aligned}
+ F(u)&=\sum_{j\ge0}\binom{2j}j
+ (u^{5j+1}/(5j+1),u^{5j+2}/(5j+2)),\\
+ I(v)&=(v^3/3+4v^8/8+21v^{13}/13+\cdots,\
+ -v-3v^6/6-15v^{11}/11-84v^{16}/16-\cdots).
+\end{aligned}
+\]
+Terms of degree $j$ have valuation at least $j/5-v_p(j)$, so
+degrees through 31 and 15 suffice respectively. On
+$(\pi^h\OO_v)^2$ the logarithm is bijective. Successive reduction
+of parameters gives the following additive generators modulo this
+ball, indexed by $1\le j<h$:
+\[
+\begin{array}{ccl}
+\toprule
+p&F(\pi^j)&I(\pi^j)\\
+\midrule
+2&(\pi^j,\pi^{2j-5})&(0,0)\ (j=1),\quad(0,-\pi^j)\ (j>1)\\
+3&(2\pi,\pi^2/2),\ (\pi^2,0)&(\pi^{-2},-\pi),\ (\pi,-\pi^2)\\
+\bottomrule
+\end{array}
+\]
+At 2 the first two finite columns have order four and their doubles
+supply infinity columns 2 and 4. The remaining independent binary
+digits give order $2^9$. At 3 the paired positions $(\pi,\pi^2)$
+have unit determinant $-5/2$, giving order $3^4$.
+
+For $n\ge1$ divide the logarithm at the actual parameter
+$\pi^{e_p}$ times a rational unit by $p^n$. The principal coordinate
+starts at $\pi^r$. At 2 finite columns 1 and 2 require negative
+secondary digits and column 3 an uncancellable $\pi$ digit.
+The secondary valuation $n+2r/5-1$ supplies none of these where
+required. Column 4 is adjustable. At infinity the lone missing
+digit is $\pi$ in the second coordinate. At 3 the secondary terms
+are in the deep ball and only the infinity digit $\pi$ requires
+an absent negative partner. Division once less always lands in the
+image. One further division would require a nonpositive principal
+valuation with no matching partner in the displayed list, also
+for $n=0$, $r=3,4$. At 2 the formal quotient has order $2^{10}$,
+so the sole nonzero logarithmic kernel class comes from $I(\pi)$
+after deep correction and has depth $1/5$. Both the target and a
+positive multiple by $p$ of a formal root have depth $>1/5$,
+excluding this ambiguity. The reduction groups have prime-to-$p$
+order as above.
+
+\subsection{Inertia and irreducibility}
+For each $v\mid5$ put $F_v=K_v(\zeta_5,\lambda)$ with $\lambda^5=1/4$
+and $\pi=\zeta_5-1$. Over $\Q_5(\zeta_5)$ the degree is a power of
+5, so the integral valuation of $\pi$ is odd. Adjoin $\sqrt\pi$,
+a ramified quadratic step. The substitution
+\[
+ Y=\lambda(1+\pi T),\qquad 2X-1=\pi^{5/2}V,\qquad
+ V^2=\frac{1-(1+\pi T)^5}{\pi^5}
+\]
+gives smooth reduction $V^2=T-T^5$ since $5/\pi^4\equiv-1$ and
+the leading coefficient is a unit. An inertia lift fixing $F_v$
+and negating $\sqrt\pi$ acts on the special fibre by the hyperelliptic
+involution. Good reduction identifies its action simultaneously on
+all prime-to-5 torsion with $-I$. In particular $J(K_v)[p]=0$
+for $p>7$ and multiplication by $p$ is bijective by the open
+pro-5 subgroup. For $G=\operatorname{Gal}(L/K)$ and $p^k\mid M$,
+centrality gives $-2f(g)=(g-1)f(-I)$ for every cocycle on $G$
+valued in $J[p^k]$. Thus $H^1(G,J[p^k])=0$.
+
+\begin{lemma}
+For every prime $p>7$ the $G_K$-module $J[p]$ is absolutely
+irreducible.
+\end{lemma}
+\begin{proof}
+Let $F=\Q(\zeta_5)$. Since $K\cap F=\Q$, the four rotation lines
+over $\overline{\F}_p$ are permuted transitively, with a four-cycle.
+Over $KF$ they afford characters. For $\ell=11,31$ distinct from
+$p$, a Frobenius lift fixes $F$ and its fifth power fixes $KF$
+since $[KF:F]\mid5$. For the polynomial
+$T^4-a_\ell T^3+b_\ell T^2-\ell a_\ell T+\ell^2$ with roots
+$\alpha_i$, put $\Delta_\ell=\prod_{i<j}(\alpha_i^5-\alpha_j^5)^2$.
+Counting affine roots and adding infinity gives the traces
+$s_j=\ell^j+1-\#\mathcal C(\F_{\ell^j})$ for $j=1,2$.
+Use $a_\ell=s_1$, $2b_\ell=s_1^2-s_2$ and the polynomial recurrence
+to compute $\Delta_\ell=\det(s_{5(i+j)})_{0\le i,j<4}$, $s_0=4$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$\ell$&$a_\ell$&$b_\ell$&$\Delta_\ell$\\
+\midrule
+11&$-1$&$-9$&\texttt{1481320767105158203125000000000000}\\
+31&$-11$&61&\texttt{20938255166200121940251016720703125000000000000}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their gcd is $2^{12}3^45^{21}11^4$. Thus for $p\ne11$ the four
+characters are distinct, using $\ell=11$ when $p=31$.
+Adding $\ell=41$ leaves this gcd unchanged. Indeed at 11 all
+lines are rational over $\F_{11}$ and $\F_{11}^{\times5}=\{\pm1\}$,
+forcing at least two colliding pairs counted with multiplicity.
+
+If two characters agree at $p=11$, invariance of the equivalence
+relation under the four-cycle forces agreement of an opposite pair
+$i,-i$. The Weil pairing makes their product cyclotomic. Since
+$F\cap\Q(\zeta_{11})=\Q$ and $[KF:F]$ is odd, the restricted
+cyclotomic image has odd index and contains a nonsquare. This
+contradicts equality of the two $\F_{11}^\times$-valued characters.
+Distinct diagonal characters force every invariant subspace to be
+a sum of lines, and transitivity finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of the unramified quotient theorem]
+For $M>1$, $[5]P$ at an active prime is a nonzero point in a
+torsion-free formal group. By adjunction the symmetric theta divisor
+based at infinity pulls back to $2\infty$ up to linear equivalence,
+whereas $X$ has pole divisor $5\infty$. Hence
+$\widehat h_\Theta(P)=2H/5+O_J(1)$. Northcott's theorem gives a
+positive lower bound for nonzero canonical heights in degree at
+most five, so $m_P\le C_0\sqrt H$. There is no rational $p$-torsion
+over $K$ for $p\mid M$ by inertia at 5. Thus the Kummer class
+for $p^k\Vert M$ has order $p^j$ with $j=(k-v_p(m_P))_+$.
+Inflation-restriction preserves that order over $L$ by the vanishing
+just proved.
+
+Over $L$ the map $\tau\mapsto\tau Q-Q$ identifies
+$\operatorname{Gal}(L'/L)$ with a $G$-stable subgroup of $J[M]$.
+Its $p$-part has exponent $p^j$, so lies in $J[p^j]$. For $j>0$
+multiplication by $p^{j-1}$ gives a nonzero stable subspace of
+$J[p]$, hence all of it. Nakayama's lemma gives the whole
+$J[p^j]$. Combining primary parts gives $J[N_*]$.
+
+Each primary extension splits locally over $p$ by local division
+and over 5 by the inertia calculation. Elsewhere good reduction
+and the finite \'etale division fibre give unramifiedness. The odd
+degree excludes infinite ramification. Class field theory gives
+the asserted surjection, including the trivial case $M=1$.
+\end{proof}
+
+\subsection{The outstanding isotypic estimate}
+Write $E_b=\sum_{p\in\{2,3,5,7\}}e_p\log p$ and
+$\langle e\rangle_5=1+((e-1)\bmod5)$ for $e>0$. Exactly
+\[
+ 5\log M=\log(abc)-E_b-
+ \sum_{\substack{p\mid abc\\p>7}}\langle e_p\rangle_5\log p .
+\]
+The small-prime deduction can be substantial. The polarization
+gives $\Q(\zeta_M)\subset L$, so $\log|D_L|\gg\varphi(M)\log M$
+as $M$ grows by the cyclotomic discriminant formula. Over $KF$
+the representation commutes with rotation, giving $[L:\Q]\le20M^4$.
+The quotient forces only $4\log N_*$ in the logarithmic class
+number. An upper bound at this scale for the specified isotypic
+quotient remains a Type B problem. A total class number estimate
+at discriminant scale does not supply it.
+
+\section{Lean 4.36.0 verification and deterministic replay}
+
+\subsection{Scope of the formal results}
+The modules under \texttt{lean/BealWave14A/} use Lean 4.36.0.
+The table separates arithmetic deductions from their inputs.
+\begin{center}
+\small
+\begin{tabular}{@{}l@{\quad}p{.55\linewidth}@{}}
+\toprule
+Module&Formal content\\
+\midrule
+\texttt{CommunityInterfaces}&Six predicates and exact row constants.\\
+\texttt{CarryInterpolationCore}&Partial fractions, polynomial basis and invertible minors.\\
+\texttt{CarryInterpolation}&Rank, kernel dimension, evaluation, nonvanishing and contact inequality.\\
+\texttt{TowerCollapse}&Weights and savings, the prime window, the ACTH example and tower arithmetic.\\
+\texttt{PastenNonIterative}&Determinant slack, master deduction, inversion, exponent comparison and A5 threshold.\\
+\texttt{CMKummerQuotient}&Floor and logarithm identities, central cocycles, discriminant gcd and arithmetic at 11.\\
+\texttt{MainAssembly}&Carry theorem and implications from the indicated arithmetic inputs.\\
+\texttt{VerifyAll}&Axiom reports for 37 declarations.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The library contains no \texttt{sorry} or custom \texttt{axiom}.
+For all 37 declarations, \texttt{\#print axioms} reports a subset of $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$.
+This tests logical dependencies. In particular it leaves the EV
+height comparison, the analytic estimates and the geometric
+construction of the class field as explicit mathematical inputs.
+The CM interface quantifies over a number field with the required
+properties. Its identification with $K(J[M])$ is made in the proof
+above.
+
+\subsection{Community interfaces}
+Each standalone task in \texttt{community\_tasks/} uses only
+\texttt{import Mathlib}, has no \texttt{open} declaration and carries
+\texttt{points\_base = 480}. Prefix the left column by
+\texttt{L\_beal\_} and append \texttt{.lean}. Append \texttt{Prop}
+to the right column for the predicate in \texttt{CommunityInterfaces}.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+File stem&Predicate stem\\
+\midrule
+\texttt{ev\_core\_height\_without\_elim}&\texttt{EVCoreHeightWithoutElimination}\\
+\texttt{selberg\_prime\_fourth\_moment}&\texttt{SelbergPrimeFourthMoment}\\
+\texttt{pasten\_simplex\_determinant}&\texttt{PastenSimplexDeterminant}\\
+\texttt{pasten\_two\_base\_sunit\_height}&\texttt{PastenTwoBaseSUnitHeight}\\
+\texttt{erh\_effective\_shimura\_product}&\texttt{ERHEffectiveShimuraProduct}\\
+\texttt{cm\_jacobian\_kummer\_quotient}&\texttt{CMJacobianLocalToGlobalKummer}\\
+\bottomrule
+\end{tabular}
+\end{center}
+These six proof templates contain placeholders and are outside the
+verified library; all six plug directly into \texttt{MainAssembly}
+by definitional equality (\texttt{rfl}) with zero interface
+conversion. In particular, \texttt{PastenSimplexDeterminantProp}
+explicitly links $B_{\rm box}=\prod_\ell b_\ell$ and
+$\Delta=\sum_\ell(\log g_\ell)/b_\ell$ to a finite generator
+decomposition $(g_\ell,E_\ell)$ of the complementary pair of terms
+coprime to $Q_0$, ruling out unconstrained $(B_{\rm box},\Delta)$
+counterexamples such as $(Q_0^d,1,Q_0^d+1)$ with artificial
+$(B_{\rm box},\Delta)=(1,0)$.
+
+
+\subsection{Replay}
+Two runs of \path{scripts/verify_wave14a.py} using only the Python
+standard library reproduced \path{scripts/verify_wave14a.log} byte
+for byte. The SHA-256 digest of this output is
+\begin{center}
+\texttt{469c854313f81b513b70ebba2f3b99ea}\\
+\texttt{1729de95f4de4473df395c2a753016f4}.
+\end{center}
+The replay checks 768-bit intervals, 24 rank tests
+including zero carry at $(3,1)$ modulo 13, and four saturated
+Sylvester computations in characteristics $5,7,7,11$.
+It also checks the determinant constants and A5 threshold, the
+Frobenius computations at $11,31,41$, the two finite logarithm
+images and sample floor identities. 
+
+% Suggested bibliography additions for main.tex
+% Existing keys for the inline sources: \cite{ABC}, \cite{EV}, \cite{ERH}.
+% H. Pasten, A bound related to the abc conjecture, arXiv:2612.02284v1.
+% H. Pasten, J. Number Theory (2024), arXiv:1705.09251v4, Thm. 16.7.
+% K. Gyory, Publ. Math. Debrecen (2019), Theorem A, paper 2308.
+

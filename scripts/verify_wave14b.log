@@ -1,0 +1,38 @@
+=== [1] Front 2: (3,7) Euler Traces (fixed /4 norm) & GP 6.2 t=-2 Counterexample ===
+  l= 43 g= 3 (A,B,C)=(-2, -7, -4) a_l(E2+)=-10 mod_q7=4 Tr_Q21/4=  5 OK
+  l=127 g= 3 (A,B,C)=(-2, 1, 7) a_l(E2+)= -7 mod_q7=0 Tr_Q21/4=-14 OK
+  l=211 g= 2 (A,B,C)=(11, 12, 10) a_l(E2+)=-22 mod_q7=6 Tr_Q21/4= 11 OK
+  l=337 g=10 (A,B,C)=(-17, 5, -4) a_l(E2+)=-22 mod_q7=6 Tr_Q21/4=-52 OK
+  GP 6.2 counterexample t=-2: j(E_-2+)=-140625/8 == j(162b1)=-140625/8 OK
+=== [2] Front 2: 4-Cusp (2,5,p) Legendre Map T(u) Over Q(sqrt(5)) ===
+  Eq (7.1) exact Q[u] identity OK; remainders=[1, 1, 76u+29], Res=5; F_5 cross-ratios force v_l(j)<0 OK
+=== [3] Front 2: Euler Gram, Dickson Twins, 2-adic 3-div, (5,7,p) & Invariant-Line Cover ===
+  Euler Gram N=21 l=43 d=11: roots=21, det=21*11^20 exact OK
+  Euler Gram N=35 l=71 d=13: roots=35, det=35*13^34 exact OK
+  Euler Gram N=70 l=71 d=13: roots=70, det=70*13^69 exact OK
+  Dickson twins q= 5 l=11: deg(gcd(P,P'))=2, squarefree gcd, v_l(disc)=26 OK
+  Dickson twins q= 7 l=29: deg(gcd(P,P'))=3, squarefree gcd, v_l(disc)=39 OK
+  Dickson twins q=11 l=23: deg(gcd(P,P'))=5, squarefree gcd, v_l(disc)=65 OK
+  2-adic 3-div quartics: 8/8 irred (no deg 1 or 2 factors mod 16), shifted vals=[7, 7, 6, 2, 0] (slope -7/4) OK
+  (5,7,p) Type-A local principal-series countermodel (v=2,5,7; p=11,13,17; D_5,D_7) OK
+  Invariant-Line Cover orbits=[(50, 8, 8, 10, 13), (2352, 336, 336, 472, 605)], 253 prime pairs min margin=2/7 OK
+=== [4] Front 1: Aurifeuillean Thue-Morse (5,5,p) Theorem 2 & Finite Certs ===
+  (5,5, 79) cert: non-Wieferich q2= 19, rk=3/3, killed=[1,1,1] OK
+  (5,5, 83) cert: non-Wieferich q2= 48, rk=2/2, killed=[1,1,1] OK
+  (5,5,103) cert: non-Wieferich q2= 59, rk=2/2, killed=[1,1,1] OK
+  (5,5,107) cert: non-Wieferich q2= 13, rk=2/2, killed=[1,1,1] OK
+  (5,5,113) cert: non-Wieferich q2= 83, rk=2/2, killed=[1,1,1] OK
+  All 300/300 primes (7<=p<=2000) Aurifeuillean/Thue-Morse identities OK (55 Thm-2 hits, density>=1/12)
+=== [5] Front 1: Zero-BSD Outward-Rounded Rational Bernstein Rank Certificates (Prop 4) ===
+  p=19: min(B)>=178009e-6, cost<=147e-6, L'(1)/2>=177862e-6 (diff=177862e-6), g=8 OK
+  p=23: min(B)>=153828e-6, cost<=172e-6, L'(1)/2>=153656e-6 (diff=153656e-6), g=13 OK
+  p=29: min(B)>=112975e-6, cost<=207e-6, L'(1)/2>=112768e-6 (diff=112768e-6), g=24 OK
+  p=31: min(B)>=99014e-6, cost<=218e-6, L'(1)/2>=98796e-6 (diff=98796e-6), g=28 OK
+  p=41: min(B)>=30590e-6, cost<=276e-6, L'(1)/2>=30315e-6 (diff=30314e-6), g=54 OK
+  p=43: min(B)>=17445e-6, cost<=290e-6, L'(1)/2>=17156e-6 (diff=17155e-6), g=60 OK
+=== [6] Front 1: Prop 3 Q(sqrt(2)) Surface, (3,4,13) Eq.(9), (3,4,p) & (3,5,17) ===
+  Prop 3 surface traces: q=73 (1 vs -7), q=97 (-9 vs -5), q=193 (-9-12*sqrt2), shadows OK
+  (3,4,13) Eq. (9) degree-14 genus-2 sextic (j0=1536, -13824): deg=6, lc=9*d(v0)!=0, Res!=0 OK
+  (3,4,p) supersingular sieve (19,31,41,43,79,89) & p=43 trace comparison (173, 431) OK
+  (3,5,17) Props 5 & 6: 10 split-prime RM trace tables + mod-9 & mod-25 wild-inertia checks OK
+ALL WAVE 14B PURE-STDLIB VERIFICATIONS PASSED.

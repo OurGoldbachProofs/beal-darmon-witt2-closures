@@ -1,0 +1,23 @@
+name = "beal_darmon_witt2_closures"
+version = "0.2.0"
+defaultTargets = ["BealWave14A", "BealWave14B"]
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "BealWave14A"
+srcDir = "lean"
+globs = ["BealWave14A", "BealWave14A.+"]
+allowNonModules = true
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false }
+
+[[lean_lib]]
+name = "BealWave14B"
+srcDir = "lean"
+globs = ["BealWave14B", "BealWave14B.+"]
+allowNonModules = true
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false }

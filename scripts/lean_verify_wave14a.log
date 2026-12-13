@@ -1,0 +1,61 @@
+'BealWave14A.CarryInterpolation.cauchy_beta_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CarryInterpolation.carryBasisPoly_monic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CarryInterpolation.carryBasisPoly_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CarryInterpolation.carryBasisPoly_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CarryInterpolation.carryBasisEvalMatrix_det_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.CarryInterpolation.cauchyBetaMatrix_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CarryInterpolation.carryCongruenceMap_surjective_and_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.CarryInterpolation.carry_interpolation_eval_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.CarryInterpolation.carry_interpolation_basepoint_free' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.CarryInterpolation.carry_contact_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.log_bound_implies_lt_tow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.exp_1001_lt_tow1_1445' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.beal_tower_collapse_all_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.large_exp_weight_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.target_net_savings_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.simulation_window_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.TowerCollapse.single_target_acth_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.PastenNonIterative.pasten_sigma_gt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.PastenNonIterative.pasten_master_arithmetic_slack' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.PastenNonIterative.pasten_zero_tower_master_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.PastenNonIterative.pasten_two_base_unknown_C_zero_tower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.PastenNonIterative.bugeaud_laurent_self_inversion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.PastenNonIterative.erh_jnt_exponent_lock_two_thirds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.PastenNonIterative.erh_jnt_effective_divisor_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.PastenNonIterative.a5_char_p_rank_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CMKummerQuotient.cm_local_depth_floor_eq_p_ge_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CMKummerQuotient.cm_global_log_M_exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.CMKummerQuotient.central_neg_id_H1_vanishing' depends on axioms: [propext]
+'BealWave14A.CMKummerQuotient.cm_frobenius_disc5_gcd_cert' depends on axioms: [propext]
+'BealWave14A.CMKummerQuotient.cm_frobenius_prime_not_dvd_both' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.CMKummerQuotient.cm_p11_fifth_powers_and_nonsquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BealWave14A.CMKummerQuotient.cm_jacobian_4d_kummer_assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.main_carry_interpolation_basepoint_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.main_beal_tower_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.main_pasten_zero_tower_two_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.main_erh_repaired_jnt_and_exponent_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BealWave14A.main_cm_jacobian_4d_kummer_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]

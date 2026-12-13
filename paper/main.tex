@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{amsart}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
 \IfFileExists{rsfs10.tfm}{\usepackage{mathrsfs}}{\let\mathscr\mathcal}
 \usepackage[margin=1.25in]{geometry}
 \usepackage[hidelinks]{hyperref}
@@ -57,6 +57,13 @@ $r=1$ and $p=13$.
 \maketitle
 
 \section{Introduction and main results}
+
+The generalized Fermat problem asks when three powers can add to
+zero with independent signs and coprime bases. For a fixed hyperbolic
+signature and fixed coefficients, Darmon--Granville \cite{DG} give
+finiteness. We study two kinds of uniformity. In one we vary the
+coefficients and count solutions. In the other we vary a prime
+exponent and compare Galois representations.
 
 A congruence between two abelian varieties can be used to construct
 many principally polarized quotients of a single source. To recover
@@ -204,7 +211,10 @@ $(13,13,7),(3,5,7)$ & Preprint computations only partly checked\\
 \bottomrule
 \end{tabular}
 \end{center}
-The fourteen primes in the third row include Stoll's range through
+For the first row at $11$, \cite[Theorem 7.1]{FNS} with
+\cite{ERH} leaves only $(\pm3,-2,1)$ as nonzero primitive solutions
+in the square, cube and eleventh-power problem. Neither $3$ nor
+$-3$ is a square. The fourteen primes in the third row include Stoll's range through
 $53$ and the additional prime $59$. Eriksson
 \cite{Eriksson} explicitly treats the seventeenth-power family.
 Jaswal's claims \cite{Jaswal} overlap both that family and the
@@ -333,7 +343,9 @@ $H^\perp/H$, so maximal isotropic quotients are principally polarized.
 
 \subsection{Integral representatives}
 Put $R=\OO_K$, $O=\End_{\bar F}A$, $\mathfrak p\mid p$,
-$k=R/\mathfrak p$, $q=|k|$. Rational homology has $K$-dimension
+$k=R/\mathfrak p$, $q=|k|$. We use the lattice, polarization and isogeny conventions of
+\cite{Mum}, in particular the Riemann bilinear relations and
+Poincar\'e reducibility. Rational homology has $K$-dimension
 two, as does each local Tate component over its completion by
 comparison. Fix a complex embedding and write $\Lambda$ for integral
 homology. All geometric endomorphisms descend since their rational
@@ -347,7 +359,7 @@ Its degree is unrestricted. We choose the common level field only
 after this replacement and the following normalization.
 
 Changing stable local lattice preserves the characteristic polynomials
-and hence only the semisimplification a priori by Brauer--Nesbitt.
+and hence only the semisimplification a priori by Brauer--Nesbitt \cite{CR}.
 For example $\operatorname{diag}(1,1+p)$ reduces to a scalar in the
 standard basis and to a nontrivial unipotent in the basis
 $e_1,(e_2-e_1)/p$. Thus even an argument starting from a split
@@ -376,8 +388,7 @@ and positive, so gives a polarization over $F$ by descent of its
 rational class, even when $t\notin R$.
 
 Choose two finite tables of squarefree integral representatives of
-all narrow classes, avoiding $2\disc K$, by the prime ideal theorem
-in ray classes. Choose a level prime $n>48g$ avoiding both tables.
+all narrow classes, avoiding $2\disc K$, by the prime ideal theorem in ray classes \cite{Neu}. Choose a level prime $n>48g$ avoiding both tables.
 Exclude $p\le n$, ramified primes and table supports. Scale to the
 first table. At each prime of its entry take a line in the local
 two-space and quotient by their sum to get a principal polarization.
@@ -523,7 +534,7 @@ above. Conversely, for an invertible $S$-ideal $J$, the norm ideal
 $N_SJ$ of its local generators satisfies
 $\det_{(1,\theta)}J=\mathfrak d^{-1}N_SJ$.
 Require $N_SJ=\mathfrak d(u)$ with $u\gg0$.
-The determinant ideal gives freeness by Steinitz and a basis of
+The determinant ideal gives freeness by Steinitz \cite{Neu} and a basis of
 determinant $u$. The form $\Tr_{L/K}(x\bar y)/(2u)$ is integral
 since $J\bar J/u=\mathfrak d S\subset R_0$ and has determinant
 $\delta$. This includes nonprincipal dyadic indices.
@@ -534,7 +545,7 @@ line is possible. Thus pairs are identified by
 $(J,u)\mapsto(xJ,N(x)u)$, with conjugation for orientation reversal.
 The norm on ideal classes surjects onto the narrow class group.
 Indeed $L$ ramifies at $\mathfrak p$ and is disjoint over $K$
-from the narrow Hilbert class field. Chebotarev supplies a split
+from the narrow Hilbert class field. Chebotarev \cite{Neu} supplies a split
 prime in any narrow class away from the conductor. Contract a prime
 above it to $S$. Counting the fiber above $[\mathfrak d]^+$ and
 then its positive generators modulo unit norms proves the formula.
@@ -557,9 +568,18 @@ ambiguous group by $h(K)2^{t-1}$ where $t$ counts ramified places
 including real ones. Only places above $2I$ and infinity occur.
 Thus $\#\mathrm{Fix}=O_K(1)$ including the bounded orientation
 fibers. Since $|\disc L|\asymp_K q$ and the CM regulator ratio is
-bounded above and below, the quadratic class number formula and
-the Siegel estimate (equivalently Brauer--Siegel here, by normal
-closure over fixed $K$) give growth $q^{1/2+o(1)}$.
+bounded above and below, the relative class number formula gives
+a factor $\sqrt q$ times the value at one of the quadratic Hecke
+$L$-function, up to bounded positive factors. To see directly that the value is $q^{o(1)}$, subtract
+the prime ideal estimates of \cite{GM,ERH} for $L$ and $K$.
+The coefficients of the negative logarithmic derivative have
+partial sums $O_K(\sqrt x\log^2(2qx))$. Partial summation with
+weight $1/(x\log x)$ beyond $x=(\log q)^8$ costs $o(1)$ in the
+logarithm of the value at one. Below that cutoff prime powers
+contribute at most $O_K(1+\log\log\log q)$ by the ordinary
+Mertens estimate. The bounded conductor kernels and surjectivity
+of extension of ideal classes (use ideals prime to the conductor)
+give $h_{\rm GL}=(h_{\rm or}+\#\mathrm{Fix})/2=q^{1/2+o(1)}$.
 
 \subsection{A second lower bound}
 One can avoid class number estimates entirely. Take $\delta=\pi$,
@@ -743,8 +763,7 @@ homomorphism over that extension.
 Let $A/F$ have dimension $g$ and an action of a totally real field $K$
 of degree $g$ over $F$ in the isogeny category. Suppose that after
 semistable reduction at some place the toric rank is positive. The
-rational cocharacters form a unital $K$-module by functoriality of
-the N\'eron model, so their dimension is $g$. Every geometric factor
+rational cocharacters form a unital $K$-module by functoriality of the N\'eron model \cite{BLR}, so their dimension is $g$. Every geometric factor
 is totally toric there. Each isotypic block would likewise carry a
 unital action, so there is just one, say $B^m$ with $B$ simple.
 All geometric endomorphisms are defined over an extension $M/F$ of
@@ -1094,9 +1113,11 @@ giving $a_1=3600060000$, $a_2=12960432007200060000$.
 Put $L=2^{66}>2+a_1+a_2$. Writing $X_0$ here for the pair of base slots,
 we obtain
 \[
+ \begin{gathered}
  0\ne B_{\rm el}(X_0^p)=
- \sum_{\mathrm{wt}(\alpha)\le8p}R_\alpha\partial^{[\alpha]} f,
- \qquad \deg B_{\rm el}\le L,\quad \deg R_\alpha\le Lp .
+ \sum_{\mathrm{wt}(\alpha)\le8p}R_\alpha\partial^{[\alpha]} f,\\
+ \deg B_{\rm el}\le L,\qquad \deg R_\alpha\le Lp .
+ \end{gathered}
 \]
 Choose
 \[
@@ -1268,9 +1289,11 @@ $\ell^{\lfloor e^{-10X}T\rfloor}$ since $e^{-10X}<\rho/4$.
 Use least nonnegative combination coefficients modulo this power
 to form the helper probe $D_\ell$. As there are at most $r$ full columns,
 \[
- \log^+\|D_\ell\|_\infty\le
- \log(2r)+T(1+(KC_0+1)K^{20})\log\ell+K^5T
- \le K^{30}T\log\ell .
+ \begin{aligned}
+ \log^+\|D_\ell\|_\infty
+ &\le\log(2r)+T(1+(KC_0+1)K^{20})\log\ell+K^5T\\
+ &\le K^{30}T\log\ell .
+ \end{aligned}
 \]
 Since $K^{20}<e^{9X}$ and $K^{30}<e^{249X}$ both helper bounds hold.
 These probes simulate the target difference and are annihilated by
@@ -1485,7 +1508,7 @@ A unique invariant line would be globally fixed, three or more
 would give scalar restriction and cyclic projective image, and two
 would be fixed over $K$, contrary to \cite[Lemma 6.9]{BCI}
 since $5$ ramifies in $K/\Q$ and $E$ is semistable there.
-Elliptic modularity, cyclic base change and the quadratic twist
+Elliptic modularity \cite{BCDT}, cyclic base change \cite{Langlands} and the quadratic twist
 give residual modularity over $K$ (cuspidality follows from
 irreducibility). The $5$-adic component is unramified almost
 everywhere and de Rham of weights $\{0,1\}$ at every embedding.
@@ -1745,6 +1768,10 @@ For reference curve $W$ we therefore require
 \begin{equation}\label{bealtrace}
  (d/q)a_q(W)\in\mathcal T_q\cup\{(-3/q)(q+1)\}\pmod p .
 \end{equation}
+For instance the good trace set at 7 is
+$\{-5,-3,0,1,2,4\}$ and the extra value is $8$. At 17 the good
+set is $\{-8,-7,-6,-4,-3,-2,-1,0,2,3,4,5,8\}$ and the extra
+value is $-18$. We never use an auxiliary prime equal to $p$.
 The table lists the outcomes in twist order. A cross means incompatible
 signs, a number means failure of \eqref{bealtrace}, and $S_c,N_c$
 refer to the split and nonsplit cases below. Each grouped row is
@@ -1768,7 +1795,9 @@ applied separately.
 At 17 this removes 16 by signs and 15 by traces. The twelve $288a1$
 comparisons normalize a split Cartan by the action of $\Z[i]$.
 The two $27a1$ comparisons normalize a nonsplit Cartan by the action
-of $\Z[\zeta_3]$. In each case transport the normalizer orbit of a
+of $\Z[\zeta_3]$. Indeed $17\equiv1\bmod4$ and $17\equiv2\bmod3$,
+so the two endomorphism rings reduce to $\F_{17}\times\F_{17}$
+and $\F_{17^2}$, respectively. Galois normalizes these algebras. In each case transport the normalizer orbit of a
 torsion basis to $E_d$ to obtain a noncuspidal rational point.
 The former contradict \cite[Thm.~1.1 and Cor.~1.2]{BPR}, the latter
 \cite[Thm.~1.2]{BDMTV}, whose seven points on
@@ -1793,7 +1822,9 @@ including at infinity where $u=1/X,w=vu^{g+1}$ give
 $5(w^2+u^{g+1}w)=u-u^{2g+2}$. The three residue discs have centers
 $\infty,(1,\pm1)$. The Cartier operator sends $X^i dX$ to
 $X^{(i-1)/2}dX$ for odd $i$ and to zero otherwise. Thus it is
-nilpotent, the $2$-rank is zero and $\#J(\F_2)$ is odd.
+nilpotent, the $2$-rank is zero and $\#J(\F_2)$ is odd. Here we use the identification of the
+$p$-rank in characteristic $p$ with the stable Cartier rank
+\cite{Serre}.
 
 Let $K_m$ be the kernel of reduction modulo $2^m$. Choose formal
 parameters dual at zero to $\omega_i=X^i dX/(2v+1)$, $0\le i<g$.
@@ -1837,9 +1868,11 @@ $w=M^{-1}\mathbf1$ satisfies $w_{j-1}=[v_2(j)\text{ even}]$ by
 recursion on $j$. Thus the three possible classes, in order at
 infinity, at finite depth one and at greater finite depth, are
 \[
- Z_\infty=1+\lambda^{2p-1},\quad
- Z_1=1+\frac{2\lambda^2}{1+\lambda^2},\quad
+ \begin{gathered}
+ Z_\infty=1+\lambda^{2p-1},\qquad
+ Z_1=1+\frac{2\lambda^2}{1+\lambda^2},\\
  Z_2=1+2\!\!\sum_{\substack{1\le j\le g\\v_2(j)\ {\rm even}}}\lambda^{2j}.
+ \end{gathered}
 \]
 In particular the halves at $X=1\pm4$ both give $Z_2$, equivalent
 to $\prod_{n\ge1,\ v_2(n)\ {\rm odd}}(1+\lambda^{p+n})$
@@ -1881,7 +1914,7 @@ The norms are $25,9,9,(2^{29}-1)^2$, so each element is positive
 at the unique real place.
 
 For $\alpha\in S$ write $e$ for its valuation parities at 5.
-Their sum is zero and Hilbert reciprocity gives
+Their sum is zero and Hilbert reciprocity \cite{Neu} gives
 $(U_i,\alpha)_\lambda=(-1)^{L_{5,i}\cdot e}$ by the odd-prime
 formula. A dyadic square forces all three bits equal by the first
 two rows, hence zero. The square norm gives real positivity, so
@@ -1926,7 +1959,15 @@ The ratio of coefficients up to sign is 1 modulo $\pi$. At $Y=\pi t$
 the cubic coefficient of the integral has valuation 3 since the
 exponents differ by a unit, and higher odd terms have valuation
 at least $n-3v_7(n)>3$. Strassmann leaves only $0,\pm\pi$,
-with zero a nonrational branch point. For $d=7$ the rank-zero
+with zero a nonrational branch point. In fact
+$C_{p,3}$ has equation $Y^2=1-4\eta X^p$,
+$\eta=-\theta^2-3\theta-2$. Near zero take
+$X=c_0(1-Y^2)^{1/p}$ with $c_0\equiv1\bmod\pi$.
+This gives the two integrands by pulling back $dX/Y, X\,dX/Y$.
+The points at $\pm\pi$ have $X=1$ and reduce to nonzero
+two-torsion under Abel embedding. Irreducibility of the defining
+odd-degree polynomial rules out global two-torsion, so they have
+infinite order. This explains why one linear condition suffices. For $d=7$ the rank-zero
 Jacobians of $D_{5,2},D_{11,0}$ have reduction order pairs
 $(730,1882705)$ and $(30517463376,371294)$ at $(3,11)$ and
 $(5,13)$ respectively. The gcds are 5 and 2. The first torsion
@@ -1977,7 +2018,8 @@ pairing. Any valid choices suffice since all three displayed
 logarithms are nonsquares. Good specialization preserves the pairing,
 contradicting both required signs.
 
-For $p>13$, $p\equiv13\bmod24$, both CM types still split.
+For $p>13$, $p\equiv13\bmod24$, both CM types still split,
+so \cite[Corollary 1.2]{BPR} applies to each.
 Equation \eqref{bealtrace} at 7 excludes $IV$, at 17 excludes
 $MR$. For $p\ge37$ the trace differences through 23 have absolute
 value below 34. Enumerating the character sum in Section 8 at
@@ -2008,7 +2050,19 @@ For $j=1536,-13824$ the degree-14 fields have class number one,
 but factoring
 $\operatorname{Res}_v(G_j,(d(v)T^2+1)^2+3(d(v)T^2+1)+9)$
 over $\Q$ gives a single degree-56 factor in each case.
-The cubic-twist descent remains open here.
+More precisely, for $v_0$ a root of $G_j$, the quadratic and
+cubic conditions on the twisted cover take the form
+\[
+ d(v_0)Y^2=d(v),\qquad
+ \frac{v-3\omega}{v-3\omega^2}
+ \frac{v_0-3\omega^2}{v_0-3\omega}
+ \in\Q(v_0,\omega)^{\times3},\qquad \omega=\zeta_3.
+\]
+The resultant above comes from adjoining a square root of
+$(3\omega-1)/d(v_0)$. The class number in degree 14 does not
+certify this cubic descent. The necessary condition
+$v_3(j(E_d))\ge6$ follows from $3\mid x$. We have not verified
+the global exclusion claimed in \cite{Jaswal}.
 
 Five further exclusions use the following $(p,W,q,a_q,\#)$ data.
 \[
@@ -2044,12 +2098,20 @@ For $b$ even there are two nodes $(w,w^2),(w^2,w)$, $w^2+w+1=0$.
 Their tangent quadratics have Artin--Schreier parameter of trace one,
 so both loops reverse and the trace is $-5$.
 
-For the local tests at 3 and 5 use
+For the local tests at 3 and 5 invert $X=-1/T$ and complete
+the square. Use
 $F(T)=T^6+10aT^3+12cT+5a^2$ of discriminant
 $2^{12}3^65^5b^{34}$. The reduction criteria of \cite[Thm.~1]{Liu}
 applied as in \cite[Prop.~7.4]{PVT} give potential good reduction
 away from divisors of $b$ and potential total toric reduction otherwise
-at these two primes. In the latter case the finite toric characters
+at these two primes. More explicitly, for $\ell\nmid b$ put
+$m=v_\ell(t)$ with rational normalization. At 5 the four tests
+in case (I) have valuations $(5,10,5,10)$ for $m<0$ and are
+integral for $m\ge0$. At 3 the five valuations in (V) are
+$(12,18,33,18,15)$ for $m\le-3$ and $(12,18,27,18,9)$ for $m=0$.
+For $m\ge5$ use (I) with
+$(2m-1,4m-7,m-3,3m-4)$ instead. For $\ell\mid b$,
+$v_\ell(t-1)\ge17$ fails both tests. In the latter case the finite toric characters
 are signs by real multiplication. For $3\nmid ab$ there are two
 triple clusters, for $5\nmid bc$ one quintuple cluster. Each clustered
 root has derivative valuation at least one, hence exactly one by
@@ -2106,9 +2168,14 @@ Consequently
  L_5\Rightarrow 6\mid a,\ 5\nmid bc,\qquad
  L_3\Rightarrow 10\mid c,\ 3\nmid ab .
 \]
-The special parameters $-1/8,9/8$ both have trace $-1$ at norm
+The special parameters (sometimes called ghosts) $-1/8,9/8$ both have trace $-1$ at norm
 four, forcing $2\mid c$. With the additional local exclusion of
-\cite[Thm.~7.18]{PVT} this becomes $6\mid c$. None gives a closure.
+\cite[Thm.~7.18]{PVT} this becomes $6\mid c$. For either such $t$, choose $h,k$ by CRT with
+$3h+1\equiv k\equiv0\bmod5$ and $h\equiv3k+1\equiv0\bmod17$.
+Taking $c=(-t)^h(t-1)^k$ makes $-tc^3$ a fifth power and
+$(t-1)c^3$ a seventeenth power, both units at every $q>3$.
+These local shadows explain the limitation of separate tests.
+None gives a closure.
 Likewise the terminal polynomial identity for $(13,13,7)$ in
 \cite{BDF} and the 24 nonzero resultants modulo 7 at 29 for
 $(3,5,7)$ in \cite{Chocian} do not certify the respective Selmer
@@ -2188,6 +2255,10 @@ of Section 2 nor evaluate the asymptotic cutoffs. The class number
 at 59 and the seventh-power rank bounds are published inputs.
 The records do not constitute a formal verification of this paper.
 
+\input{part_wave14a}
+
+\input{part_wave14b}
+
 \begin{thebibliography}{99}
 \bibitem{Abr} D. Abramovich, \emph{A high fibered power of a family of
 varieties of general type dominates a variety of general type},
@@ -2195,12 +2266,38 @@ Invent. Math. \textbf{128} (1997), 481--494, \arx{alg-geom/9604024}.
 \bibitem{AV} D. Abramovich and J. F. Voloch,
 \href{https://nyjm.albany.edu/j/1996/Abramovich-Voloch.pdf}{\emph{Lang's conjectures, fibered powers, and uniformity}},
 New York J. Math. \textbf{2} (1996), 20--34.
+\bibitem{BR} M. Baker and J. Rabinoff, \emph{The skeleton of the Jacobian, the Jacobian of the skeleton, and lifting meromorphic functions from tropical to algebraic curves}, \href{https://arxiv.org/abs/1308.3864}{arXiv:1308.3864}.
+\bibitem{Q13} J. S. Balakrishnan, N. Dogra, J. S. M\"uller, J. Tuitman and J. Vonk, \href{https://annals.math.princeton.edu/2019/189-3/p06}{\emph{Explicit Chabauty--Kim for the split Cartan modular curve of level 13}}, Ann. of Math. (2) \textbf{189} (2019), 885--944.
+\bibitem{BDMTV} J. S. Balakrishnan, N. Dogra, J. S. M\"uller, J. Tuitman and J. Vonk, \href{https://doi.org/10.1112/S0010437X23007170}{\emph{Quadratic Chabauty for modular curves: algorithms and examples}}, Compos. Math. \textbf{159} (2023).
+\bibitem{BDF} A. J. Best, S. R. Dahmen and N. Freitas, \emph{On the generalized Fermat equation $x^{13}+y^{13}=z^n$}, \href{https://arxiv.org/abs/2510.12092}{arXiv:2510.12092}.
+\bibitem{BPR} Y. Bilu, P. Parent and M. Rebolledo, \href{https://doi.org/10.5802/aif.2781}{\emph{Rational points on $X_0^+(p^r)$}}, Ann. Inst. Fourier \textbf{63} (2013), 957--984.
+\bibitem{Multi} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$}, \href{https://arxiv.org/abs/1703.06530}{arXiv:1703.06530}.
+\bibitem{BCI} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{On Darmon's program for the generalized Fermat equation, I}, J. Reine Angew. Math. \textbf{822}, \href{https://arxiv.org/abs/2205.15861}{arXiv:2205.15861}.
+\bibitem{BCII} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{On Darmon's program for the generalized Fermat equation, II}, Math. Comp. \textbf{94}, \href{https://arxiv.org/abs/2308.07062}{arXiv:2308.07062}.
+\bibitem{BK} S. Bloch and K. Kato, \emph{$L$-functions and Tamagawa numbers of motives}, The Grothendieck Festschrift I, Progr. Math. \textbf{86} (1990), 333--400.
+\bibitem{BLR} S. Bosch, W. L\"utkebohmert and M. Raynaud,
+\emph{N\'eron Models}, Ergeb. Math. Grenzgeb. (3) \textbf{21}, Springer, 1990.
+\bibitem{BCDT} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+\emph{On the modularity of elliptic curves over $\Q$: wild 3-adic
+exercises}, J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+\bibitem{BD} C. Breuil and F. Diamond, \href{https://www.imo.universite-paris-saclay.fr/~christophe.breuil/PUBLICATIONS/extensions.pdf}{\emph{Formes modulaires de Hilbert modulo $p$ et valeurs d'extensions entre caract\`eres galoisiens}}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{47} (2014), 905--974.
 \bibitem{Br} Y. Brunebarbe, \emph{A strong hyperbolicity property of
 locally symmetric varieties}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
 \textbf{53} (2020), 1545--1560.
-\bibitem{Chev} A. V. Sutherland,
-\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes24.pdf}{\emph{Number theory I}, Lecture 24},
-MIT, 2019, Theorem 24.9 (Chevalley's ambiguous class number formula).
+\bibitem{CGK} P.-J. Cazorla Garc\'ia, A. Koutsianas and L. Villagra-Torcomian, \emph{The generalized Fermat equation $Ax^2+By^r=Cz^p$ and applications}, \href{https://arxiv.org/abs/2605.02632}{arXiv:2605.02632}.
+\bibitem{CK} I. Chen and A. Koutsianas, \emph{A modular approach to Fermat equations of signature $(p,p,5)$ using Frey hyperelliptic curves}, \href{https://arxiv.org/abs/2210.02316}{arXiv:2210.02316}.
+\bibitem{CKS} I. Chen and A. Koutsianas, \emph{Darmon's program: a survey}, \href{https://arxiv.org/abs/2507.15149}{arXiv:2507.15149}.
+\bibitem{CS} I. Chen and S. Siksek, \href{https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf}{\emph{Perfect powers expressible as sums of two cubes}}, J. Algebra \textbf{322} (2009).
+\bibitem{Chocian} P. Chocian, \href{https://arxiv.org/abs/2609.26996}{\emph{The primitive generalized Fermat equation $x^3+y^5=z^7$: a computer-assisted proof}}, arXiv:2609.26996, \S\S2,6.
+\bibitem{CR} C. W. Curtis and I. Reiner, \emph{Representation Theory
+of Finite Groups and Associative Algebras}, Interscience, 1962.
+\bibitem{DS} S. R. Dahmen and S. Siksek, \href{https://arxiv.org/abs/1309.4030}{\emph{Perfect powers expressible as sums of two fifth or seventh powers}}, Acta Arith. \textbf{164} (2014), 65--100.
+\bibitem{Darmon} H. Darmon, \emph{Rigid local systems, Hilbert modular forms, and Fermat's last theorem}, Duke Math. J. \textbf{102} (2000), 413--449.
+\bibitem{DG} H. Darmon and A. Granville,
+\href{https://doi.org/10.1112/blms/27.6.513}{\emph{On the equations
+$z^m=F(x,y)$ and $Ax^p+By^q=Cz^r$}},
+Bull. London Math. Soc. \textbf{27} (1995), 513--543.
+\bibitem{DM} P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves of given genus}, Publ. Math. IH\'ES \textbf{36} (1969), 75--109. See also \href{https://stacks.math.columbia.edu/tag/0E99}{Stacks Project, Tag 0E99}.
 \bibitem{Eriksson} Eriksson,
 \href{https://airr.science/papers/ARR-2026-2VBSQVVEPW9CC9JR/}{\texttt{ARR-2026-2VBSQVVEPW9CC9JR}},
 2026, preprint on the seventeenth-power family.
@@ -2209,51 +2306,51 @@ $\operatorname{PGL}_2(k)$}, \arx{1112.1999}.
 \bibitem{Faltings} G. Faltings, \emph{Endlichkeitss\"atze f\"ur
 abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math.
 \textbf{73} (1983), 349--366, erratum \textbf{75} (1984), 381.
+\bibitem{Fre} N. Freitas, \emph{On the Fermat-type equation $x^3+y^3=z^p$}, \href{https://arxiv.org/abs/1601.06361}{arXiv:1601.06361}.
+\bibitem{FNS} N. Freitas, B. Naskr\k{e}cki and M. Stoll, \href{https://doi.org/10.1112/S0010437X19007693}{\emph{The generalized Fermat equation with exponents $2,3,n$}}, Compos. Math. \textbf{156} (2020), 77--113.
 \bibitem{GM} L. Greni\'e and G. Molteni, \emph{Explicit versions of
 the prime ideal theorem for Dedekind zeta functions under GRH},
 \arx{1312.4463}.
 \bibitem{Jaswal} M. Jaswal,
 \href{https://manvirjaswal.github.io/papers/x2-y3-zn/}{preprint and accompanying materials on $x^2+y^3=z^n$},
 2026, especially \S\S16--17.
+\bibitem{KT} C. B. Khare and J. A. Thorne, \emph{Automorphy of some residually $S_5$ Galois representations}, \href{https://arxiv.org/abs/1503.03796}{arXiv:1503.03796}.
+\bibitem{Langlands} R. P. Langlands, \emph{Base Change for
+$\mathrm{GL}(2)$}, Ann. of Math. Stud. \textbf{96}, Princeton, 1980.
+\bibitem{Liu} Q. Liu, \href{https://www.math.u-bordeaux.fr/~qliu/articles/genre2.pdf}{\emph{Courbes stables de genre 2 et leur sch\'ema de modules}}, Math. Ann. \textbf{295} (1993), 201--222.
 \bibitem{Cat} P. Mih\u{a}ilescu, \emph{Primary cyclotomic units and
 a proof of Catalan's conjecture}, J. Reine Angew. Math.
 \textbf{572} (2004), 167--195.
-\bibitem{EV} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
-family 383, December 2026. Line numbers refer to the released TeX source.
+\bibitem{Mum} D. Mumford, \emph{Abelian Varieties}, Oxford University Press, 1970.
+\bibitem{Neu} J. Neukirch, \emph{Algebraic Number Theory}, Grundlehren
+\textbf{322}, Springer, 1999.
 \bibitem{ABC} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{\emph{The $abc$ conjecture}},
 family 383, December 2026.
+\bibitem{EV} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+family 383, December 2026. Line numbers refer to the released TeX source.
 \bibitem{ERH} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
 family 384, December 2026.
-\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic
-Curves}, second ed., Graduate Texts in Math. \textbf{106}, Springer, 2009.
-\bibitem{Zar} Yu. G. Zarhin, \emph{Abelian varieties, quaternion trick
-and endomorphisms}, \arx{2010.07995}.
-\bibitem{BR} M. Baker and J. Rabinoff, \emph{The skeleton of the Jacobian, the Jacobian of the skeleton, and lifting meromorphic functions from tropical to algebraic curves}, \href{https://arxiv.org/abs/1308.3864}{arXiv:1308.3864}.
-\bibitem{BDF} A. J. Best, S. R. Dahmen and N. Freitas, \emph{On the generalized Fermat equation $x^{13}+y^{13}=z^n$}, \href{https://arxiv.org/abs/2510.12092}{arXiv:2510.12092}.
-\bibitem{Multi} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$}, \href{https://arxiv.org/abs/1703.06530}{arXiv:1703.06530}.
-\bibitem{BCI} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{On Darmon's program for the generalized Fermat equation, I}, J. Reine Angew. Math. \textbf{822}, \href{https://arxiv.org/abs/2205.15861}{arXiv:2205.15861}.
-\bibitem{BCII} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{On Darmon's program for the generalized Fermat equation, II}, Math. Comp. \textbf{94}, \href{https://arxiv.org/abs/2308.07062}{arXiv:2308.07062}.
-\bibitem{BK} S. Bloch and K. Kato, \emph{$L$-functions and Tamagawa numbers of motives}, The Grothendieck Festschrift I, Progr. Math. \textbf{86} (1990), 333--400.
-\bibitem{BD} C. Breuil and F. Diamond, \href{https://www.imo.universite-paris-saclay.fr/~christophe.breuil/PUBLICATIONS/extensions.pdf}{\emph{Formes modulaires de Hilbert modulo $p$ et valeurs d'extensions entre caract\`eres galoisiens}}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{47} (2014), 905--974.
-\bibitem{CGK} P.-J. Cazorla Garc\'ia, A. Koutsianas and L. Villagra-Torcomian, \emph{The generalized Fermat equation $Ax^2+By^r=Cz^p$ and applications}, \href{https://arxiv.org/abs/2605.02632}{arXiv:2605.02632}.
-\bibitem{CK} I. Chen and A. Koutsianas, \emph{A modular approach to Fermat equations of signature $(p,p,5)$ using Frey hyperelliptic curves}, \href{https://arxiv.org/abs/2210.02316}{arXiv:2210.02316}.
-\bibitem{CKS} I. Chen and A. Koutsianas, \emph{Darmon's program: a survey}, \href{https://arxiv.org/abs/2507.15149}{arXiv:2507.15149}.
-\bibitem{CS} I. Chen and S. Siksek, \href{https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf}{\emph{Perfect powers expressible as sums of two cubes}}, J. Algebra \textbf{322} (2009).
-\bibitem{Darmon} H. Darmon, \emph{Rigid local systems, Hilbert modular forms, and Fermat's last theorem}, Duke Math. J. \textbf{102} (2000), 413--449.
-\bibitem{DM} P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves of given genus}, Publ. Math. IH\'ES \textbf{36} (1969), 75--109. See also \href{https://stacks.math.columbia.edu/tag/0E99}{Stacks Project, Tag 0E99}.
-\bibitem{Fre} N. Freitas, \emph{On the Fermat-type equation $x^3+y^3=z^p$}, \href{https://arxiv.org/abs/1601.06361}{arXiv:1601.06361}.
-\bibitem{KT} C. B. Khare and J. A. Thorne, \emph{Automorphy of some residually $S_5$ Galois representations}, \href{https://arxiv.org/abs/1503.03796}{arXiv:1503.03796}.
 \bibitem{PVT} A. Pacetti and L. Villagra Torcomian, \emph{On the generalized Fermat equation of signature $(5,p,3)$}, \href{https://arxiv.org/abs/2512.17845}{arXiv:2512.17845}.
 \bibitem{PVTdata} A. Pacetti and L. Villagra Torcomian, \href{https://github.com/lucasvillagra/GFE-5p3/tree/e88f914c577ab6cf9a45e5cdd82c1993477fb423/Outputs}{\emph{GFE-5p3}, outputs at revision \texttt{e88f914}}, \texttt{TheoremA.txt} and \texttt{Data.txt}.
-\bibitem{Q13} J. S. Balakrishnan, N. Dogra, J. S. M\"uller, J. Tuitman and J. Vonk, \href{https://annals.math.princeton.edu/2019/189-3/p06}{\emph{Explicit Chabauty--Kim for the split Cartan modular curve of level 13}}, Ann. of Math. (2) \textbf{189} (2019), 885--944.
-\bibitem{BDMTV} J. S. Balakrishnan, N. Dogra, J. S. M\"uller, J. Tuitman and J. Vonk, \href{https://doi.org/10.1112/S0010437X23007170}{\emph{Quadratic Chabauty for modular curves: algorithms and examples}}, Compos. Math. \textbf{159} (2023).
-\bibitem{BPR} Y. Bilu, P. Parent and M. Rebolledo, \href{https://doi.org/10.5802/aif.2781}{\emph{Rational points on $X_0^+(p^r)$}}, Ann. Inst. Fourier \textbf{63} (2013), 957--984.
-\bibitem{Chocian} P. Chocian, \href{https://arxiv.org/abs/2609.26996}{\emph{The primitive generalized Fermat equation $x^3+y^5=z^7$: a computer-assisted proof}}, arXiv:2609.26996, \S\S2,6.
-\bibitem{DS} S. R. Dahmen and S. Siksek, \href{https://arxiv.org/abs/1309.4030}{\emph{Perfect powers expressible as sums of two fifth or seventh powers}}, Acta Arith. \textbf{164} (2014), 65--100.
-\bibitem{FNS} N. Freitas, B. Naskr\k{e}cki and M. Stoll, \href{https://doi.org/10.1112/S0010437X19007693}{\emph{The generalized Fermat equation with exponents $2,3,n$}}, Compos. Math. \textbf{156} (2020), 77--113.
-\bibitem{Liu} Q. Liu, \href{https://www.math.u-bordeaux.fr/~qliu/articles/genre2.pdf}{\emph{Courbes stables de genre 2 et leur sch\'ema de modules}}, Math. Ann. \textbf{295} (1993), 201--222.
 \bibitem{Raynaud} M. Raynaud, \href{https://doi.org/10.24033/bsmf.1779}{\emph{Sch\'emas en groupes de type $(p,\ldots,p)$}}, Bull. Soc. Math. France \textbf{102} (1974), 241--280.
+\bibitem{Serre} J.-P. Serre, \emph{Sur la topologie des vari\'et\'es
+alg\'ebriques en caract\'eristique $p$}, in \emph{Symposium internacional
+de topolog\'ia algebraica}, Mexico, 1958, 24--53.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic
+Curves}, second ed., Graduate Texts in Math. \textbf{106}, Springer, 2009.
 \bibitem{Stoll} M. Stoll, \href{https://doi.org/10.1007/978-3-319-70566-8_28}{\emph{Chabauty without the Mordell--Weil group}}, in \emph{Algorithmic and Experimental Methods in Algebra, Geometry, and Number Theory}, Springer, 2018. Numbering follows \href{https://arxiv.org/abs/1506.04286}{arXiv:1506.04286}.
 \bibitem{Sturm} J. Sturm, \emph{On the congruence of modular forms}, Number Theory (New York, 1984--1985), Lecture Notes in Math. \textbf{1240} (1987), 275--280.
+\bibitem{Chev} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes24.pdf}{\emph{Number theory I}, Lecture 24},
+MIT, 2019, Theorem 24.9 (Chevalley's ambiguous class number formula).
+\bibitem{Zar} Yu. G. Zarhin, \emph{Abelian varieties, quaternion trick
+and endomorphisms}, \arx{2010.07995}.
+\bibitem{AGLT1} M. Allen, B. Grove, L. Long and F.-T. Tu, \emph{Explicit hypergeometric modularity I}, \arx{2404.00711}.
+\bibitem{AGLT2} M. Allen, B. Grove, L. Long and F.-T. Tu, \emph{Explicit hypergeometric modularity II}, \arx{2411.15116}.
+\bibitem{FLS} N. Freitas, B. V. Le Hung and S. Siksek, \emph{Elliptic curves over real quadratic fields are modular}, Invent. Math. \textbf{201} (2015), 159--206, \arx{1310.7088}.
+\bibitem{GLRT3} B. Grove, L. Long, J. Rosen and F.-T. Tu, \emph{Explicit hypergeometric modularity III}, \arx{2607.25173}.
+\bibitem{GP} A. Golfieri Madriaga and A. Pacetti, \emph{Hypergeometric Frey varieties and generalized Fermat equations}, \arx{2412.08804}.
+\bibitem{GPRV} A. Golfieri Madriaga, A. Pacetti and F. Rodriguez-Villegas, \emph{Hypergeometric motives and Frey representations}, \arx{2603.17978}.
+\bibitem{MMR} B. Martin, C. Mauduit and J. Rivat, \emph{Th\'eor\`eme des nombres premiers pour les fonctions digitales}, Acta Arith. \textbf{165} (2014), 11--45.
 \end{thebibliography}
 \end{document}

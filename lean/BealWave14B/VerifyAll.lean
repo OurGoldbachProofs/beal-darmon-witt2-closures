@@ -1,0 +1,40 @@
+import BealWave14B.MainAssembly
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+#print axioms BealWave14B.orbifold_euler_margin_ge_two_sevenths
+#print axioms BealWave14B.equal_v2_order_simultaneous_neg_one
+#print axioms BealWave14B.ord_three_mod_four_gives_neg_one
+#print axioms BealWave14B.ord_two_even_gives_neg_one
+#print axioms BealWave14B.gp62_counterexample_t_neg_two
+#print axioms BealWave14B.beal_57_local_countermodel_congruences
+#print axioms BealWave14B.betti_rank_unbounded
+#print axioms BealWave14B.fourCusp_eq71_poly_identity
+#print axioms BealWave14B.fourCusp_eq71_rat_identity
+#print axioms BealWave14B.fourCusp_pole_remainders
+#print axioms BealWave14B.fourCusp_bezout_resultant_five
+#print axioms BealWave14B.fourCusp_mod5_cross_ratio_forcing
+#print axioms BealWave14B.beal_25p_reducible_branch_finite_ratios
+#print axioms BealWave14B.exists_p_bound_of_finite_ratios
+#print axioms BealWave14B.theorem_C_cofinite_modularity
+#print axioms BealWave14B.theorem_A_3qp_asymptotic_closure
+#print axioms BealWave14B.theorem_B_25p_complete_asymptotic_closure
+#print axioms BealWave14B.asymptotic_beal_closure_4qp_of_2qp
+#print axioms BealWave14B.theorem_C_rqp_asymptotic_closure
+#print axioms BealWave14B.theorem_C_57p_forced_2divy_and_coprime70
+#print axioms BealWave14B.evenTwoValCount_mod_two_eq_popcount
+#print axioms BealWave14B.thue_morse_odd_cancellation
+#print axioms BealWave14B.thm2_f2_column_exclusion
+#print axioms BealWave14B.beal_55p_thue_morse_closure
+#print axioms BealWave14B.telescoping_artin_tail_eq
+#print axioms BealWave14B.beal_55p_prescreen_density_ge_one_twelfth
+#print axioms BealWave14B.cert_55_p79_f2_full_rank_and_exclusion
+#print axioms BealWave14B.cert_55_p83_103_107_113_f2_exclusion
+#print axioms BealWave14B.bernstein2D_lower_bound
+#print axioms BealWave14B.monotone_left_endpoint_min
+#print axioms BealWave14B.bernGrid_all_six_primes_certified
+#print axioms BealWave14B.genusXnsPlus_six_primes
+#print axioms BealWave14B.proposition_4_jns_plus_ranks
+#print axioms BealWave14B.wave14b_unconditional_core_bundle
+#print axioms BealWave14B.wave14b_master_theorem_bundle
