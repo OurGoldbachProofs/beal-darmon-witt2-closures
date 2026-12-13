@@ -1,0 +1,2259 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\IfFileExists{rsfs10.tfm}{\usepackage{mathrsfs}}{\let\mathscr\mathcal}
+\usepackage[margin=1.25in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniform residual images, Witt vectors and generalized Fermat equations},pdfauthor={Anon.}}
+\emergencystretch=1.5em
+\raggedbottom
+\numberwithin{equation}{section}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Roman{mainthm}}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\tow}{tow}
+\DeclareMathOperator{\rad}{rad}
+\allowdisplaybreaks
+\title[Residual images and generalized Fermat equations]{Uniform residual images, length-two Witt vectors and generalized Fermat equations}
+\author{Anon.}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+We use uniform point counts on Siegel moduli spaces to prove a
+bounded-degree form of Darmon's large image assertion and a
+Frey--Mazur theorem for common simple subquotients. The two arguments
+count polarizations and gluings, respectively. For coprime hyperbolic
+sums of powers we shorten the effective height tower by two levels
+using length-two Witt vectors. A separate argument on products of
+projective lines gives coefficient-independent bounds for the number
+of term triples and identifies three exceptional families.
+We give a modular asymptotic argument for signature $(4,5,p)$.
+At fixed exponents we exclude $(3,4,17)$, prove the local halving
+formula proposed by Stoll and apply it to $(5,5,59)$, and use
+Weil pairings to exclude $(3r,4m,pk)$ for $r\ge2$ and primes
+$p\equiv13\bmod24$. The last argument leaves two branches when
+$r=1$ and $p=13$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+
+A congruence between two abelian varieties can be used to construct
+many principally polarized quotients of a single source. To recover
+a homomorphism one must control how often these quotients coincide.
+For real multiplication the same question arises even with a single
+variety, when a small residual image supplies extra endomorphisms
+of the torsion. The uniformity we need concerns one field at a time.
+Throughout, $G_F$ denotes the absolute Galois group of a number field
+$F$, and $p$ denotes a rational prime unless specified otherwise.
+
+\begin{mainthm}[Darmon large image]
+For every totally real field $K$ of degree $g$ and integer $d\ge1$
+there is a $P(K,d)$ with the following property. If $[F:\Q]\le d$,
+$A/F$ is an abelian variety of dimension $g$ and
+$\End_F^0 A=\End_{\bar F}^0 A=K$, then for every $p>P(K,d)$,
+\[
+ p\nmid[\OO_K:\End_{\bar F} A],\qquad
+ \bar\rho_{A,\mathfrak p}(G_F)\supseteq\SL_2(k_{\mathfrak p})
+ \quad(\mathfrak p\mid p).
+\]
+Here $k_{\mathfrak p}=\OO_K/\mathfrak p$ and reduction may use any
+stable $\OO_{K,\mathfrak p}$-lattice in the local rational Tate module.
+\end{mainthm}
+
+\begin{mainthm}[Common simple subquotients]
+Given positive integers $g_1,g_2,d$, there is a $P$ such that for
+$[F:\Q]\le d$, abelian varieties $X_i/F$ of dimensions at most $g_i$
+and $p>P$, a common nonzero simple $\F_p[G_F]$-subquotient of
+$X_1[p]$ and $X_2[p]$ implies $\Hom_F(X_1,X_2)\ne0$.
+\end{mainthm}
+
+In particular two elliptic curves with isomorphic $p$-torsion are
+then $F$-isogenous. Neither theorem gives a small numerical cutoff.
+For an explicit bound we instead use a feature of pure powers.
+Call integers $e_i\ge2$ hyperbolic if $\sum_i1/e_i<1$, and set
+$\tow_0(t)=t$, $\tow_{j+1}(t)=2^{\tow_j(t)}$.
+
+\begin{mainthm}[Length two]
+Let $U_1+U_2=U_3$ be coprime positive integers and $(e_i)$ hyperbolic.
+If $U_i=X_i^{e_i}$ with positive integral $X_i$, then
+$U_3\le\tow_4(500\,000\,007)$. The same holds if each positive prime
+valuation of $U_i$ is merely required to be at least $e_i$.
+\end{mainthm}
+
+\begin{mainthm}[Uniform counting]
+There are computable absolute constants $D_4,D_7$. Fix arbitrary
+positive integers $a,b,c$. Count distinct ordered triples of terms in
+\[
+ aX^{e_1}+bY^{e_2}=cZ^{e_3},\qquad X,Y,Z\in\Z_{>0}.
+\]
+For pairwise coprime bases and any fixed hyperbolic signature the
+count is at most $D_7$. The same bound holds for the union over
+hyperbolic signatures if in addition the terms are pairwise coprime
+or the coefficients are pairwise coprime. For $\gcd(X,Y,Z)=1$ alone
+and fixed signature the bound holds except for permutations of
+\[
+ (2,3,r),\ r\ge7,\qquad (2,4,r),\ r\ge5,\qquad (3,3,r),\ r\ge4.
+\]
+Each exception has unbounded count as coefficients vary, even with
+all bases greater than one. In every bounded case restricted to
+$e_i\ge3$ one may use $D_4$.
+\end{mainthm}
+
+For unit coefficients, primitivity implies pairwise coprimality.
+We call a signature excluded if no signed sum of the three powers of
+nonzero integers with overall gcd one vanishes. The signs are
+independent. Exclusion passes to positive multiples in each slot.
+
+\begin{mainthm}[A modular asymptotic result]
+There is an absolute $P$ such that for all primes $p>P$ the equation
+$x^4+y^5=z^p$ has no primitive integer solution with $xyz\ne0$.
+\end{mainthm}
+\begin{mainthm}[The seventeenth power]
+Every primitive integer solution of $x^3+y^4=z^{17}$ has $xyz=0$.
+Thus $(3r,4m,17k)$ is excluded for all integers $r,m,k\ge1$.
+\end{mainthm}
+\begin{mainthm}[Halving and fifth powers]
+For each prime $p=2g+1\ge7$ put $\lambda^p=2$.
+On $5Y^2=4X^p+1$ take the points in the dyadic disc of $(1,1)$
+with $X=1\pm4$. The unique local halves of their Abel differences
+from $(1,1)$ have the same descent class, represented by
+\[
+ 1+2\sum_{\substack{1\le j\le g\\v_2(j)\ {\rm even}}}\lambda^{2j}
+ \quad\text{in }\Q_2(\lambda)^\times/\Q_2(\lambda)^{\times2}.
+\]
+This is \cite[Conjecture 8.6]{Stoll}. For every prime $7\le p\le59$,
+$a^5+b^5=c^p$ has no primitive nonzero integral solution.
+The signatures $(7,7,5)$ and $(7,7,11)$ are also excluded.
+\end{mainthm}
+\begin{mainthm}[A valuation obstruction]
+For every prime $p\equiv13\pmod{24}$ a primitive solution of
+$x^3+y^4=z^p$ with $xyz\ne0$ satisfies
+\[
+ v_2(x)=1,\quad 3\mid x,\quad 2\nmid y,\quad
+ y^2\equiv1,7\pmod9,\quad \gcd(z,6)=1.
+\]
+Consequently $(3r,4m,pk)$ is excluded for all integers $r\ge2$,
+$m,k\ge1$, including at $p=13$.
+\end{mainthm}
+
+\subsection{Inputs and scope}
+We use the proved December 12 theorems of OpenAI in their source
+versions. In family 383, effective truncated Vojta
+\cite[Theorem A, \texttt{Vojta/main.tex}, lines 252--289]{EV} gives
+off a computable proper closed set
+\[
+ h_{K_X+D}\le d(F)+N_S^{(1)}(D,\cdot)+\eps h_A+C
+\]
+for bounded relative degree, big $A$ and a reduced normal crossings
+boundary on a smooth proper integral variety. In positive dimension
+one can prescribe any integer $C$. Strong Bombieri--Lang
+\cite[Theorem C(i), same file, lines 436--452]{EV} gives finiteness
+off the geometric exceptional set for empty boundary over every
+finitely generated extension of a finitely generated characteristic
+zero field. Effective $abc$ \cite[\texttt{ABC/main.tex}, lines 124--137]{ABC}
+bounds the sum $c$ of coprime positive integers $a,b$ by
+\[
+ \max\{\tow_6(10^{15}(1+\lceil1/\eps\rceil)),\rad(abc)^{1+\eps}\}
+ \qquad(\eps>0).
+\]
+Finally family 384 \cite[Theorem \texttt{r:main}, \texttt{ERH/main.tex},
+lines 104--107]{ERH} puts every zero of every Dedekind zeta function
+in the open critical strip on the critical line.
+
+Every concrete exclusion uses exclusively peer-reviewed literature,
+these proved December 12 theorems, and the derivations and deterministic
+certificates given here. Unrefereed manuscripts are compared for
+overlap and are never black-box inputs to a concrete exclusion.
+We separate the modular reductions depending on such inputs from
+the fixed-exponent proofs. In particular an analytic class group
+hypothesis and the completeness of a Selmer computation are distinct
+issues.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Signature & Scope of the conclusion\\
+\midrule
+$(3,4,p)$ & $11,17$ excluded, two branches at $13$\\
+$(3r,4m,pk)$ & $r\ge2$, $p\equiv13\bmod24$ excluded\\
+$(5,5,p)$ & $7,11,13,17,19,23,29,31,37,41,43,47,53,59$ excluded\\
+$(7,7,p)$ & $5,11$ excluded\\
+$(3,5,17)$ & Local restrictions only\\
+$(13,13,7),(3,5,7)$ & Preprint computations only partly checked\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourteen primes in the third row include Stoll's range through
+$53$ and the additional prime $59$. Eriksson
+\cite{Eriksson} explicitly treats the seventeenth-power family.
+Jaswal's claims \cite{Jaswal} overlap both that family and the
+higher powers at $13$. We make no priority claim. In particular,
+Theorem VIII does not settle $(3,4,13)$.
+
+\section{Uniform counting on Siegel moduli spaces}
+
+Fix a prime $n>12h$ and a primitive $n$th root of unity. Write
+$X=\mathcal A_h(n)$ over $k_0=\Q(\zeta_n)$ for the fine moduli
+space with the corresponding full symplectic level. Brunebarbe
+\cite[Theorem 1.4]{Br} makes every positive-dimensional geometric
+subvariety of this open space of general type on a smooth projective
+model. We call this property GeM. We use no assertion about
+subvarieties of the boundary.
+
+\begin{lemma}
+For each $D$ there is a bound $U(h,n,D)$ on $\#X(L)$, separately
+for each $L\supseteq k_0$ with $[L:\Q]\le D$. Given equations for
+the space, a bound can be computed.
+\end{lemma}
+\begin{proof}
+On a common birational open, Theorem C(i) implies the weak Lang
+assertion of non-density in positive dimension. The field quantifier
+includes the function fields used in the fibered power argument.
+Apply Abramovich \cite[Theorem 0.1]{Abr} and Abramovich--Voloch
+\cite[Theorem 1.7 and Proposition 2.1]{AV} to the constant family
+and take a maximum over relative degrees $1\le e\le D/(n-1)$,
+zero for an empty range. This counts no union over fields.
+
+For effectivity we give the termination argument, since the geometric
+exceptional set in Theorem C need not be computed.
+
+\smallskip\noindent
+(1) On a smooth geometrically integral projective general type target
+$T/E$ of positive dimension choose very ample $H$ and search for a
+nonzero section of $mK_T-2H$. Bigness ensures termination.
+Present $K_T=L_1-L_2$ by generated bundles and the big bundle
+$A=mK_T-H$ by $mL_1-(mL_2+H)$. All product sections with the local
+maximum norm give exactly $h_A=mh_K-h_H$. Use Theorem A with
+$r=1$, empty boundary, $\eps=1/m$ and $C=-|\disc E|-1$.
+Outside its exceptional set we would have
+$0\le h_H/m\le d(E)+C<0$. Thus all $E$-points are covered.
+
+\smallskip\noindent
+(2) For a family $Y\to B$ with GeM fibers over a fixed number field,
+induct lexicographically on maximum fiber dimension and base
+dimension. Work on finite affine covers, reduce, split geometric
+components over finite extensions and shrink the base, treating
+discarded strata by induction. Zero-dimensional fibers are bounded
+by B\'ezout. Count smaller relative dimensions separately.
+For the remaining components of relative dimension $r>0$, some
+fiber power $j$ admits on each dominant component a dominant rational
+map to a positive-dimensional general type target by \cite{Abr,AV}.
+Indeed one spreads out smooth projective generic models. After
+separating $c$ geometric branches, at least $j/c$ coordinates lie
+on one branch and projection dominates the corresponding power.
+The same pigeonhole argument handles several total components.
+
+Interleave searches over powers, number fields, models, rational
+maps and the section certificates of (1). Complex witnesses descend
+to algebraic numbers by spreading out their finitely many equations
+and open conditions, including smoothness, nonvanishing and full
+generic differential rank, and taking a closed point. For each
+dominant component pull back the set in (1), adding indeterminacy,
+component intersections and vertical components. Taking all conjugates
+still gives a proper subset on each dominant component. Shrink again
+so the resulting closed set $Z$ has $\dim Z_b<jr$.
+
+\smallskip\noindent
+(3) Choose all monomials through the maximum block degree of the
+equations of $Z$, including $1$, as affine Veronese coordinates
+$\nu$. Each equation becomes multilinear in the $j$ blocks.
+It vanishes on $\nu(Y_b(E))^j$, hence on the product of the linear
+spans. For the inverse image $W$ of this span,
+$j\dim(Y_b\cap W)<jr$ whenever the intersection is nonempty.
+Parametrize all possible spans by Grassmannians, stratifying by
+intersection dimension and retaining dimensions below $r$.
+These families remain GeM. Induction applies without recognizing
+which span is the actual one.
+
+\smallskip\noindent
+(4) Over the parameter space of separable monic degree $e$
+polynomials take restriction of scalars along the universal finite
+\'etale algebra. Geometric fibers are $X^e$, again GeM by
+\cite[\S3.2]{AV}. Indeed project a subvariety to one factor,
+take Stein factorization on smooth models and use additivity of
+Kodaira dimension over a general type base, inducting on the
+remaining factors for the general fiber. A point image simply
+removes a factor. Each field has a primitive element, and on the
+corresponding fiber the $k_0$-points are precisely the required
+field points. One may work on each affine chart of $X$ separately.
+\end{proof}
+
+\subsection{A common field and descent}
+Suppose a collection of principally polarized targets of dimension
+$h$ receives isogenies of degree prime to $n$ over $F'$ from the
+same $Y$. Take
+\[
+ L=F'(Y[n],\mu_n),\qquad [L:F']\le(n-1)|\GL_{2h}(\F_n)|.
+\]
+The torsion isomorphisms allow a separate symplectic basis for each
+target over $L$. Forgetting level therefore bounds the number of
+polarized $L$-classes by the lemma. The forms of one such class
+with representative $(B,\lambda)/F'$ inject into
+$H^1(\operatorname{Gal}(L/F'),\operatorname{Aut}_L(B,\lambda))$
+by $i\mapsto(i^{-1}\sigma(i))_\sigma$, since equality of cocycle
+classes gives a descending isomorphism. There are at most
+$|\GL_{2h}(\F_3)|^{[L:F']}$ forms. Indeed polarized automorphisms
+preserve integral homology and a positive metric, so form a finite
+group. Every finite integral matrix group injects modulo $3$.
+For a prime order $\ell$ element $1+3^jB$ in the kernel with
+$j\ge1$ maximal, expansion modulo $3^{j+1}$ for $\ell\ne3$ and
+$3^{j+2}$ for $\ell=3$ leaves the linear term nonzero.
+
+We use repeatedly the following lattice description. For a polarization
+with Riemann form $E$ on $\Lambda$ its kernel is
+$\Lambda^\#/\Lambda$ with pairing $\exp(2\pi i E)$ on lifts.
+A stable isotropic subgroup corresponds to an enlarged lattice on
+which $E$ is integral. The form remains positive and the resulting
+quotient polarization pulls back to the given one. Uniqueness in the
+rational isogeny category gives descent. The new kernel is
+$H^\perp/H$, so maximal isotropic quotients are principally polarized.
+
+\section{Real multiplication and the proof of Theorem I}
+
+\subsection{Integral representatives}
+Put $R=\OO_K$, $O=\End_{\bar F}A$, $\mathfrak p\mid p$,
+$k=R/\mathfrak p$, $q=|k|$. Rational homology has $K$-dimension
+two, as does each local Tate component over its completion by
+comparison. Fix a complex embedding and write $\Lambda$ for integral
+homology. All geometric endomorphisms descend since their rational
+classes do and the Hom group is torsion free. For $mR\subset O$ and
+an integral basis $\mathcal B$ of $R$,
+\[
+ R\Lambda/\Lambda=\sum_{u\in\mathcal B}(mu)A[m].
+\]
+Thus saturation is an $F$-quotient with endomorphism ring $R$.
+Its degree is unrestricted. We choose the common level field only
+after this replacement and the following normalization.
+
+Changing stable local lattice preserves the characteristic polynomials
+and hence only the semisimplification a priori by Brauer--Nesbitt.
+For example $\operatorname{diag}(1,1+p)$ reduces to a scalar in the
+standard basis and to a nontrivial unipotent in the basis
+$e_1,(e_2-e_1)/p$. Thus even an argument starting from a split
+Cartan must treat the Borel case on the new lattice. We prove the
+whole assertion there first. Absolute irreducibility will then
+identify the actual reductions, also on restriction to the bounded
+extensions used below.
+
+Take an $F$-polarization $\lambda$ on the saturated variety.
+Rosati fixes $K$, since a nonzero anti-invariant $x$ would give
+$\Tr_{K/\Q}(xx^\dagger)<0$. By trace duality the Riemann form is
+$\Tr_{K/\Q}\omega$ for a $K$-bilinear alternating form $\omega$
+(use $E(rx,y)=E(x,ry)$). With $\mathfrak D$ the different, put
+$\mathfrak b=\mathfrak D\omega(\bigwedge_R^2\Lambda)$. Then
+\[
+ \Lambda^\#=\mathfrak b^{-1}\Lambda,\qquad
+ \ker\lambda=A[\mathfrak b],\qquad \deg\lambda=(N\mathfrak b)^2 .
+\]
+In fact in a local basis $e,f$ with $\omega(e,f)=c_v$ the two
+coordinates of a dual vector belong to
+$(c_v\mathfrak D_v)^{-1}$. This proves the assertion even for a
+nonfree projective lattice $R\oplus\mathfrak I$. Scaling by
+$t\in K^\times$, $t\gg0$, replaces $\mathfrak b$ by
+$(t)\mathfrak b$. If this is integral the scaled form is integral
+and positive, so gives a polarization over $F$ by descent of its
+rational class, even when $t\notin R$.
+
+Choose two finite tables of squarefree integral representatives of
+all narrow classes, avoiding $2\disc K$, by the prime ideal theorem
+in ray classes. Choose a level prime $n>48g$ avoiding both tables.
+Exclude $p\le n$, ramified primes and table supports. Scale to the
+first table. At each prime of its entry take a line in the local
+two-space and quotient by their sum to get a principal polarization.
+Indeed the kernel pairing on each summand, in additive coordinates,
+is
+\[
+ e(x,y)=\Tr_{k/\F_p}(c\det(x,y)),\qquad c\in k^\times
+\]
+with the analogous notation at auxiliary primes. Distinct summands
+are orthogonal by self-adjoint idempotents. Trace duality applied to
+$e(rx,y)$ gives a balanced bilinear pairing, alternating since
+$e(rx,x)=-e(rx,x)$, and proves the formula. Every line is therefore
+maximal isotropic. Equivariance applied to all determinant values
+gives $\det_k\rho=\chi_p$, the cyclotomic character.
+
+Denote the resulting principally polarized variety again by
+$(A,\lambda)$. Take the second table entry $\mathfrak a$ in
+$[\mathfrak p]^{-1}$, so $I=\mathfrak p\mathfrak a=(\pi)$,
+$\pi\gg0$. Choose a sum $D$ of lines at $\mathfrak a$ in the kernel
+of $\lambda\pi$. Both rounds are defined over extensions of bounded
+degree, since in each one we can adjoin all torsion of a fixed
+integer annihilating the table entries. All these quotients retain
+the $R$-action. On $A_{\rm mid}=A/D$ the descended polarization
+$\mu$ has degree $q^2$ and kernel identified with
+$V=A[\mathfrak p]$. We may further extend by bounded degree below.
+Section 2 now bounds, independently of $p$, the number of polarized
+classes in each construction. All source isogenies in a given
+construction have degree prime to $n$.
+
+\subsection{Both Cartans}
+After an extension of degree at most two a normalizer image lies in
+a Cartan. In the split case take the $q-1$ commuting maps
+$\alpha=\operatorname{diag}(u,-u^{-1})$. In the nonsplit case take
+the $q+1$ multiplications of norm $-1$ in the quadratic extension
+of $k$. Their graphs are stable Lagrangians in $V^2$ by the trace
+formula. Together with $D^2$ they yield principal quotients
+$q_\alpha$ of $A^2$ with pullback $\Lambda_0\pi$,
+$\Lambda_0=\lambda^{\boxplus2}$.
+
+For a polarized isomorphism $\psi$ between two targets put
+$U=q_\beta^{-1}\psi q_\alpha$ in the rational category. Then
+\[
+ U^tU=1,\qquad
+ M=\Lambda_0^{-1}q_\beta^\vee\mu_\beta\psi q_\alpha
+   =\pi U\in M_2(R),
+\]
+where $\mu_\beta$ is the target polarization. This equality fixes
+the polarization itself. A unit rescaling would require its square
+to be one. If the first column is $(a,c)^t$, the second is
+$\pm(-c,a)^t$ and $z=a+ic$ satisfies $z\bar z=\pi^2$.
+In $\OO_{K(i)}$ each split prime of $I$ allows three distributions
+of valuations, every other prime at most one. Two generators of
+the same ideal have ratio a unit of absolute value one at every
+embedding, hence a root of unity by Kronecker. This also treats
+units of mixed signature in $K$. Writing $w$ for the number of
+roots of unity and $\Omega$ for the number of prime factors with
+multiplicity gives
+\[
+ \#\{M\}\le 2\cdot3^{1+\Omega(\mathfrak a)}w_{K(i)}.
+\]
+A matrix and source lattice determine the target lattice, hence
+its graph. The bounded multiplicity contradicts Section 2 as $q$
+grows.
+
+Alternatively omit the at most two scalar graphs and work on
+$A_{\rm mid}^2$. Rosati still fixes $K$ in the rational category.
+For local lattice $T$ and uniformizer $\varpi$ the enlarged lattice
+lies between $T^2$ and $\varpi^{-1}T^2$. If an entry of $U$ has a
+denominator, a nonzero column $(s,t)^t$ of $\varpi U\bmod\varpi$
+gives $(sv,tv)$ in the target graph for every $v\in V$. This
+forces $s\ne0$ and scalar target. Thus $U\in O_2(R)$, of order
+eight. In general $O_m(R)$ consists of signed permutations since
+all conjugates of each entry have absolute value at most one,
+and its norm if nonzero forces equality everywhere.
+
+\subsection{The Borel and its polarizations}
+Given a stable line $C\subset V$, let
+$\phi:A\to A'=A/(C\oplus D)$, with
+$\phi^*\lambda'=\lambda\pi$. In the identification by $\phi$,
+local lattices at every prime of $I$ are
+$R_v^2$ and $\varpi^{-1}R_v\oplus R_v$. Every rational geometric
+homomorphism is a scalar in this identification. Intersecting the
+two coordinate conditions gives
+\[
+ \Hom(A,A')=R\phi,\qquad
+ \Hom(A',A)=I\phi^{-1}=R\phi^\dagger.
+\]
+The determinant lattice changes by $I^{-1}$, preserving its class
+because $I$ is principal. On $A\times A'$ the endomorphism order
+and its unit group are therefore
+\[
+ \begin{pmatrix}R&I\\R&R\end{pmatrix},\qquad
+ \Gamma=\{\gamma\in\GL_2(R):\gamma_{12}\in I\}.
+\]
+The product Rosati is adjunction for $P=\operatorname{diag}(1,\pi)$.
+Multiplying a self-adjoint unit by $P$ on the left identifies
+principal polarizations with
+\[
+ S=\begin{pmatrix}a&\pi b\\\pi b&\pi c\end{pmatrix},
+ \qquad a,b,c\in R,\quad a\gg0,\quad ac-\pi b^2\in R^{\times,+}.
+\]
+Indeed these conditions are positivity at each embedding and
+invertibility in the order by the adjugate formula. All forms
+descend and congruence by $\Gamma$ gives exactly isomorphism.
+The common source for Section 2 can be $A\times A'$ itself.
+
+Since $\operatorname{diag}(u,1)\in\Gamma$ for every unit, fix a
+determinant $\delta=\epsilon\pi$ for each positive unit class
+modulo squares. Within a slice determinants of changes are $\pm1$.
+Every integral positive symmetric matrix of determinant $\delta$
+has rank one modulo each prime of $I$ by squarefreeness. Locally
+choose determinant-one matrices whose second column spans the
+original radical. Lift simultaneously by writing each as a product
+of elementary matrices and lifting the entries by CRT with zeros
+at the other primes. Congruence now aligns the radical with the
+second axis and yields the displayed shape. Every equivalence
+between aligned matrices preserves this axis modulo $I$, hence
+belongs to $\Gamma$.
+
+\subsection{Oriented classes}
+Write $L=K(\theta)$, $\theta^2=-\delta$, $R_0=R[\theta]$.
+For an overorder $S$ put $\mathfrak d=[S:R_0]_R$ (index ideal).
+The discriminant $-4\delta$ shows that all such indices divide
+$(2)$ and $\mathfrak d S\subset R_0$. Locally this follows also
+from the description $R_v+\mathfrak f\OO_{L,v}$ of orders, since
+$\OO_{L,v}/R_v$ is free of rank one. With $h(S)=|\operatorname{Pic}S|$
+and $U_K^+=R^{\times,+}$ the exact oriented count is
+\[
+ h_{\rm or}(\delta)=
+ \sum_{R_0\subseteq S\subseteq\OO_L}
+ \frac{h(S)}{h^+(K)}[U_K^+:N_{L/K}S^\times].
+\]
+
+To prove it, for the matrix with entries $a,b,b,c$ and
+$ac-b^2=\delta$ take $J=Ra+R(b+\theta)$, $u=a$.
+Multiplication by $\theta$ preserves $J$ and the form is $N(x)/u$.
+The lattice is invertible over its multiplier order. Indeed locally
+scale its extension to the maximal order to be the unit ideal.
+The lattice then contains a unit since it cannot be covered by
+the at most two proper subgroups cut out by maximal ideals.
+Scale to contain one and use the rank-one quotient description
+above. Conversely, for an invertible $S$-ideal $J$, the norm ideal
+$N_SJ$ of its local generators satisfies
+$\det_{(1,\theta)}J=\mathfrak d^{-1}N_SJ$.
+Require $N_SJ=\mathfrak d(u)$ with $u\gg0$.
+The determinant ideal gives freeness by Steinitz and a basis of
+determinant $u$. The form $\Tr_{L/K}(x\bar y)/(2u)$ is integral
+since $J\bar J/u=\mathfrak d S\subset R_0$ and has determinant
+$\delta$. This includes nonprincipal dyadic indices.
+
+An oriented similitude is multiplication by $x\in L^\times$:
+after normalizing the image of $1$ only a sign on the trace-zero
+line is possible. Thus pairs are identified by
+$(J,u)\mapsto(xJ,N(x)u)$, with conjugation for orientation reversal.
+The norm on ideal classes surjects onto the narrow class group.
+Indeed $L$ ramifies at $\mathfrak p$ and is disjoint over $K$
+from the narrow Hilbert class field. Chebotarev supplies a split
+prime in any narrow class away from the conductor. Contract a prime
+above it to $S$. Counting the fiber above $[\mathfrak d]^+$ and
+then its positive generators modulo unit norms proves the formula.
+
+For large $p$ the only roots of unity in $L$ are $\pm1$ since a
+nonreal one would determine $L$ among finitely many fields of
+bounded degree. For a unit $w$, $w/\bar w$ is a root of unity,
+and $-1$ would imply $w\in K\theta$, impossible by the odd norm
+valuation at $\mathfrak p$. Thus $S^\times=R^\times$ and the
+signature exact sequence and Dirichlet's unit theorem give
+$[U_K^+:(R^\times)^2]=h^+(K)/h(K)$.
+
+The unoriented count is $(h_{\rm or}+\#\mathrm{Fix})/2$.
+A fixed pair requires $[J]^2=[\mathfrak d S]$ and a multiplier
+taking $J$ to $\bar J$ of norm one. The ratio of two fixed classes
+extends to an ambiguous maximal-order class. The extension kernel
+is bounded by the unit group modulo the bounded conductor.
+Chevalley's ambiguous class number formula \cite{Chev} bounds the
+ambiguous group by $h(K)2^{t-1}$ where $t$ counts ramified places
+including real ones. Only places above $2I$ and infinity occur.
+Thus $\#\mathrm{Fix}=O_K(1)$ including the bounded orientation
+fibers. Since $|\disc L|\asymp_K q$ and the CM regulator ratio is
+bounded above and below, the quadratic class number formula and
+the Siegel estimate (equivalently Brauer--Siegel here, by normal
+closure over fixed $K$) give growth $q^{1/2+o(1)}$.
+
+\subsection{A second lower bound}
+One can avoid class number estimates entirely. Take $\delta=\pi$,
+$Q=N\pi$, $X=Q^{1/(3g)}$. For each rational prime
+$\ell\in[X/2,X)$ splitting completely in the normal closure of
+$K(\sqrt{-\pi})$ and prime to $2Q$, solve $b^2\equiv-\pi\bmod\ell R$.
+Then
+\[
+ M_\ell=\begin{pmatrix}\ell&b\\ b&(\pi+b^2)/\ell\end{pmatrix},
+ \qquad \ell M_\ell[x,y]=(\ell x+by)^2+\pi y^2 .
+\]
+For $y\ne0$ the norm of the value is at least
+$Q N(y)^2/\ell^g>\ell^g$. For $y=0$ its nonzero minimum is
+$\ell^g$. Thus the aligned classes are distinct.
+The closure adjoins at most $g$ square roots to a fixed field,
+with relative discriminants dividing the corresponding $4\sigma(\pi)$,
+so its log discriminant is $O_K(\log(2Q))$. By \cite[Theorem 1.1]{GM}
+with truncation $\sqrt X$ and \cite{ERH}, the prime ideal sum on
+this interval is $X/2+O_K(\sqrt X\log^2(2QX))$. Higher powers and
+higher residue degrees cost $O_K(\sqrt X\log^2 X)$, and excluding
+ramification and $2Q$ costs $O_K(\log(2Q))$. Degree one in a
+Galois field gives complete splitting. We obtain
+$\gg_K X/\log X$ classes, again contradicting Section 2.
+
+\subsection{Proper subfields}
+Suppose the projective image lies, after conjugation, in
+$\operatorname{PGL}_2(k_0)$ for $k_0\subsetneq k$. Writing
+$g=zB$ with $B\in\GL_2(k_0)$ gives a well-defined character
+$z\bmod k_0^\times$ with $z^2=\chi_p(g)/\det B\in k_0^\times$.
+Its cyclic target has at most two elements of order dividing two,
+only one in odd relative degree. After a quadratic extension at
+most we have linear descent.
+
+The symmetric form $b(x,y)=\Tr_{k/k_0}(cxy)$ is nondegenerate by
+separability even if $p\mid[k:k_0]$. Choose $w$ with $b(w,w)\ne0$.
+The reflection
+$R_w(x)=x-2b(x,w)w/b(w,w)$ fixes a nonzero perpendicular vector
+and negates $w$, hence is not multiplication by a scalar of $k$.
+On $V=k^2$, $T=R_w\oplus R_w$ commutes with $\GL_2(k_0)$ and
+preserves the alternating trace form by transitivity of trace.
+Take
+\[
+ N=\begin{pmatrix}a&b'\\-b'&a\end{pmatrix},\quad
+ a^2+(b')^2=-1\quad(a,b'\in k_0),\qquad
+ \Psi_N=N(T\oplus T).
+\]
+This is anti-symplectic on $V^2$. The norm equation gives
+$|k_0|-\chi_{k_0}(-1)$ choices with $\chi_{k_0}$ quadratic.
+The distinct graphs $H_N$ are stable Lagrangians of order $q^4$
+in $V^4$. They span $V^4$ over $k$. Indeed a linear functional
+vanishing on a graph, after absorbing $N$ into its output
+coefficients, yields $sx+tR_w(x)=0$ for all $x$ by varying one
+coordinate. Both coefficients vanish in every coordinate.
+
+An isomorphism of the polarized quotients of $A_{\rm mid}^4$
+pulls back to $M\in M_4(K)$ with $M^tM=1$. On saturating their
+enlarged lattices the full span gives
+$R_{\mathfrak p}\Lambda_N=\varpi^{-1}\Lambda_{\mathfrak p}^4$.
+Elsewhere the original lattice is unchanged. Since $M$ commutes
+with scalars it preserves the original lattice everywhere, so
+$M\in O_4(R)$ of order $384$. Each orbit therefore has bounded
+multiplicity, contradicting the count on $\mathcal A_{4g}(n)$.
+
+\subsection{Classification and the original order}
+For $p>5$ Dickson's classification \cite{Fab} leaves only projective
+image containing $\operatorname{PSL}_2(k)$. Indeed a unique fixed
+point is rational, cyclic and dihedral cases of prime-to-$p$ order
+preserve an eigenline pair, and exceptional groups of order at most
+$60$ become scalar over bounded degree. Proper subfield conjugation
+is available over $k$. The commutator lies in $\SL_2(k)$ and maps
+onto the perfect projective group. Missing the center would give
+an index-two subgroup of the perfect group $\SL_2(k)$. All extensions
+and levels used were bounded in terms of $K,d$. This proves the
+image assertion, including the lattice change discussed above.
+
+On the principally polarized representative each $V_v$ for $v\mid p$
+is simple over $\F_p[G]$ for the current Galois group $G$. Indeed
+subtracting the identity from upper and lower unipotents and taking
+products gives all matrix units with arbitrary coefficients in $k_v$.
+The commutant is $k_v$. If $J:V_1\to V_2$ intertwines distinct
+components isomorphically, it identifies their commutants and is
+semilinear. After this identification the pullback pairing is
+$\Tr(cd_0\det)$ against $\Tr(c\det)$ on the first component.
+On four copies use two blocks $N_i^tN_i=-d_0^{-1}I_2$ of the
+preceding shape, followed by $J$ in each coordinate. Vary one block.
+This gives at least $|k_v|-1$ stable Lagrangian graphs between
+the two components with both projections full. On each remaining
+component use a fixed graph of $N^tN=-I_2$. The sum is Lagrangian
+for $p$ times the product principal polarization.
+
+Saturating by the idempotents expands the two varying components
+to $p^{-1}$ times their original lattices and leaves fixed lattices
+elsewhere. Every pulled-back isometry commutes with this saturation
+and preserves its common positive metric. Thus the finite integral
+group bound of Section 2 again contradicts the number of graphs.
+Consequently the simple modules are pairwise nonisomorphic.
+
+For the initial $T=T_pA$ write $T'=(R\otimes\Z_p)T$.
+The auxiliary quotients after saturation have degree prime to $p$.
+On $T'/pT'$ the group algebra image is the product of the full
+matrix algebras by the two-sided Chinese remainder theorem, since
+a simple matrix algebra has just one simple module type. The image
+of $T$ is therefore stable under all scalars and by construction
+spans the whole module over them. Thus $T+pT'=T'$ and Nakayama on
+$T'/T$ gives equality. Localizing the integral homology criterion
+for endomorphisms gives $O\otimes\Z_p=R\otimes\Z_p$. This completes
+Theorem I.
+
+\section{Common constituents and modular reductions}
+
+\subsection{Proof of Theorem II}
+Suppose $\Hom_F(X_1,X_2)=0$. Zarhin's trick \cite[Theorem 1.1]{Zar}
+gives principal polarizations over $F$ on
+$Y_i=(X_i\times X_i^\vee)^4$. Indeed for a polarization killed
+on its kernel by $m$, choose a quaternion matrix $Q$ with
+$Q^tQ\equiv-I\bmod m$ by four squares. Its graph on four copies
+of the kernel is maximal isotropic, and the quotient map is
+$(x,y)\mapsto(\lambda^{\boxplus4}x,y-Qx)$.
+The original torsion remains a direct summand. Polarizations and
+duality make both cross Hom groups zero over $F$.
+
+Write $W_i=Y_i[p]$, $Z_i=W_i^2$, with the summed alternating
+pairing $\omega_Z$ valued in $\F_p(1)$. Suppress $i$ momentarily.
+For $p$ odd take $N^tN=-I_2$ as above over $\F_p$.
+The complementary Lagrangians $P_\pm(z)=(z,\pm Nz)$ have cross
+pairing $2\omega_Z(z,y)$. Sending $P_-(y)$ to the functional
+$z\mapsto2\omega_Z(z,y)$ identifies $W^4$ equivariantly with
+\[
+ H(Z)=Z\oplus Z^*(1),\qquad
+ \langle(z,\ell),(z',\ell')\rangle=\ell'(z)-\ell(z').
+\]
+For the common simple module $M$ choose stable flags
+$0\subseteq U_i\subset T_i\subseteq Z_i$ with $T_i/U_i\simeq M$.
+Set
+\[
+ D_i=U_i\oplus\operatorname{Ann}(T_i),\qquad
+ D_i^\perp=T_i\oplus\operatorname{Ann}(U_i).
+\]
+Restriction of functionals and passage to the quotient give
+$D_i^\perp/D_i\simeq H(M)$. Surjectivity needs only ordinary
+linear extension of a functional. No equivariant splitting is used.
+Pull back the graphs of $(x,\ell)\mapsto(tx,-t^{-1}\ell)$ for
+$t\in\F_p^\times$ between these quotients. The $p-1$ graphs are
+distinct since $M\ne0$, and their inverse images $H_t$ are isotropic
+of dimension $\sum_i(\dim Z_i-\dim M)+2\dim M$.
+They are Lagrangian and project exactly onto $D_i^\perp$ for every
+$t$, since every partner class lifts.
+
+On $Y_1^4\times Y_2^4$ of dimension $h\le32(g_1+g_2)$ take the
+principal quotients with pullback $pE$ for the product form $E$.
+An $F$-polarized isomorphism pulls back to a block diagonal
+$M_1\oplus M_2$ preserving $E$ after cancelling $p$. For homology
+lattice $\Lambda=\Lambda_1\oplus\Lambda_2$ the quotient lattice is
+the inverse image of $H_t$ in $p^{-1}\Lambda$. Its projections are
+the fixed inverse images $\Lambda_i(D_i^\perp)$ in $p^{-1}\Lambda_i$,
+so each $M_i$ preserves that lattice.
+
+Here $E_i$ can have denominator $p^2$ on the projection lattice.
+Even $pE_i$ need not be integral since two classes pairing nontrivially
+in $H(M)$ have lifts divided by $p$ with that denominator.
+Finiteness follows from complex linearity and preservation of the
+positive definite Hermitian metric with real part $\pm E_i(ix,y)$.
+In a projection lattice basis the group is the intersection of a
+compact group with a discrete integral matrix group, hence finite
+and injective modulo $3$. The total multiplicity is at most
+$|\GL_{2h}(\F_3)|$ since the matrix determines the target lattice.
+Section 2 with $p>n>12h$, including its nonabelian descent bound,
+contradicts $p-1$ unbounded. Descent is essential here since a
+geometric isomorphism need not be block diagonal.
+
+The criterion also applies to a common absolute constituent.
+For a common finite Galois quotient the semisimple quotient of its
+group algebra is a product of matrix algebras over finite fields.
+Distinct simple types remain disjoint on scalar extension by their
+central idempotents. Exactness applied to composition series proves
+the assertion. A common Tate twist cancels, and a relative quadratic
+twist can be removed over degree at most two, with the resulting
+homomorphism over that extension.
+
+\subsection{A toric test for the geometric endomorphism algebra}
+Let $A/F$ have dimension $g$ and an action of a totally real field $K$
+of degree $g$ over $F$ in the isogeny category. Suppose that after
+semistable reduction at some place the toric rank is positive. The
+rational cocharacters form a unital $K$-module by functoriality of
+the N\'eron model, so their dimension is $g$. Every geometric factor
+is totally toric there. Each isotypic block would likewise carry a
+unital action, so there is just one, say $B^m$ with $B$ simple.
+All geometric endomorphisms are defined over an extension $M/F$ of
+bounded degree by the mod-$3$ argument on their lattice of rank at most
+$4g^2$. Splitting idempotents realizes this decomposition over $M$.
+
+Write $D=\End^0_{\bar F}B$, $H=Z(D)$, $[D:H]=e^2$.
+The rational cocharacters of $B$ form a nonzero $D$-space.
+The commutative semisimple $H$-algebra $KH$ has dimension at most
+$me$ over $H$ by diagonalization in the split matrix algebra. Thus
+\[
+ me^2[H:\Q]\le m\dim B=[K:\Q]\le[KH:\Q]\le me[H:\Q].
+\]
+Hence $D=H\subset K$ and $\dim B=[H:\Q]$. As $H^m$ has $K$-rank one,
+the $\mathfrak p$-component over $M$ is scalar extension of the
+$\mathfrak P$-component of $B$ for $\mathfrak P=\mathfrak p\cap\OO_H$.
+By Theorem I for the finitely many possible $H$, the residual image
+contains a conjugate of $\SL_2(k_{\mathfrak P})$ for all sufficiently
+large $p$. This perfect subgroup survives cyclotomic restriction.
+It gives absolute irreducibility and nonsolvability even when $H\ne K$.
+
+\subsection{An integral correspondence}
+For odd prime $r=2g+1$ put $K=\Q(\zeta_r)^+$ and define
+$D_r(Z-u/Z,-u)=Z^r-u^r/Z^r$ by the Dickson recurrence.
+For $u(s^2+4u^r)\ne0$ the map
+\[
+ \begin{aligned}
+ D:\ Y^2&=Z(Z^{2r}+sZ^r-u^r)
+ \longrightarrow C:\ y^2=D_r(X,-u)+s,\\
+ v(Z,Y)&=(Z-u/Z,Y/Z^{g+1})
+ \end{aligned}
+\]
+is a double cover. Its involution $\tau$ replaces $Z$ by $-u/Z$
+keeping $y$ fixed and conjugates
+$\sigma:(Z,Y)\mapsto(\zeta_rZ,\zeta_r^{g+1}Y)$ to its inverse.
+Thus $T=v_*\sigma_*v^*$ is integral and
+$v^*T=(\sigma_*+\sigma_*^{-1})v^*$ by $v^*v_*=1+\tau_*$.
+Since $v^*$ has finite kernel, $T$ is self-adjoint and defined over
+$K$ for rational $u,s$. On $Z^j\,dZ/Y$ for $0\le j<r$ the eigenvalues
+are $\zeta_r^{j-g}$. The middle line is anti-invariant and the others
+pair under $\tau$. Thus $T$ realizes the generator
+$\zeta_r+\zeta_r^{-1}$ of $\OO_K$ with all its conjugates.
+
+For $a^r+b^r=c^p$ take $u=ab$, $s=b^r-a^r$.
+For $r=5,7,11$ the published reductions below allow $a$ even,
+$b\equiv1\bmod4$, $r\nmid a+b$. With $H_0=\max(|a|,|b|)\ge2$,
+\[
+ \Phi=(a^r+b^r)/(a+b)\ge H_0^{r-1}/2>r
+\]
+by the geometric sum for opposite signs and the triangle inequality
+otherwise. It is odd with $v_r(\Phi)\le1$ by binomial expansion.
+At a prime dividing $\Phi$ outside $2r$ the Jacobian has positive
+toric rank, and at $2$ inertia acts with order $r$
+\cite[Corollary 5.4, Proposition 5.14]{BCI}.
+As $g$ is prime the only alternative to geometric algebra $K$ is
+$M_g(\Q)$. Galois fixes $K$ pointwise, so in this case it acts by
+conjugation through $K^\times/\Q^\times$ by Skolem--Noether.
+Finite-order classes square to one since all real conjugate ratios
+are then $\pm1$. Take respectively $\ell=3,3,13$, primitive modulo $r$.
+The order-$r$ inertia generator on $V_\ell$ centralizes this matrix
+algebra and so lies in $\GL_2(\Q_\ell)$, impossible since
+$[\Q_\ell(\zeta_r):\Q_\ell]=r-1>2$. This proves the geometric
+equality on the required fibers.
+
+\subsection{Applications with a varying prime}
+All exclusions here concern sufficiently large primes. Unit bases
+are excluded by direct substitution and Mih\u{a}ilescu's theorem
+\cite{Cat}. We use the following consequence of Jacquet--Langlands
+and the cohomology of Shimura curves
+\cite[proof of Theorem 2.3]{Darmon}. For parallel weight two and
+trivial central character, ramify at all but one real place and,
+in even degree, also at one finite discrete-series place.
+The Hecke factor of the Jacobian realizes the system and its conjugates
+with fixed multiplicity. It has good reduction away from the level by
+the N\'eron--Ogg--Shafarevich criterion with an auxiliary prime.
+A finite list of such factors cannot match a system totally toric
+at a place outside the level by Theorem II, even above $p$.
+
+For $5,7$ the divisibility exclusions and residual comparisons of
+\cite{Multi}, \cite[Theorem 1.8]{BCI} and
+\cite[Theorem 1.4, Proposition 7.4]{BCII} leave the indicated
+normalized branches and quadratic twists of $J_r(0,1)$.
+Rotation of the special curve gives cyclotomic CM, so these images
+are solvable, an impossibility. For $11$, Theorems 1.5 and 8.3 of
+\cite{BCI} give the normalization and level
+$2^2\mathfrak q_{11}^2$, where $\mathfrak q_{11}\mid11$.
+Degree five permits the preceding argument at any prime of $c$.
+
+For $(3,3,p)$ the Kraus comparison
+\cite[Proposition 2.1]{CS}, \cite[\S2]{Fre}
+gives $v_2(a)=1$, $c$ odd, $3\mid c$ and a match with
+$72\mathrm a1$, up to simultaneous twist. Theorem II forces isogeny.
+At $\ell\ge5$ dividing $c$, $c_4=-144ab$ is a unit and
+$\Delta=-432c^{2p}$ gives multiplicative reduction, impossible.
+Hence $a^2-ab+b^2=3$ since its $3$-valuation is one. Now
+$(a+b)^2+3(a-b)^2=12$ and $3\mid a+b\ne0$ force $|c|^p=9$.
+For $(3,4,p)$ the comparisons in \S8 give a fixed finite list.
+Each rational isogeny class is finite up to rational isomorphism
+\cite{Faltings}, whereas the reduced denominator of $j$ is at least
+$|z|^p/1728$.
+
+For $(p,p,5)$ use $J^-$ and \cite[Theorems 1.1--1.2, Corollary 1.3,
+Lemmas 7.5 and 7.20]{CK}. Exactly one of $2,5$ dividing $ab$ is excluded.
+If $10\mid ab$, adjoining $5^{1/4}$ gives reduction
+$y^2=x(x-2\bar c)^2(x+2\bar c)^2$ with two nodes.
+If $(ab,10)=1$ use any prime dividing $ab$, again with a simple
+and two double roots. The toric test excludes both reducibility
+and comparison to a CM twist of $J^-_5(\alpha,-\alpha,0)$.
+
+For $(p,p,r)$, $r=7,11$, use the modular $J_r^-$
+\cite[Theorem 4.11]{BCI}. A prime $\ell\mid ab$ outside $2r$
+gives total toric rank by the simple and $g$ double roots of
+$D_r(X,1)\pm2$ (pair inverse roots of unity).
+Proposition 1.15 of \cite{Darmon} gives residual unramifiedness
+outside $2rp$ and finite flatness at each $v\mid p$, with good
+reduction directly if $p\mid c$. The toric test supplies cyclotomic
+irreducibility for level lowering \cite[Theorem 8.3]{CKS}.
+Only levels supported on $2r$ remain, of bounded exponent.
+Indeed adjoining the $3$-torsion gives semistability in bounded degree
+at these places, hence only finitely many local extensions, uniformly
+bounded wild ramification depth and tame contribution bounded by dimension.
+The odd-degree argument applies. Otherwise write $a^p=Du^r,b^p=D'v^r$
+with finitely many $D,D'$ supported on $2r$. Faltings applied to
+$DX^r+D'Y^r=1$ of genus $(r-1)(r-2)/2$ leaves finitely many
+$(a/b)^p$ by taking $(X,Y)=(u/c,v/c)$, bounding $p$.
+
+For $(13,13,p)$ the following implication separates the preprint
+input. Given the comparison of \cite[Proposition 3.2]{BDF}
+over $\Q(\sqrt{13})$ with the three elliptic models at
+$(1,-1),(1,0),(1,1)$, Theorem II excludes the match.
+Indeed the corresponding polynomial values of $\Phi$ are $13,1,1$,
+whereas $\Phi>13$ for the solution. By \cite[\S7.1]{Multi}
+the norm of the multiplicative factor is $\Phi$, hence there is an
+extra multiplicative prime outside $26$.
+
+\subsection{The four levels for signature \texorpdfstring{$(5,p,3)$}{(5,p,3)}}
+Write $a^5+b^p+c^3=0$, so $(a,b,c)=(y,-z,x)$ for
+$x^3+y^5=z^p$. Here we give a reduction relative to the real
+multiplication and level lowering of \cite[Theorem 7.8]{PVT}
+and the authors' minimal-level orbit count. We bypass the subsequent
+identifications. The level $(3,2)$ output retains $\{65,78\}$
+while the text carries seven orbits forward, five with finite exception
+lists including $9721$. Also $\Q(\zeta_{15})/K$ for $K=\Q(\sqrt5)$
+is quartic, although described as quadratic CM, and the trace $-8$
+printed in Corollary 7.7 exceeds the good-reduction bound at norm four.
+
+If $b$ is supported on $2,3,5$, write $b^p=Dw^{15}$ modulo
+fifteenth powers. The genus-four curves $X^5+Y^3=-D$ give finitely
+many $(a/w^3,c/w^5)$ by \cite{Faltings}, recovering $w$ by coprimality.
+Otherwise take $\ell\ge7$ dividing $b$. Put $t=-a^5/c^3$. The sextic
+\[
+ F_t=5X^6-12X^5+10tX^3+t^2,\qquad
+ F_1=(X^2-X-1)^2(5X^2-2X+1)
+\]
+gives two nodes since the discriminants are $5,-16$ and the
+resultant is $45$. Thus the toric test applies. Lowering gives
+levels $3^i(\sqrt5)^j$, $i,j\in\{2,3\}$, parallel weight two and
+trivial central character. Any exponent three forces discrete series
+since inverse inertia characters contribute an even conductor sum
+in principal series. The Shimura argument eliminates all such levels.
+
+At $(2,2)$ we exhibit three distinct surviving orbits. Substitution
+$X=a^2u/c$, $Y=a^5v/c^3$ in $Y^2=F_t$ gives
+$v^2=5a^2u^6-12cu^5-10au^3+1$.
+At $(a,c)=(0,27)$ take $C_0:v^2=1-324u^5$ and its $-3$ twist.
+Rotation gives CM by $\Q(\zeta_5)$. At $2$, $v=2W+1$ gives good
+reduction and the twist is unramified. At $3$ a fifth root of
+$324$ gives good reduction with inertia order five, ten after
+twisting. At $5$, $324\equiv-1\bmod25$ is a fifth power locally.
+After absorbing it, set $\pi=\zeta_5-1$, $u=1+\pi Z$,
+$v=\pi^{5/2}W$. Reduction gives $W^2=Z-Z^5$ with tame inertia
+containing the hyperelliptic involution. Hence the component
+conductors at both odd primes have exponent two.
+
+At $(5,0)$ put $z=\sqrt5u$. The quotient of $C_\infty$ by
+$(z,v)\mapsto(1/z,v/z^3)$ has $X=z+1/z$, $w=v(z+1)/z^2$ and
+\[
+ E:\ w^2=(X+2)(X^3-3X-2\sqrt5),\qquad
+ j=(-191025+85995\sqrt5)/2 .
+\]
+This is a root of $H_{-15}=X^2+191025X-121287375$.
+The source has good reduction at $2$ via $v=2W+1-5u^3$ and
+the quartic has unit discriminant at $5$. At $3$ substitute
+$X=\sqrt5+\sqrt3 Z$, $w=3^{3/4}W$ to obtain
+\[
+ W^2=(\sqrt5+2+\sqrt3Z)(Z^3+\sqrt{15}Z^2+4Z).
+\]
+The reduced cubic is separable, the fourth branch point at infinity
+is simple and the quadratic subgroup acts by negation.
+Inertia has order four. Twisting by $K(\zeta_5)/K$ adds exponent two
+at $5$ and leaves the conductor elsewhere unchanged.
+CM induction gives weight two and cyclotomic determinant in all three
+cases, with inertia orders $5,10,4$ distinguishing the orbits.
+
+Over $\Q(\zeta_{15})$ both twists disappear and
+$J(C_\infty)\sim E^2$ since rotation $r:z\mapsto\zeta_3z$ has
+genus-zero quotient, and $r-r^{-1}$ interchanges the involution's
+eigenspaces with square $-3$. For a Frobenius polynomial with
+coefficients $(1,-A,B,-qA,q^2)$ use $T^2-AT+C$, $C=B-2q$.
+Squaring Frobenius sends $(A,C)$ to
+$(A^2-2C-4q,C^2-4q^2-2q(A^2-2C-4q))$.
+For the 37 primes in \cite{PVTdata}, enumerate $t\ne0,1$ at the
+residue degree of $K$ and the endpoint fifth and cube classes at
+$\operatorname{ord}_{15}\ell$. Keep distinct irreducible trace factors
+per column. The counts are $5237,105,55$. Sort space-free strings
+lexicographically, join by commas, separate fields including the prime
+by vertical bars and lines by LF without a final LF. The canonical
+\texttt{Data.txt} SHA-256 agrees bit for bit,
+\begin{center}\small\ttfamily
+135ba5d0a55f13a12e68682bd1caac37%
+4a382ca91c8f4d81b615cd982a8fab3b
+\end{center}
+Both endpoint factors occur at every prime, giving zero resultants.
+Thus the three orbits fill the reported slots $3,9,12$ and the toric
+test excludes them all. This checks the sieve input independently.
+Exhaustion of the Hilbert newspace here still uses \cite{PVTdata}.
+
+\section{Length two and the height of powers}
+
+The six exponentials in the general estimate of \cite[lines 124--137]{ABC}
+come with a choice of Witt length adapted to arbitrary multiplicities.
+We rework Appendix A of \cite{EV}. Two changes interact. We impose a
+single condition per direction even when many different valuations occur,
+and charge the two archimedean degrees to the same source monomial.
+
+\subsection{Three directions}
+Put $H=\log U_3$, $w_i=\log U_i/H$ and arrange
+$0\le w_1\le w_2\le w_3=1$. For $E=4096$ write
+$e=jd+r$, $j=\lceil e/E\rceil$, $0\le r<j$. Then $r<e/E$,
+$d\le E$ and $d\ge\min(e,7)$ since $e>E$ implies $d\ge E/2$.
+Thus $g_i=X_i^{j_i}$ satisfies $g_i^{d_i}\mid U_i$ and
+$d_i\log g_i\ge(1-1/E)w_iH$, even for $X_i=1$.
+Every sorted hyperbolic signature dominates one of
+\[
+ (2,3,7),\ (2,4,5),\ (2,5,5),\ (3,3,4),\ (3,4,4),\ (4,4,4).
+\]
+Indeed these are the minimal choices by the first two exponents.
+Hence $\sigma=\sum_i1/d_i\le41/42$.
+
+Work over $\F_p$ at any sufficiently large certificate prime
+$p\equiv1\bmod4$. On length-two Witt variables give slots weights
+$1,p$ and energies $0,p$. Use
+\[
+ (T_0,R_0,h)=(60000,20000,20040),\qquad M=\binom{R_0+2}{2}.
+\]
+Take the span of $X_0^iY_0^j X_1^IY_1^J$ with $I+J\le R_0$,
+$i+j=(T_0-I-J)p$. The three coordinate systems
+$(X,Y),(Y,X),(X+Y,Y)$ preserve it in both directions.
+Indeed the carry added to $X_1+Y_1$ is
+$-\sum_{k=1}^{p-1}\frac1p\binom pk X_0^kY_0^{p-k}$, with integral
+coefficients reduced after division. Averaging the three entries
+$I,J,R_0-I-J$ gives dimension $M[p(T_0-2R_0/3)+1]$.
+
+In each system kill coefficients with $i+p(1-1/d)I<hp$ for its
+respective $d$. Substituting $G^dY'$ for the first variable then gives
+order at least $dhp$ in $G_0$, since the second slot becomes
+$G_0^{dp}Y'_1+dG_0^{p(d-1)}G_1(Y'_0)^p$.
+For fixed $I,J$ at most $p(h-(1-1/d)I)+1$ coefficients are killed
+per system. Subtracting all conditions leaves dimension at least
+\[
+ M\left[p\left(\frac{(1-\sigma)R_0}3-3h+T_0\right)-2\right]
+ \ge M(2440p/63-2)>0 .
+\]
+Choose a nonzero $f$ in this kernel.
+
+For the minimum-multiplicity version impose these same conditions with
+$d_i=\min(e_i,7)$, including directions with $U_i=1$.
+Apply the division algorithm above separately to each nonzero valuation
+$v$ in place of $e$. Group by direction and resulting $d_\nu$, multiplying
+the corresponding prime powers $\ell^j$ to form $g_\nu$.
+There are at most $3E=12288$ pairwise coprime groups.
+Since $d_\nu\ge d_i$ and the left side of the support inequality increases
+with $d$, all the required orders hold simultaneously.
+
+\subsection{Differentiation and contact}
+Take $[\Xi^\alpha]f((X,Y)+\Xi)$ using Witt addition, with
+$\mathrm{wt}(\alpha)\le8p$. At a mark expand also in the displacement
+$\Delta$ from $G^dY'$, through weight $p$. Scale both increments by
+$[G_0]^{d+2}$, where $[a]=(a,0)$. Indeed $N=G-[G_0]$ satisfies
+$N^2=0$, so
+\[
+ [G_0]^{d+2}=G^d\big(G^2-(d+2)GN\big).
+\]
+The marked linear form therefore remains divisible by $G^d$.
+Removing the scaling after coefficient extraction costs at most
+$9(d+2)p$ powers of $G_0$. Set
+\[
+ b_\nu=hd_\nu-9(d_\nu+2),\qquad
+ D_d=\sum_\nu b_\nu\log g_\nu/H.
+\]
+Since $b_\nu/d_\nu\ge20022$, summing prime by prime gives
+$20022(1-1/E)(1+w_1+w_2)\le D_d\le3h$.
+
+For a source monomial put $u=i+pI$, $v=j+pJ$ and let $r_X,r_Y$
+be the respective increment weights. Joint homogeneity, including
+the carry, gives partial degrees $u-r_X,v-r_Y$. The inequality
+$u-r_X\ge hp$ can fail. For instance extracting $\Xi_{X,0}^p$ from
+$(X_0+\Xi_{X,0})^{hp}$ gives $hX_0^{(h-1)p}$ for $p>h$.
+With nonnegative digit degree bounds $n_i=K(w_i+1/E)+2$, we have
+instead, since $u\ge hp$ and $u+v=T_0p$,
+\[
+\begin{aligned}
+ (u-r_X)n_1+(v-r_Y)n_2&\le u n_1+v n_2\\
+ &\le Kp[hw_1+(T_0-h)w_2+T_0/E+2T_0/K].
+\end{aligned}
+\]
+Subtract the bracket from the lower bound for $D_d$. Both slopes
+are negative, so the minimum occurs at $(1,1)$. For $K\ge10^6$ the gain is
+\[
+ 3\cdot20022(1-1/E)-T_0-T_0/E-2T_0/K
+ \ge1872231/51200>1.
+\]
+Thus after digit substitution every derivative $f_\alpha$ has degree
+at most $K(D_d-1)p$ and energy at most $T_0p$ by
+\cite[lines 890--951]{ABC}.
+
+\subsection{Parameters for the one-target obstruction}
+We use the one-target obstruction of
+\cite[lines 1345--1409, 2795--2814]{EV}. Write $H'$ for its height
+scale, $K$ for its integer scale and $f_{\rm lab}$ for the label
+dimension. A probe is an integral $r\times d_{\rm mat}$ matrix
+with entrywise maximum norm at each place. With the thresholds
+verified below, $H'\le T\le2H'$, $X=nB$, $1\le f_{\rm lab}\le Q$,
+$\log r\le H'$ and $\log(r/d_{\rm mat})\le n$, the following
+four requirements are incompatible.
+\begin{enumerate}
+\item An integral target $z_*$ of log size at most $2H'/K$ has
+two full column rank probes $S_a,S_b$ on disjoint rows of log
+size at most $3TH'$ with
+$\sum_v\min_{i=a,b}\log\|S_i\|_v\le-\zeta TH'$.
+\item At most $e^{999X}$ helper labels have integral vectors and
+probes with log sizes at most $e^{-390X}H'$ and $e^{-150X}TH'$.
+\item At least $e^{900X}$ primes in the log interval
+$[e^{-400X}H',e^{-399X}H']$ have disjoint sets of helpers
+congruent to the target vector modulo $\ell^2$, whose probes sum
+to $S_a-S_b$ modulo $\ell^{\lfloor e^{-10X}T\rfloor}$.
+\item For arbitrarily large $p\equiv1\bmod4$ a polynomial matrix
+of size $d_{\rm mat}\times r$ on the Witt variables, of weighted
+degree at most $C_*Tp$, left-inverts $S_a$ at the target and kills
+each helper probe at its label through jet weight $\rho Tp$.
+\end{enumerate}
+Centers here are mapped by $\Z\to W_2(\F_p)=\Z/p^2\Z$.
+A jet means the expansion under Witt addition truncated in the
+increment weights, entry by entry. We construct one helper per prime. In the elimination lemma there (lines 3394--3415),
+$s=m=2$, so there are two iterations $a\mapsto a(1+a)$ from $T_0$,
+giving $a_1=3600060000$, $a_2=12960432007200060000$.
+Put $L=2^{66}>2+a_1+a_2$. Writing $X_0$ here for the pair of base slots,
+we obtain
+\[
+ 0\ne B_{\rm el}(X_0^p)=
+ \sum_{\mathrm{wt}(\alpha)\le8p}R_\alpha\partial^{[\alpha]} f,
+ \qquad \deg B_{\rm el}\le L,\quad \deg R_\alpha\le Lp .
+\]
+Choose
+\[
+\begin{aligned}
+ c_*&=L^{-10},& M_0&=L^2,& \delta&=L^{-20},& C_0&=L^{100},\\
+ C_*&=C_0+4,& \rho&=\zeta=L^{-200},& B&=2^{10^8},& K&=2^{B^5},\\
+ Q&=K^2,& n&=K^{20},& X&=nB,& H'&=(C_0+1)H .
+\end{aligned}
+\]
+Suppose $H>2^{X^3}$, so $H'>2^{X^2}$ and $H>K^{100}$.
+In the threshold notation of \cite{EV}, $L_0=16,W_0=4,U_s=96$,
+and $\gamma^{-1}=40000C_*<L^{101}$, $a^{-1}=4/(\rho\gamma)<L^{302}$,
+$\beta^{-1}=16/a<L^{303}$. With $\lambda^{-1}=1024$,
+$\kappa=10000/\beta$, the least exponent $j$ with
+$(17/16)^j\ge(\kappa+1)/\lambda$ is $226892$ by integer comparison.
+The mask is bounded by
+$(17/16)(\kappa+1)/\lambda<L^{306}$ and $(32/a)^4<L^{1212}$.
+Thus $L^{1300}$ dominates the threshold list,
+$B>(L^{1300})^{1000}$, $K>2^{B^4}$ and $Q^2\mid n$.
+In particular the polarization and sign construction of
+\cite[lines 1921--1964, 2348--2365]{ABC} allows length two.
+In $\mathrm{UT}_3$ the two adjacent entries retain their base slots
+and the centre both slots. The central correction factors a multiple
+$u$ of $\ell^2$ as $\ell(u/\ell)$.
+The interpolation choices of \cite[lines 2817--2948]{EV} give
+$q\sigma_{\rm int}\ge4$, $\sigma_{\rm int}\le\min(1/4,a/8)$ and
+$10s-3=17>0$. The large-length auxiliary construction has been
+replaced in full.
+
+\subsection{The integer data}
+Put $\theta=\lceil e^{H/K}\rceil$, $t=\theta^{KM_0}$, so
+$M_0H\le\log t\le M_0H+1$. Choose $x=\mu(U_1,U_2)$,
+$1\le\mu\le e^{H/E}$, avoiding modulo $t$ all nonzero polynomials
+of degree at most $L$ with integral coefficients of magnitude at most
+$e^{4c_*H}$. Indeed an identically vanishing restriction would give
+a homogeneous relation and the rational root test would force
+$e^H/2\le U_2\le e^{4c_*H}$. At most $L(3e^{4c_*H})^{L^2}<e^{H/E}/2$
+scalars are lost, and each value has magnitude at most
+$l e^{(2L+4c_*)H}<t$, $l=\binom{L+2}2$.
+The lattice $\Z(x^\beta)_{|\beta|\le L}+t\Z^l$ has dual minimum
+at least $e^{4c_*H}/t$. Minkowski transference
+\cite[lines 3604--3617]{EV} bounds the last minimum by
+$l^lt e^{-4c_*H}<te^{-2c_*H}$. Keep $l$ independent rows
+$v_\beta=u x^\beta+t w'_\beta$ of this size with $0\le u<t$.
+
+Write $d=\prod g_\nu^{b_\nu}$, $P_\nu=d/g_\nu^{b_\nu}$,
+$m_0=td$, $D_0=M_0+D_d$. Store $x$, each mark $g_\nu$, the quotient
+of the corresponding $x_1,x_2$ or $x_1+x_2$ by $g_\nu^{d_\nu}$,
+the row data $v_\beta,u,w'_\beta$ and coefficients
+$\sum P_\nu q_\nu=1$. Successive B\'ezout steps cost at most
+$3E(\log2+3hH)$ in log size. Fewer than $L^{10}$ integers of log
+size $\le L^{10}H$ result. Use separate signed base-$\theta$ digits
+for each, together with $\theta$, as the target $z_*$. An entry $b$
+has digit polynomial degree at most $K\log^+|b|/H+2$.
+Hence the label dimension $f_{\rm lab}\le1+KL^{21}\le Q$,
+and since $\sum b_\nu\le3hE^2<L$,
+\[
+ \deg m_0\le KD_0+2L,\qquad \log m_0(z_*)\ge D_0H .
+\]
+
+\subsection{Two representatives}
+All labels below obey the stored integer identities. Take $p$ after
+fixing them, avoiding divisors of $m_0(z_*)$ and the row determinant.
+On Witt jets through weight $p/2$ at each label, $U=Z_0^p$ is constant.
+In each marked expansion divide by $G_0^{b_\nu p}$ before substitution.
+Use Witt subtraction for the displacement between the mark value and
+the product of its power and quotient. Its slot $j$ has initial weight
+at least $p^j$ there, so truncation through weight $p$ suffices.
+This gives $f_\alpha\equiv g_\nu(U)^{b_\nu}L_{\alpha\nu}$.
+Multiplying by $P_\nu(U)q_\nu(U)$ and summing gives
+$f_\alpha\equiv d(U)L_\alpha$. The expansion costs at most
+$T_0(2E+1)p<Lp$ in degree, ring substitution a factor
+$(2E+2)KL^{11}<KL^{13}$. Thus both $L_\alpha$ and
+$d(U)u(U)R_\alpha(x(Z))$ have degree $\le KL^{20}p$ and energy
+$\le L^2p$.
+
+If some $f_\alpha(z_*)\ne0$, take $F_a=t(U)f_\alpha$,
+$F_b=m_0(U)L_\alpha$. Otherwise pair the coefficients of $B_{\rm el}$
+with a row giving $V=\sum\lambda_\beta v_\beta$ nonzero at the
+target modulo $p$, and put $W=\sum\lambda_\beta w'_\beta$.
+Split the preceding multiplier as $A_\alpha+t(U)C_\alpha$ at
+exponent $KM_0p$ of $\theta_0$. The digits contribute at most
+$(2L+1)p$ by Witt linearity in them, and positive slots cost at most
+the energy, so $\deg A_\alpha\le(KM_0+L^3)p$. The row and elimination
+identities give
+\[
+ F_a=d(U)V(U)-\sum A_\alpha f_\alpha
+ \equiv m_0(U)\Big(W(U)+\sum C_\alpha L_\alpha\Big)=F_b .
+\]
+The target value is nonzero. The low degrees divided by $p$ are bounded by
+\[
+ \max\{K(D_0-c_*)+2L+2,K(D_0-1)+L^3\}<K(D_0-\delta)
+\]
+by the row bound and the contact gain. The high degree is below
+$KC_0p$, both energies below $C_0p$.
+
+\subsection{Probes and certificates}
+Take $T=\lceil H'\rceil$, $J=\lfloor\rho T\rfloor$,
+$j_0=\lfloor J/2\rfloor\ge\rho T/3$,
+$d_a=D_0-\delta/2,d_b=C_0$. For $h_a=1,h_b=m_0^{T-2J}$ put
+$L_i=\lceil Kd_iT\rceil+J-\deg h_i$ for $i=a,b$.
+At label $z$ use disjoint row blocks, zero off their own block,
+\[
+ S_{z,i}[(i,I),R]=[u^R]h_i(z+u)(z+u)^I,
+ \qquad |I|\le L_i,\quad |R|\le J .
+\]
+Restrict target columns to $|R|\le j_0$. Since $\deg m_0<K(C_0-1)$,
+both $L_i\ge J$. Translated monomials span these jets and $h_i$
+is a unit there, giving full column rank. Binomial counts give
+$r\le2(K^2T+1)^{K^2}$ rows and ratio to columns
+$\le2(3K^2/\rho)^{K^2}$, with logarithms $\le H'$ and $<n$.
+Indeed the respective counts are
+$\sum_i\binom{f_{\rm lab}+L_i}{f_{\rm lab}}$ and
+$\binom{f_{\rm lab}+j_0}{f_{\rm lab}}$, and
+$1+4K^3<n$ bounds the log ratio.
+The coefficient sum of $m_0$ is at most $(KL^{11})^L$.
+Translation costs at most $T(Kd_i+1)\log^+\|z\|_\infty+K^5T$
+including this coefficient bound. At $z_*$ this is $\le T(d_i+2/K)H$
+and $\log\theta\le2H'/K$. The second block retains
+$m_0(z_*)^{T-3J}$, so choosing the first block at infinity and the
+second at finite places saves $\zeta TH'$ since
+\[
+ (1-3\rho)D_0-d_a-2/K>(C_0+1)\zeta .
+\]
+
+Expand $F_b^T$ about $F_a$, retaining at most $2\rho T$ differences
+in block $a$. Omitted terms have weight $>\rho Tp$ on jets, and
+$2\rho C_0<\delta/2$. In block $b$ extract $m_0(U)^T$ first.
+Divide base exponents by $p$ with remainder, restoring the factor
+in the quotient variables. Energy and $f_{\rm lab}<T$ bound residual
+Witt degree by $(C_0+1)Tp$. Taylor expand the quotient polynomials
+from ordinary variables $Z'$ to $U$ through order $2J$.
+On product jets $U-Z'=\xi_0^p-u$ permits at most $J$ factors of
+either kind. Thus both polynomials $\Psi_i$ agree on these jets,
+have ordinary degree $\le Kd_iT$, Witt degree $\le(C_0+2)Tp$ and
+retain $h_i(Z')$. Divide $u^\alpha$, $|\alpha|\le j_0$, by their
+common target jet, a unit, and translate back to obtain $V_\alpha$.
+The coefficients of $(Z')^I$ in $V_\alpha\Psi_i/h_i$ give a matrix
+of degree $\le(C_0+2+\rho)Tp<C_*Tp$. Multiplication by either
+restricted target gives the identity and by every full helper
+difference gives zero on Witt jets, by coefficient extraction.
+These linear conditions descend to $\F_p$.
+
+\subsection{Simulation and conclusion}
+By Bertrand's postulate choose $\lceil e^{901X}\rceil$ primes $\ell$
+with $\log\ell\in[e^{-400X}H',e^{-399X}H']$ avoiding all $g_\nu$.
+The interval spans more than $e^{1000X}+2$ doublings and at most
+$3e^{400X}$ primes are lost. Lift modulo $\ell^2$, imposing residue
+one on each new mark modulo the product of earlier lifts. In units
+$\log\ell$ the sum of sizes grows from zero by $D\mapsto2D+2$ at
+worst, giving $14$ for three groups and $2^{12289}-2<L^{200}$
+in general. Lift both coordinates as multiples of the new product
+to power $2E$, costing $\le2+2ED$. Quotients retain their residues.
+For new complementary products $\widehat P_\nu$ choose
+$\sum c_\nu\widehat P_\nu=1$ and correct residue lifts by
+\[
+ \widehat q_\nu=q_\nu^0+
+ c_\nu\Big(1-\sum_\mu\widehat P_\mu q_\mu^0\Big).
+\]
+The products cost at most $LD$, corrected coefficients below $L^{206}$
+by successive B\'ezout. Lift $\theta,u,w'_\beta$ with cost two and
+recompute $v_\beta$ by the row identity. All entries cost below $K^2$.
+Lift higher digits and correct the units digit exactly, using at most
+$KL^{11}$ terms. Hence $\log^+\|z_\ell\|_\infty\le K^{20}\log\ell$.
+
+Translate the full difference of blocks to $z_*$ through order $j_0$.
+Discarded terms contain $\ell^{2(J+1-j_0)}$, enough modulo
+$\ell^{\lfloor e^{-10X}T\rfloor}$ since $e^{-10X}<\rho/4$.
+Use least nonnegative combination coefficients modulo this power
+to form the helper probe $D_\ell$. As there are at most $r$ full columns,
+\[
+ \log^+\|D_\ell\|_\infty\le
+ \log(2r)+T(1+(KC_0+1)K^{20})\log\ell+K^5T
+ \le K^{30}T\log\ell .
+\]
+Since $K^{20}<e^{9X}$ and $K^{30}<e^{249X}$ both helper bounds hold.
+These probes simulate the target difference and are annihilated by
+the certificate just constructed. This contradicts the obstruction.
+Finally $\log_2(X^3)=3\cdot10^8+60\cdot2^{500000000}<2^{500000006}$,
+so $H\le2^{X^3}<(\log2)\tow_3(500000007)$. This proves Theorem III.
+
+\section{Uniform counts on products of projective lines}
+
+\subsection{Local comparison}
+Write $a_1X_1^{e_1}+a_2X_2^{e_2}=a_3X_3^{e_3}$, with positive
+coefficients and bases of overall gcd one. Divide the three terms
+by their gcd to obtain pairwise coprime $u_1+u_2=u_3$.
+The parameter $t=u_1/u_3$ recovers this reduced triple. At each
+prime write $\alpha_i,x_i,m_i$ for the valuations of $a_i,X_i,u_i$,
+respectively. The removed valuation is
+\[
+ d=\alpha_i+e_ix_i-m_i=\max_j(\alpha_j-m_j),
+\]
+since some $x_i=0$. Thus $t$ determines even the original terms
+without knowing the exponents.
+
+Suppose one solution has no contact at this prime, meaning all
+$m_i^0=0$, and a second has $m_i>0$. Put $D=\max\alpha_j=d^0$.
+If $d=D$ and exponents are fixed then $m_i=e_i(x_i-x_i^0)\ge e_i$.
+For pairwise coprime bases two coefficients attain $D$ by the first
+solution, so one lies outside $i$ and $d=D$. With pairwise coprime
+coefficients as well, $D=0$, giving the same inequality even across
+signatures. Pairwise coprime terms alone also give $D=0$.
+Under overall coprimality only, if $d<D$, then $\alpha_i=D$ and
+\[
+ m_i\ge D-d=e_j(x_j^0-x_j)=e_k(x_k^0-x_k)>0,\qquad \{i,j,k\}=\{1,2,3\}.
+\]
+Thus for fixed signature $m_i\ge\min(e_i,\operatorname{lcm}(e_j,e_k))$.
+After sorting, only the largest exponent can decrease. This reaches
+the Euclidean boundary for the initial pairs $(2,3),(2,4),(3,3)$.
+Otherwise the result still dominates $(2,5,5),(3,4,4)$ or $(4,4,4)$.
+
+\subsection{One charge per prime}
+Choose for each solution a dominated triple $b_i$ from the six
+minimal signatures of Section~5, restoring the original order and
+using the decreased exponents when necessary. Take $n=7$,
+$\delta_n=1/42$, or $n=4$, $\delta_n=1/12$ when all exponents are
+at least three. Then $b_i\le n$ and $\sum1/b_i\le1-\delta_n$.
+For any $n$ solutions, repetitions allowed,
+\[
+ \log\rad\Big(\prod_{i,j}u_{ij}\Big)
+ \le\sum_{i,j}\frac{\log u_{ij}}{b_{ij}}
+ \le(1-\delta_n)\sum_j\log u_{3j}.
+\]
+Indeed if some column misses the prime, each contacting column
+pays at least one by local comparison. Otherwise each pays at least
+$1/n$.
+
+On $V_n=(\PP^1)^n$ take the union $D$ of the pullbacks of
+$\{0,1,\infty\}$. The branches meeting at a point are distinct
+coordinate parameters, even on the integral model. Over $\Q$ with
+only infinity omitted the left side is precisely $N_D^{(1)}$, counting
+each prime once. We have $K_{V_n}+D\simeq\OO(1,\ldots,1)$.
+Use the same Segre presentation for this and the ample comparison
+bundle, giving height exactly $\sum_j\log u_{3j}$ by multiplicativity
+of the local maximum. Theorem A of \cite{EV} with $r=1$,
+$\eps=\delta_n/2,C=-1$ would give
+$(\delta_n/2)\sum_j\log u_{3j}\le-1$ off its proper exceptional set.
+Thus the parameter set $T$ satisfies $T^n\subset Z_n$. Choose a
+nonzero affine equation of $Z_n$ and let $D_n$ be its largest
+individual degree. More than $D_n$ distinct values would force the
+equation to vanish identically by successive univariate interpolation.
+This proves the asserted computable coefficient-independent bounds.
+
+\subsection{Sharpness}
+For the three excluded families write $u^p+\sigma v^q=d$,
+$\sigma=\pm1$. For the sum use $(1,2^r-1)$ for $(2,3),(3,3)$.
+For $(2,4)$ take $v=1$ and lift $u\equiv2\bmod5$ to
+$u^2\equiv-1\bmod5^r$, $u>2$. For differences use $(1,2^r+1)$
+and its reversal in all cases. Then $\ell^r\mid d$ for $\ell=2$
+except in the lifted case where $\ell=5$, and both coordinates are
+units. The two signs of the difference put either small power on
+the right. Exchanging summands gives all six positions.
+
+Each genus-one curve has positive rank. For $(2,3)$ take
+$(-\sigma v,u)$ on $y^2=x^3+d$. Its tangent slope has odd numerator
+over $2u$. For $(3,3)$ put $v'=\sigma v$ and take
+\[
+ (x,y)=\left(\frac{12d}{u+v'},\frac{36d(u-v')}{u+v'}\right)
+ \quad\text{on}\quad y^2=x^3-432d^2.
+\]
+The slope $6(u^2-uv'+v'^2)/(u-v')$ is nonintegral since
+$|u-v'|>6$ is coprime to the quadratic factor. For $(2,4)$ use
+$(-\sigma v^2,uv)$ on $y^2=x^3-\sigma dx$. Its slope
+$(2v^4-\sigma u^2)/(2uv)$ is nonintegral by parity or $u>2,v=1$.
+In all cases $x$ is integral but its double has nonintegral
+abscissa, so Nagell--Lutz \cite{Silverman} gives infinite order.
+The involution changing $u$ to $-u$ in the even cases, or swapping
+$u,v'$ for the cubic pair, negates the image. The difference of
+the two source points maps to twice this image on Jacobians.
+This argument works also for the degree-two quartic map.
+
+In the compact product of the real and $\ell$-adic point groups,
+differences of a convergent subsequence of multiples approach zero.
+Translating back to the seed gives arbitrarily many distinct positive
+rational pairs of $\ell$-units. For a finite batch put
+$k=\operatorname{lcm}(p,q)$ and take a sufficiently large common
+denominator $L$ prime to $\ell$. Then
+\[
+ X=L^{k/p}u,\quad Y=L^{k/q}v,\quad Z=\ell,\quad
+ C=|d|L^k/\ell^r
+\]
+give $X^p+\sigma Y^q=\operatorname{sgn}(d)CZ^r$, with fixed $C$,
+all bases greater than one and overall gcd one.
+
+Finally take arbitrarily many reduced rows
+$(3^j,2^j,3^j+2^j)$ with distinct prime exponents $n_j\ge5$
+common to each row. Each occurring prime $\ell$ belongs to just one
+column $i$. Choose $D_\ell>0$ congruent to minus its valuation in
+that column modulo $n_j$ for every row, including zeros, by CRT.
+Give the other two coefficients valuation $D_\ell$ and coefficient
+$i$ valuation zero. Multiplying each row by $\prod\ell^{D_\ell}$
+now gives the same coefficients times $n_j$th powers with pairwise
+coprime bases greater than one. Thus the extra condition in the merged assertion of Theorem IV
+cannot simply be dropped.
+
+\section{A modular proof of Theorem V}
+Let $a=x^2$, $b=y$, $c=z$, so $a^2+b^5=c^p$, and $K=\Q(\sqrt5)$.
+By \cite{Cat}, $|c|>1$. If $c$ is supported on $2,5$, write
+$c^p=Dw^{20}$ with $D$ in a finite list. The genus-six curves
+$X^4+Y^5=D$ give finitely many $(x/w^5,b/w^4)$ by \cite{Faltings},
+bounding $p$ by the reduced denominator. Hence take
+$\ell\mid c$, $\ell\nmid10$. For
+\[
+ J=J_{2,5}=\operatorname{Jac}(Y^2=X^5+5bX^3+5b^2X+2a)
+\]
+the correspondence of \S4 with $u=b$, $s=2a$ gives integral
+self-adjoint $\OO_K$-action since $s^2+4u^5=4c^p$.
+The principal polarization gives cyclotomic determinant on each
+two-dimensional component by trace duality. At good places the
+$K$-valued traces are independent of the coefficient prime by
+taking rational traces of Frobenius composed with $1,T$.
+We need no equality of geometric endomorphism algebras.
+
+\subsection{The auxiliary comparison}
+Put $s=c^p/x^4$ and
+\[
+ E:\ Y^2=X^3+2aX^2+c^pX,\quad
+ \Delta=-64c^{2p}b^5,\quad c_4=16(a^2-3b^5).
+\]
+We give the rigidity calculation behind \cite[Theorem 4.1]{CGK}
+(cf.\ \cite[\S1.2]{Darmon}), since Theorem 4.5 of \cite{CGK}
+excludes $r=5$. On the line minus $0,1,\infty$ compare the
+elliptic family $Y^2=X^3+2X^2+sX$ with
+\[
+ Y^2=X^5+5dX^3+5d^2X+2,\qquad d^5=s-1 .
+\]
+The latter descends by $(d,X,Y)\mapsto(\xi d,\xi^3X,Y)$,
+$\xi^5=1$. This respects the correspondence since replacing
+$Z$ by $\xi^3Z$ in the cover scales $Z-d/Z$ by $\xi^3$
+and commutes with rotation. At our fiber choosing a fifth root
+$h$ of $a$, the original genus-two coordinates are obtained by
+multiplying by $h^2,a$ with $d=b/h^4$. Changing $h$ gives precisely
+the descent identifications. For the elliptic curve scale by $x^2,x^3$.
+
+Consider the two residual local systems at $5$ (use the prime
+$(\sqrt5)$ on $J$, with a free rank-two local Tate lattice).
+Geometric loops at $0,1$ are unipotent. Indeed the elliptic
+degenerations are nodal, the quintic at $0$ has two ordinary nodes
+as below, and at $1$ inertia on the quintic factors through order
+five. At infinity use $s^{-1/4}$ for the elliptic family and
+$d^{-1/4}$ for the quintic. Dividing the coordinates respectively
+by $(s^{1/2},s^{3/4})$ and $(d^{1/2},d^{5/4})$ gives smooth limits
+with right sides $X^3+X$ and $X^5+5X^3+5X$.
+A generator upstairs squares to the hyperelliptic involution on
+each limit. For the quintic this generator corresponds to the fifth
+power downstairs, so the residual eigenvalues downstairs also square
+to $-1$ in characteristic five. Determinant one gives trace zero.
+
+Thus the first two geometric generators have product of trace zero.
+Their fixed lines are distinct, as a common line would give trace two.
+In a basis along those lines their upper and lower off-diagonal
+entries have product $-2$, giving one simultaneous conjugacy class
+over $\F_5$. The three loops generate topologically by complex
+comparison. Absolute irreducibility now makes the two arithmetic
+actions differ by a scalar character, quadratic by determinant.
+This proves the desired comparison over $K$ before restricting to
+any local inertia group.
+
+\subsection{A fourth-power cover}
+At $5$ the elliptic curve is semistable since $5\mid bc$ implies
+$c_4$ is a unit there. If $E[5]$ is absolutely reducible, complex
+conjugation makes the stable line rational over $\F_5$. Together
+with $(0,0)$ it gives a rational point of $X_0(10)$. Its image
+on $X_0(2)$ has parameter $t=A^2/(4B)=1/s$ for the model with
+coefficients $A=2a,B=c^p$, with $j=64(4t-3)^3/(t-1)$.
+At $t=0$ the order-four automorphism fixes the marking and acts
+on the six lines of $E[5]$ with two fixed lines and two pairs
+since $X^2+1$ splits. The ramification indices are $(1,1,2,2)$.
+The genus is $1+18/12-2/4-4/2=0$ by the modular genus formula.
+
+Over a fixed field splitting this fiber $P_1,\ldots,P_4$, discard
+finitely many places so that the sections stay disjoint and their
+local equations retain unit factors. Positive valuations of $t$
+equal $4v(x)$, so contact orders are multiples of $4,4,2,2$.
+Take $\operatorname{div}(f)=P_1+3P_2+2P_3-6P_4$. The values
+$f(P)$ have only finitely many fourth-power classes by finiteness
+of the $S$-class group and finite generation of $S$-units.
+The resulting covers $Y^4=df$ are geometrically connected by
+the simple zero and have $2g-2=-8+3+3+2+2=2$.
+Faltings leaves finitely many $t$, whose denominators $|c|^p$
+bound $p$.
+
+The remaining $E[5]$ stays absolutely irreducible over $\Q(\zeta_5)$.
+A unique invariant line would be globally fixed, three or more
+would give scalar restriction and cyclic projective image, and two
+would be fixed over $K$, contrary to \cite[Lemma 6.9]{BCI}
+since $5$ ramifies in $K/\Q$ and $E$ is semistable there.
+Elliptic modularity, cyclic base change and the quadratic twist
+give residual modularity over $K$ (cuspidality follows from
+irreducibility). The $5$-adic component is unramified almost
+everywhere and de Rham of weights $\{0,1\}$ at every embedding.
+Khare--Thorne \cite[Theorem 1.1]{KT} gives modularity, hence
+by compatibility also at variable $p$.
+
+\subsection{Discrete series at two}
+Principal series over the unramified quadratic $K_2$ has $N=0$
+and abelian inertia of order supported on $2,3$ by local reciprocity.
+Its reduction must retain these restrictions. Use the global mod-$5$
+isomorphism before local semisimplification. Quadratic twisting
+preserves commutators and the projective $5$-part.
+
+If $v_2(b)\ge2$, then $v_2(j)=6-5v_2(b)<0$ is prime to five,
+so Tate uniformization gives projective inertia of order divisible
+by five. If $v_2(b)=1$, scale to $A=2,B=1+\delta$ with $v_2(\delta)=5$.
+Translating the three-division polynomial by $X=T-1$ gives
+\[
+ 3T^4-4T^3+6\delta T^2-12\delta T+4\delta-\delta^2 .
+\]
+Its single Newton slope $-7/4$ gives irreducibility over
+$U=\Q_2^{\mathrm{nr}}$.
+
+If $2\mid x$, then $8\mid A$, $B$ odd. A three-division root $u$
+is a unit and $3(u^2+B)^2=4(B^2-Au^3)$.
+The unit $1-Au^3/B^2$ has square root $1+O(4)$ by Hensel,
+so $\sqrt3\in U(u)$. In $U(\sqrt3)$ every odd rational unit is a
+square since $\sqrt5\in U$ and $3,5$ generate the unit square classes.
+But $u^2/B=-1\pm2/\sqrt3+O(8)$ differs from one by valuation three
+for $v(2)=2$. A square $(1+h)^2$ with $v(h)>0$ cannot have
+this valuation. Thus $[U(u):U]=4$.
+In both quartic cases $j$ is integral and projective inertia acts
+transitively inside $A_4$ on the four lines. It contains $V_4$,
+whose lift contains $Q_8$ since $\SL_2(\F_3)$ has only one involution.
+This nonabelian finite inertia persists mod five by its action on
+the good special fiber and torsion-freeness of the congruence kernels.
+
+If $2\mid c$, $s$ tends uniformly to zero with $p$.
+The analytic branch $d(0)=-1$ exists by Hensel.
+The characteristic-zero limit has right side
+$(X+2)(X^2-X-1)^2$ with two nonseparating nodes and four marked
+points on its normalization, hence is stable. By properness
+\cite{DM} its integral coarse specialization remains on the closed
+nonseparating boundary (the image of the gluing map).
+Reduction of coarse points is locally constant in projective
+coordinates. Nearby smooth fibers therefore have noncompact-type
+stable reduction after extension, hence positive potential toric rank.
+
+In every case positive toric rank forces total toric rank and $N$
+of rank one on each component. Otherwise the Jacobian has potentially
+good reduction and finite inertia acts on the good special fiber
+commuting with $K$. The centralizer algebra acts faithfully after
+tensoring over $K$ with each $K_\lambda$, by the Tate-module injection
+and the coefficient idempotents. Thus the obstruction detected at
+five persists on every characteristic-zero component away from two.
+
+\subsection{Integral periods and level lowering}
+For $v\nmid10$ the model is smooth if $v\nmid c$ by the quintic
+discriminant. Otherwise scale by $\sqrt{-b}$ and a square root of
+its fifth power over an unramified extension. The polynomial becomes
+$X^5-5X^3+5X+h$, with $h=2a/(\sqrt{-b})^5$,
+$v(h^2-4)=pv(c)$. At $h=2$ the factorization is as above, and
+reflection handles $-2$. The critical points are simple with distinct
+reductions and differentiation in $h$ gives one. Thus each smoothing
+parameter is $h\mp2$ times a unit and each edge has length $pv(c)$.
+The normalization has genus zero. Baker--Rabinoff
+\cite[Theorems 2.3 and 2.9]{BR} identify period valuations under
+the principal polarization with the integral cycle pairing weighted
+by these lengths. All periods therefore have valuations divisible by
+$p$. At $v\nmid p$ the unit parts acquire $p$th roots unramifiedly,
+so the full residual module is unramified.
+
+At $v\mid p$ take the original crystalline lift for good reduction.
+Otherwise both cocharacter and period lattices are locally free of
+rank one over $\OO_\lambda$ by integral real multiplication.
+Frobenius acts by finite-order $K$-scalars, hence signs, equal by
+determinant. Removing the common unramified sign leaves
+\[
+ 0\longrightarrow k_\lambda(1)\longrightarrow\bar V
+ \longrightarrow k_\lambda\longrightarrow0 .
+\]
+Its valuation component vanishes by the period calculation, since
+unramified extension preserves valuation. In an $\F_p$-basis lift
+each unit class by an actual unit and combine their Kummer classes
+with lifted coefficients. This gives a class in
+$H_f^1(K_v,\OO_\lambda(1))$ by the unit description of Bloch--Kato
+\cite{BK}, hence an ordinary crystalline lift of weights $\{0,1\}$.
+Restoring the sign preserves determinant.
+
+At the chosen $\ell\mid c$ the toric test supplies irreducibility
+even over $K(\zeta_p)$. Apply Breuil--Diamond
+\cite[Theorem 3.2.2]{BD} for $p>5$, $S$ all places above $2,5,p$,
+$\psi=\epsilon_p$ cyclotomic, original lifts at $2,5$ and the lifts
+just given at $p$. Take $T$ precisely the potentially ordinary places
+above $p$. There and at $v\nmid p$ with $N_v\ne0$ use the stable
+line $\sigma_v$ from the connected part or monodromy kernel and put
+$\mu_v=\bar\sigma_v\bar\epsilon_p^{-1}$.
+Then $\sigma_v\epsilon_p^{-1}$ has finite inertia and all determinants
+agree with $\psi$ on inertia. The modular lift has parallel weight
+two and no level above $p$ or outside $S$. It preserves the class of
+$(r|_{I_2},N_2)$, without prescribing Frobenius. Each obstruction
+above excludes principal series for this type. Levels at $2,5$ are
+bounded as in \S4. Ramifying the quaternion algebra at $2$ and one
+real place gives the Shimura-curve factors of \S4, good at $\ell$.
+Theorem II contradicts total toric reduction there, including when
+$\ell=p$. This proves Theorem V.
+
+\section{Theorem VI. A cube and a fourth power}
+
+\subsection{The Frey curve}
+Suppose $x^3+y^4=z^p$ is primitive with $xyz\ne0$, for a prime
+$p\ge13$. Fix $a=y^2$ (including its sign). If $|z|=1$, the point
+$(-x,a)$ lies on $Y^2=X^3\pm1$. For the plus sign the integral points
+are $(-1,0),(0,\pm1),(2,\pm3)$, for the minus sign only $(1,0)$,
+by direct inspection for small coordinates and \cite{Cat} otherwise.
+None works. For $d\in\{\pm1,\pm2,\pm3,\pm6\}$ put
+\[
+ E_d:\ V^2=U^3+3d^2xU-2d^3y^2,\qquad
+ j=1728x^3/z^p.
+\]
+Here $(c_4,c_6,\Delta)=(-144d^2x,1728d^3y^2,-1728d^6z^p)$.
+For $\ell\mid z$ we have $v_\ell(j)\le6-p$, at most $-11$ for
+$p=17$, excluding CM. At 17 reducibility would give a noncuspidal
+rational point of $X_0(17)$, hence by \cite[Prop.~2.4]{FNS}
+$j=-17^2 101^3/2$ or $-17\cdot373^3/2^{17}$. Their dyadic valuations
+$-1,-17$ are neither at least 6 nor congruent to 6 modulo 17.
+For the other primes use the same proposition and Lemma~8.1 there
+at 13. Irreducibility is absolute since complex conjugation has two
+distinct rational eigenlines.
+
+\subsection{Local data and exhaustiveness}
+We apply the modularity and lowering argument of
+\cite[Lemma~2.3 and Tables 1--3]{FNS}. At $\ell\ge5$ dividing $z$,
+$c_4$ is a unit and the minimal discriminant valuation is $pv_\ell(z)$.
+Thus residual inertia disappears for $\ell\ne p$, and at $p$ the
+Tate parameter after unramified splitting has unit Kummer class
+modulo powers, giving finite flatness. Elsewhere above 5 or larger
+there is good reduction. The weight is two and character trivial.
+Finite inertia at 2 and 3 has order prime to $p$ in the potentially
+good cases. In the multiplicative rows the valuations are $-6,-3$
+respectively modulo $p$ and inertia persists.
+
+Here are the Tate data after moving the comparison twist to the Frey
+side. Write $o=\{\pm1,\pm3\}$, $e=2o$, $* =o\cup e$. The subscripts
+$i$ are the cases in the cited tables and $f$ denotes conductor exponent.
+\[
+\setlength{\arraycolsep}{2pt}
+\begin{array}{clccc}
+ &\text{condition}&i_2&d&f_2\\\hline
+ I&2\mid z,\ x\equiv-1\pmod{16}&1&1,-3&1\\
+ J&2\mid y,\ x\equiv1\pmod4&2&o&5\\
+ K&2\mid y,\ x\equiv3\pmod4&2&e&5\\
+ L&2\nmid y,\ x\equiv0\pmod8&4&-2,6&0\\
+ M&2\nmid y,\ x\equiv2\pmod8&5&e&5\\
+ N&2\nmid y,\ x\equiv6\pmod8&6&e&5\\
+ X&2\nmid y,\ x\equiv4\pmod8&7&-2,6&0
+\end{array}
+\quad
+\begin{array}{clccc}
+ &(a\bmod9,x\bmod3)&i_3&d&f_3\\\hline
+ R&(1,-1)&1&-3,6&1\\
+ S&(0,\pm1)&2&*&2\\
+ T&(1,0),(7,0)&5&*&3\\
+ U&(4,0)&6&*&2\\
+ V&(1,1),(4,1)&7&*&3\\
+ W&(7,1)&8&*&2
+\end{array}
+\]
+Indeed odd fourth powers are 1 modulo 16, cubing permutes dyadic
+units, and the squares modulo 9 are $0,1,4,7$. In row $R$,
+$3\mid z$ forces $a=1\bmod9$ by cubing units modulo 9.
+Row $X$ gives trace $\pm2$ at 2 against 0 at the only possible odd
+level 27.
+
+For reproducibility these are all new dimensions and orbit counts.
+Compute the newspace by \texttt{mfinit([N,2],0)} in PARI/GP and
+take the length of \texttt{mfeigenbasis} for the second count.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ (0,0)&1,2,3,4,6,8,9,12,16,18&(4,4)&216\\
+ (1,1)&24,27,32,36,48,72,108&(5,5)&288\\
+ (2,2)&54,96,144&(8,8)&432\\
+ &&(16,14)&864
+\end{array}
+\]
+Of the nine allowed levels $2^{0,1,5}3^{1,2,3}$ (independent choices),
+only five contribute. Label the models by Cremona notation.
+\[
+\setlength{\arraycolsep}{3pt}
+\begin{array}{c|rrrrr@{\quad}c|rrrrr}
+ &a_1&a_2&a_3&a_4&a_6&&a_1&a_2&a_3&a_4&a_6\\\hline
+27a1&0&0&1&0&-7&864a1&0&0&0&-3&6\\
+54a1&1&-1&0&12&8&864b1&0&0&0&-24&48\\
+96a1&0&1&0&-2&0&864c1&0&0&0&24&-16\\
+288a1&0&0&0&3&0&288d1&0&0&0&-9&0
+\end{array}
+\]
+At $27,54,96$ take the like-numbered model twisted by $1$,
+$(1,-3)$, $(1,-1)$ respectively. At 288 take $288a1$ twisted by
+$1,3$, $96a1$ by $\pm3$, and $288d1$. At 864 twist each displayed
+model of that level by $o$. These 22 rational matches are checked
+by comparing \texttt{ellan} on each twist with \texttt{mfcoefs}
+through 288, the Sturm bound at 864 \cite{Sturm}. Isogeny suffices
+by independence of residual semisimplification and irreducibility.
+
+Twisting $288d1$ by 3 gives good reduction at 3, hence inertia order
+at most two before twisting. If $3\mid z$, the pole order of $j$
+forces $p$ to divide the inertia order of $E_d[p]$. Otherwise
+$v_3(\Delta)=3,9$ forces $4\mid e$ since $12\mid e v_3(\Delta)$
+over the good reduction extension cut out by inertia. Both are impossible.
+The two remaining orbits at 864 have coefficient polynomial $T^2-T-3$
+and $a_5^2=a_7^2=13$. At 5 the differences $t^2-13$ for $|t|\le4$
+and $6^2-13$ are all nonzero modulo 17. At 5 and 7 together the
+analogous tests leave only 13 among primes $\ge13$.
+
+For 13 both orbits satisfy $a_n^\sigma=(12/n)a_n$ for $1\le n\le288$,
+with coefficient conjugation $\sigma$ and Kronecker symbol. The
+character twist has the same ambient level since translations by
+$r/12$ normalize $\Gamma_0(864)$ ($144\mid c$, $a\equiv d\bmod12$
+in matrix notation). Sum the translates with character weights and
+apply Sturm. Ramification at 13 now gives a residual self-twist by
+Chebotarev and Brauer--Nesbitt. Its intertwiner commutes with complex
+conjugation since the character is even. It is nonscalar diagonal in
+the two rational eigenlines, which the negative coset interchanges.
+The split Cartan theorem at 13 \cite{Q13} excludes this.
+
+\subsection{The 45 comparisons}
+Put $H=S,U,W$ collectively. Intersect the two twist columns above.
+The inertia-field test of \cite[Table~3]{FNS} leaves precisely the
+following possibilities, with blank entries impossible.
+\[
+\begin{array}{c|cccc}
+ &R&H&T&V\\\hline
+ I&&&&54a1\\
+ J,K,N&&288a1&864b1&864a1\\
+ M&96a1&&864c1&\\
+ L&&&27a1&
+\end{array}
+\]
+The quadratic character of the Weil multiplier is unique by Schur's
+lemma. Set $s=(2/p),t=(3/p)$. By \cite[Thm.~4.1, Lemmas 5.2--5.3]{FNS}
+the signs on $I,R$ are $(-2/p),(-6/p)$ from the ratios $-6/3,-3/2$.
+At 2, in column order $H,T,V$, rows $J,N$ give $(+,+,s)$ and $K$
+gives $(s,s,+)$. Row $M$ always gives $+$. At 3, column $T$ on
+$(27a1,864b1,864c1)$ gives $(t,+,t)$ if $3\nmid d$ and $(+,t,+)$
+otherwise. Column $V$ on $(54a1,864a1)$ gives $(t,+)$ and $(+,t)$
+respectively. There is no sign test on $L$ at 2 or $H$ at 3.
+
+At $q\ge5$, $q\ne p$, enumerate $(x,y)\in\F_q^2$ with
+$x^3+y^4\ne0$ and form the set $\mathcal T_q$ of values
+$-\sum_{u\in\F_q}(\frac{u^3+3xu-2y^2}{q})$.
+Scaling $(x,y)$ by $(u^4,u^3)$ for $u\ne0$ preserves the curve
+up to isomorphism and multiplies the sum of powers by $u^{12}$.
+At a node, $-c_6/c_4=12dy^2/x$ has square class $-3d$ since
+$x^3=-y^4$. The two Tate characters give trace $(-3d/q)(q+1)$.
+For reference curve $W$ we therefore require
+\begin{equation}\label{bealtrace}
+ (d/q)a_q(W)\in\mathcal T_q\cup\{(-3/q)(q+1)\}\pmod p .
+\end{equation}
+The table lists the outcomes in twist order. A cross means incompatible
+signs, a number means failure of \eqref{bealtrace}, and $S_c,N_c$
+refer to the split and nonsplit cases below. Each grouped row is
+applied separately.
+\[
+\begin{array}{c|l|l|l}
+ &d&p=17&p=13\\\hline
+ IV&1,-3&\times,5&\times,\times\\
+ JT&1,-1,3,-3&23,7,\times,\times&19,7,7,11\\
+ JV&1,-1,3,-3&5,5,\times,\times&4\times\\
+ KT&2,-2,6,-6&11,7,\times,\times&4\times\\
+ NT&2,-2,6,-6&11,7,\times,\times&11,7,7,+\\
+ KV&2,-2,6,-6&19,7,\times,\times&+,7,5,5\\
+ NV&2,-2,6,-6&19,7,\times,\times&4\times\\
+ MR&6&\times&\times\\
+ MT&2,-2,6,-6&\times,\times,7,23&+,7,7,+\\
+ JH,KH,NH&o,e,e\text{ respectively}&4S_c&4S_c\\
+ LT&-2,6&2N_c&2S_c
+\end{array}
+\]
+At 17 this removes 16 by signs and 15 by traces. The twelve $288a1$
+comparisons normalize a split Cartan by the action of $\Z[i]$.
+The two $27a1$ comparisons normalize a nonsplit Cartan by the action
+of $\Z[\zeta_3]$. In each case transport the normalizer orbit of a
+torsion basis to $E_d$ to obtain a noncuspidal rational point.
+The former contradict \cite[Thm.~1.1 and Cor.~1.2]{BPR}, the latter
+\cite[Thm.~1.2]{BDMTV}, whose seven points on
+$X_{\rm ns}^+(17)$ are CM of discriminants
+$-3,-7,-11,-12,-27,-28,-163$.
+
+For $A^3+B^4=C^{17}$, $A^3+C^{17}=B^4$, $B^4+C^{17}=A^3$ take
+$(A,B,C)$, $(-A,B,C)$, $(-A,B,-C)$ respectively. In general normalize
+the sign of the fourth power and absorb both other signs into the odd
+powers. Replacing $A,B,C$ by $A^r,B^m,C^k$ proves Theorem VI.
+
+\section{Theorem VII. Halving and the sum of two fifth powers}
+
+\subsection{The local formula}
+For any odd $p=2g+1\ge7$ let $C:5Y^2=4X^p+1$, $J=\operatorname{Jac}C$,
+$\lambda^p=2$, $L=\Q(\lambda)$, $L_2=\Q_2(\lambda)$.
+Use the odd degree descent injection of \cite[\S\S5,8]{Stoll}
+on $J/2J$, locally and globally, given on $[P-\infty]$ by
+$5(X(P)+\lambda^{-2})$ modulo squares, extended by norms on closed
+points. With $Y=2v+1$ the model $5(v^2+v)=X^p-1$ is smooth at 2,
+including at infinity where $u=1/X,w=vu^{g+1}$ give
+$5(w^2+u^{g+1}w)=u-u^{2g+2}$. The three residue discs have centers
+$\infty,(1,\pm1)$. The Cartier operator sends $X^i dX$ to
+$X^{(i-1)/2}dX$ for odd $i$ and to zero otherwise. Thus it is
+nilpotent, the $2$-rank is zero and $\#J(\F_2)$ is odd.
+
+Let $K_m$ be the kernel of reduction modulo $2^m$. Choose formal
+parameters dual at zero to $\omega_i=X^i dX/(2v+1)$, $0\le i<g$.
+Write the group law as $z+z'+B(z,z')+O(3)$ with symmetric bilinear
+$B$. The invariant differentials begin with $dz-B(z,dz)$.
+Pull back along an Abel difference from $X=r$ to $X=r+T$ in
+characteristic two. The tangent vector is $R=(r^i)_i$ and $dz$
+has no $T\,dT$ coefficient. Comparing with $(r+T)^i dT$ gives
+$B_i(R,R)=ir^{i-1}$ (zero for $i=0$). As $r$ ranges over the
+algebraic closure and only squares occur on the diagonal, this gives
+\[
+ B_i(z,z)=[i\text{ odd}]z_{(i-1)/2}^2,\qquad
+ M(z)_i=z_i+[i\text{ odd}]z_{(i-1)/2},
+\]
+where the bracketed summands are omitted at even indices.
+In coordinates $z/2^m\bmod2$, doubling from layer $m$ to $m+1$
+is $M$ for $m=1$ and the identity thereafter. Unitriangularity
+and completeness give bijections $2:K_m\to K_{m+1}$.
+
+On the first layer the descent map is
+\[
+ \mu_2(b)=1+2\sum_{i=0}^{g-1}b_i\lambda^{2i+2}
+ \pmod{L_2^{\times2}}.
+\]
+Indeed, in any finite unramified extension lift a finite point to
+abscissa $r$ and move to $r+2h$. The tangent vector is $\bar hR$,
+and the quotient is $1+2h\lambda^2/(1+r\lambda^2)$. Expand through
+$i=g-1$. Remaining terms have $\lambda$-valuation at least $2p+1$,
+hence do not affect square classes by Hensel. Taking trace divisors
+takes norms of the quotients, whose cross terms also disappear at
+this precision. These trace vectors span since an annihilator would
+give a polynomial $f$ with $\Tr(\bar h f(\bar r))=0$ for every
+$\bar h$ over every finite field containing the chosen point.
+Trace duality forces $f=0$. Finally $K_2=2K_1$.
+
+A noncentral point differs from its center by an Abel class in
+$K_m\setminus K_{m+1}$ with initial vector the last coordinate vector
+at infinity and $\mathbf1$ elsewhere, by the displayed differentials.
+Halve to layer one. The last vector is fixed, whereas
+$w=M^{-1}\mathbf1$ satisfies $w_{j-1}=[v_2(j)\text{ even}]$ by
+recursion on $j$. Thus the three possible classes, in order at
+infinity, at finite depth one and at greater finite depth, are
+\[
+ Z_\infty=1+\lambda^{2p-1},\quad
+ Z_1=1+\frac{2\lambda^2}{1+\lambda^2},\quad
+ Z_2=1+2\!\!\sum_{\substack{1\le j\le g\\v_2(j)\ {\rm even}}}\lambda^{2j}.
+\]
+In particular the halves at $X=1\pm4$ both give $Z_2$, equivalent
+to $\prod_{n\ge1,\ v_2(n)\ {\rm odd}}(1+\lambda^{p+n})$
+by the same precision bound. This proves Stoll's Conjecture 8.6.
+
+\subsection{The global certificate at 59}
+Take $p=59$. We prove
+$C(\Q)=\{\infty,(1,1),(1,-1)\}$. Let $S$ consist of square classes of square norm with
+even valuations away from 5. Global descent lands in $S$. Indeed
+the norm is $5^p(X^p+1/4)$, a square. Outside $2,5,p$ the roots
+are distinct modulo the prime, so for integral $X$ at most one
+difference has positive valuation and the product forces evenness.
+Negative valuations are even by odd degree. Apply this over fields
+of closed points and take norms after moving divisors off the branch
+locus and infinity. At 2 and 59 there is just one prime of degree
+one in the residue field sense, by Eisenstein at 2 and at 59 after
+translation by 2, since $(2^{58}-1)/59\equiv8\bmod59$.
+The norm condition suffices there.
+
+Here are the four tests. The middle column lists rational primes
+below the degree-one factors of $(U_i)$, each with exponent two.
+$L_5$ records local nonsquare bits at the primes of degrees $1,29,29$
+over 5, in a common ordering. The last entries are $(U_i,Z)_\lambda$.
+\[
+\begin{array}{lccrrr}
+ U_i&\text{support}&L_5&Z_\infty&Z_1&Z_2\\\hline
+ \lambda^{32}+\lambda^5+1&5&110&+1&-1&+1\\
+ \lambda^3+\lambda^2-\lambda-1&3&101&-1&-1&+1\\
+ \lambda^4-\lambda^3+\lambda-1&3&000&-1&-1&+1\\
+ \lambda^{58}-\lambda^{30}+\lambda-1&233,1103,2089&110&-1&-1&-1
+\end{array}
+\]
+To reproduce, set $b=\texttt{nfinit}(x^{59}-2)$, use $\lambda=x$
+modulo its polynomial, run \texttt{idealfactor} on each element,
+then $1-\texttt{nfislocalpower}(b,\mathfrak q,U_i,2)$ over
+\texttt{idealprimedec} at 5 and
+$\texttt{nfhilbert}(b,U_i,Z,\mathfrak l)$ with $\mathfrak l$ returned by \texttt{idealprimedec} at the unique dyadic prime.
+The norms are $25,9,9,(2^{29}-1)^2$, so each element is positive
+at the unique real place.
+
+For $\alpha\in S$ write $e$ for its valuation parities at 5.
+Their sum is zero and Hilbert reciprocity gives
+$(U_i,\alpha)_\lambda=(-1)^{L_{5,i}\cdot e}$ by the odd-prime
+formula. A dyadic square forces all three bits equal by the first
+two rows, hence zero. The square norm gives real positivity, so
+$L(\sqrt\alpha)/L$ is everywhere unramified. By \cite[proof of
+Cor.~7.7]{Stoll} and \cite{ERH}, $h(L)=1$. Class field theory
+therefore gives injectivity on $S$. Row three excludes $Z_\infty,Z_1$,
+and rows one and four disagree on $Z_2$ despite identical bits.
+
+For any further rational point each local halving of its difference
+from the center now lifts globally by injectivity and descent.
+The global half lies in $K_1$ by odd reduction order, hence is the
+unique local half there. Reaching layer one contradicts the table.
+No finiteness assumption on the Tate--Shafarevich group occurs.
+
+For $a^5+b^5=c^{59}$, \cite[Prop.~3.3]{DS} excludes $5\mid c$.
+Otherwise $a+b=u^p$ and $H=(a^5+b^5)/(a+b)=v^p$ since the factors
+are coprime. From $5(a^2+b^2)^2=4H+(a+b)^4$ we obtain the point
+$(v/u^4,(a^2+b^2)/(a+b)^2)$, necessarily $(1,1)$, forcing $ab=0$.
+Together with \cite[Thm.~8.8]{Stoll} through 53 (using \cite{ERH}
+from 23 onward) this covers all fourteen primes. Theorems 1--3
+of \cite{DS} also cover $7,11,13,19$ for fifth powers and $5,11$
+for seventh powers, with \cite{ERH} discharging their class and unit
+group hypotheses at $11,13$ as applicable.
+
+\subsection{Checks on the seventh powers}
+For $p=5,11$ take $d=1,7$ according as $7\nmid c$ or $7\mid c$.
+Testing the Kraus model of \cite[\S4]{DS} on $\PP^1(\F_q)$ through
+47 away from $2,7,p$, including both nodal signs, leaves $196a1,392c1$.
+Inertia orders $6,3$ assign these to $d=1,7$ respectively.
+In $a+\zeta_7b$ remove $(1-\zeta_7)^{[d=7]}$ and test the exponents
+of $1+\zeta_7,1+\zeta_7^2$ modulo $p$ at all six roots.
+For $p=5$ use $71,281$, for $p=11$ use $463,617$. The first prime
+leaves two pairs for $d=1$ and one for $d=7$, the second leaves
+only $(0,0)$ in both cases.
+
+Using the published rank bounds, on $C_{p,3}$ of \cite{DS} the
+two normalized integrands in the known disc are
+$(1-Y^2)^{j/p-1}dY$, $j=1,2$. With $\theta=\zeta_7+\zeta_7^{-1}$
+and $\pi=2\theta+3$, combine them to kill the integral at $\pi$,
+hence the rank-one group by the known nontorsion pair at $\pm\pi$.
+The ratio of coefficients up to sign is 1 modulo $\pi$. At $Y=\pi t$
+the cubic coefficient of the integral has valuation 3 since the
+exponents differ by a unit, and higher odd terms have valuation
+at least $n-3v_7(n)>3$. Strassmann leaves only $0,\pm\pi$,
+with zero a nonrational branch point. For $d=7$ the rank-zero
+Jacobians of $D_{5,2},D_{11,0}$ have reduction order pairs
+$(730,1882705)$ and $(30517463376,371294)$ at $(3,11)$ and
+$(5,13)$ respectively. The gcds are 5 and 2. The first torsion
+group is generated by $[(0,1)-\infty]$ whose doubles up to sign
+have reduced degree two. The second has no 2-torsion by
+irreducibility. These checks use the rank calculations of \cite{DS}.
+
+\section{Theorem VIII. Weil multipliers and higher powers}
+
+\subsection{Two positive signs that cannot occur}
+At 13 both CM algebras split, so \cite{Q13} removes fourteen
+comparisons. The table in Section 8 removes fifteen by signs and
+twelve by traces. All four plus entries require square multiplier.
+Consider $KV$ with $(864a1,2)$ and $MT$ with $(864c1,-6)$.
+At 17 and 29 respectively every nonzero $y$ scales to 1 by cubing.
+Testing also $y=0$ gives the following exhaustive list of matching
+traces modulo 13. The nodal traces $-18,-30$ fail. We give the
+short coefficients and trace together.
+\[
+\begin{array}{c|c|c|c|c|c}
+ q&[A_W,B_W],a_W&(x,y)&[A,B],a&n&h\\\hline
+ 17&[-3,6],4&(7,1)&[16,1],4&156&2\\
+ 29&[24,-16],-8&(11,1)&[28,26],5&39&7\\
+ 29&[24,-16],-8&(17,1)&[9,26],-8&39&8
+\end{array}
+\]
+Here $13\parallel4q-a_W^2=52$ and $13\parallel4q-a^2$ also
+(the middle candidate gives 91). Scalar Frobenius modulo 13 would
+make its discriminant divisible by $13^2$ on the Tate module.
+Thus $N=\pi_q-\lambda$, $\lambda=a_W/2=2,9\bmod13$ respectively,
+is nonzero square-zero on torsion. In bases $(P,Q)=(NQ,Q)$,
+$P\ne0$, the matrices agree and their invertible centralizer has
+square determinants. Hence the square class of
+$h=\log_{e_{13}(P_W,Q_W)}e_{13}(P,Q)$ is intrinsic.
+
+Here is the precise replay rule for the basis-dependent integers.
+In GP 2.15.4 set \texttt{setrand(20261213)} once. For each $q$ in
+order use \texttt{ffgen} on \texttt{ffinit} of degree
+$n=13\operatorname{ord}(\lambda)$ over $\F_q$.
+Process the reference once before its candidates in table order.
+For each model put
+$M=\operatorname{Res}_X(X^2-aX+q,X^n-1)$ using its own trace.
+Multiply successive \texttt{random} curve points by $M/13^3$
+($v_{13}(M)=3$) until $13Q=0$, $NQ\ne0$.
+Check $P,Q$ on the curve, $\pi_qP=\lambda P$, and compare
+\texttt{ellweilpairing} with powers 1 through 12 of the reference
+pairing. Any valid choices suffice since all three displayed
+logarithms are nonsquares. Good specialization preserves the pairing,
+contradicting both required signs.
+
+For $p>13$, $p\equiv13\bmod24$, both CM types still split.
+Equation \eqref{bealtrace} at 7 excludes $IV$, at 17 excludes
+$MR$. For $p\ge37$ the trace differences through 23 have absolute
+value below 34. Enumerating the character sum in Section 8 at
+$5,7,11,17,19,23$ leaves among level 864 exactly
+\[
+ (JV,-3),\quad(KT,-6),\quad(MT,2),\quad(NT,-6).
+\]
+The first two require $s=t$, the last two $t=1$.
+Since $s=-1,t=1$, only $MT,NT$ with the indicated twists survive,
+exactly as for 13. Thus $v_2(x)=1$, $3\mid x$, $y$ odd,
+$y^2\equiv1,7\bmod9$ and $(z,6)=1$. This excludes $x=\pm A^r$
+for $r\ge2$ and proves Theorem VIII by the same sign maps.
+
+\subsection{Open boundaries}
+For $MT,NT$ the rational pairs $(2,1),(-2/9,1/3)$ give the exact
+comparison curves and sums $9,1/729$. For every $q\ge5$ a unit sum
+$h$ becomes a $p$th power by scaling with $u=h^k$, $12k\equiv-1\bmod p$.
+These rational shadows give a Type A obstruction to separate
+trace and pairing tests. They do not determine a common global point.
+In the descent of \cite[\S8.1]{FNS} set
+\[
+ \begin{aligned}
+ G_j&=(v^2+3v+9)(v^4+3v^3+5v^2-4v-4)^3-j(v-1),\\
+ d(v)&=(v+2)^2+4 .
+ \end{aligned}
+\]
+For $j=1536,-13824$ the degree-14 fields have class number one,
+but factoring
+$\operatorname{Res}_v(G_j,(d(v)T^2+1)^2+3(d(v)T^2+1)+9)$
+over $\Q$ gives a single degree-56 factor in each case.
+The cubic-twist descent remains open here.
+
+Five further exclusions use the following $(p,W,q,a_q,\#)$ data.
+\[
+\begin{array}{ccrrr}
+19&864a1&5&-1&2\\
+19&864b1&7&-3&3\\
+43&864a1&31&-9&15\\
+43&864b1&13&-3&6\\
+67&864b1&19&3&9
+\end{array}
+\]
+Indeed $4q-a_q^2=p$, neither nodal trace matches, and counting all
+nonsingular $(A,B)\in\F_q^2$ of matching trace modulo $p$ by the
+same character sum gives the last column, exactly the size of the
+orbit $(u^4 A_W,u^6 B_W)$. An isomorphism preserves the pairing,
+so the Jordan argument forbids nonsquare multipliers. Applying the
+sign and trace rules (omit $q=p$) leaves only $288a1$ at
+$19,31,43,79$ and $27a1$ at $41,89$. These require
+$X_{\rm ns}^+(p)$, since no unordered rational pair of cyclic
+isogenies is furnished by nonsplit normalization. Results on
+$X_0^+(p)$ do not decide these cases.
+
+\subsection{Local restrictions at signature (3,5,17)}
+Write $a^5+b^{17}+c^3=0$ and use the real multiplication representation
+of Section 4. We test individual branches without assuming completeness
+of the list in \cite{PVT}. The integral model at 2 is
+\[
+ Z^2+(aX^3-1)Z=a^2X^6-3cX^5-2aX^3 .
+\]
+For $a$ or $c$ even the smooth point counts over $\F_2,\F_4$
+are $(3,5),(3,7)$ respectively, giving traces $0,-1$ at norm four.
+For $b$ even there are two nodes $(w,w^2),(w^2,w)$, $w^2+w+1=0$.
+Their tangent quadratics have Artin--Schreier parameter of trace one,
+so both loops reverse and the trace is $-5$.
+
+For the local tests at 3 and 5 use
+$F(T)=T^6+10aT^3+12cT+5a^2$ of discriminant
+$2^{12}3^65^5b^{34}$. The reduction criteria of \cite[Thm.~1]{Liu}
+applied as in \cite[Prop.~7.4]{PVT} give potential good reduction
+away from divisors of $b$ and potential total toric reduction otherwise
+at these two primes. In the latter case the finite toric characters
+are signs by real multiplication. For $3\nmid ab$ there are two
+triple clusters, for $5\nmid bc$ one quintuple cluster. Each clustered
+root has derivative valuation at least one, hence exactly one by
+the discriminant. Taylor coefficients from order two up to one below
+cluster size are divisible by the prime, so within-cluster distances
+have valuation $1/2,1/4$ respectively, both $1/2$ over $K=\Q(\sqrt5)$.
+Inertia thus has even image on $J[2]$. Finite inertia survives on
+$J[17]$ since $[\Q_{17}(\zeta_{17}):\Q_{17}]=16>4$.
+
+If reducible, a character $\psi$ takes values in $\F_{289}^\times$.
+It is tame at 5 by order and at 3 since a wild 3-cycle in a triple
+cluster cannot commute with the transposition from its odd discriminant
+valuation. Indeed finite reducible inertia is abelian, and odd-order
+wild inertia injects modulo 2. For $3\mid a$ the substitution
+$T=3^{1/5}u$ with ordinate scaled by $3^{3/5}$ gives good reduction.
+At 17 semistability and \cite[Cor.~3.4.4]{Raynaud} give niveau-two
+exponents $0,1,17,18$. Reciprocity on $\eps_0^8$,
+$\eps_0=(1+\sqrt5)/2$, removes $1,17$ since $\eps_0^8\ne1\bmod17$
+but is 1 at both residue fields above 3 and 5. After interchange
+$\psi$ is unramified at 17, hence a narrow ray character modulo
+$3\sqrt5$ by semistability elsewhere. Since $16\equiv1\bmod3\sqrt5$,
+the trace at 2 is $u+4/u$ with $u^4=1$, hence $\pm5$ modulo 17.
+Thus $2\mid b$. The unit $\eps_0$ generates both residue groups,
+so their character orders agree up to signs in the sense that both
+are four or both divide two. Narrow class number one gives the same
+bound globally. At either prime choose a Frobenius lift with character
+$\pm1$ by multiplying by inertia. If potentially good, pass to the
+totally ramified good extension fixed by this lift and the inertia
+kernel. The real multiplication trace is congruent to $\pm(1+Q)$
+for $Q=9,5$ and differs from its conjugate by a multiple of
+$17\sqrt5$, hence vanishes in difference by Hasse. But the least
+absolute residues $7,6$ exceed $2\sqrt Q$. This proves $30\mid b$.
+
+For CM by $L_5=K(\zeta_5)$ or $L_3=K(\sqrt{-3})$ every Frobenius
+lift at the inert prime 3 or 5 respectively has trace zero by
+self-twisting. This excludes toric reduction. In the cluster cases
+finite inertia must be reducible by the trace pairing and Burnside's
+theorem, hence cyclic in determinant one. Its order is divisible by
+four since its unique involution is $-1$, invisible on $J[2]$.
+Frobenius must exchange the eigenlines, forcing $4\mid Q+1$,
+impossible. At the ramified prime neither scalar nor odd-order inertia
+admits the twist (for $5\mid c$ scale by $5^{1/6}$ and $5^{1/2}$
+to obtain good reduction over a cubic extension of $K_5$).
+At 2 the $L_5$ case is inert. For $L_3$ use
+$\beta=(\sqrt5+\sqrt{-3})/2$ of relative norm 2. Its CM type norms
+up to sign are $2,(1\pm\sqrt{-15})/2$. The finite character factor
+lies in $\mu_6$: at 3 the conductor exponent is at most two and
+$\beta$ reduces to a square in $\F_9$ with quadratic restriction on
+base units, while at 5 the exponent is one and $\beta^2$ reduces
+into the base field. For $\alpha=2,6,12$ and $u^6=1$ in $\F_{289}$
+the values $\alpha u+4/(\alpha u)$ meet $\{0,-1,-5\}$ only at $-1$.
+Consequently
+\[
+ L_5\Rightarrow 6\mid a,\ 5\nmid bc,\qquad
+ L_3\Rightarrow 10\mid c,\ 3\nmid ab .
+\]
+The special parameters $-1/8,9/8$ both have trace $-1$ at norm
+four, forcing $2\mid c$. With the additional local exclusion of
+\cite[Thm.~7.18]{PVT} this becomes $6\mid c$. None gives a closure.
+Likewise the terminal polynomial identity for $(13,13,7)$ in
+\cite{BDF} and the 24 nonzero resultants modulo 7 at 29 for
+$(3,5,7)$ in \cite{Chocian} do not certify the respective Selmer
+and Chabauty computations or the upstream field classifications.
+
+
+\appendix
+\section{Deterministic verification ledger}
+
+From the tool directory the replay command is
+\begin{center}\small
+\texttt{python3 -B scripts/verify.py | cmp - scripts/verify.log}
+\end{center}
+The combined program requires assertions, Python 3, NumPy, SymPy,
+PARI/GP and the elliptic curve database. It rejects optimized Python,
+orders the output of the parallel prime calculations and uses fixed
+seeds. It caps the worker pool at 64. The underlying two-part
+calculation was recorded on \texttt{moark} on 13 December 2026
+with Python 3.12.3, NumPy 1.26.4, SymPy 1.13.1, PARI/GP 2.15.4
+and \texttt{pari-elldata}. The combined log records successful
+completion of both parts. The SHA-256 digests of the combined
+source and log, respectively, are
+\begin{center}\small\ttfamily
+0947108b714109d5200d6da420873635fd53f49ff78e088bbaeacdf69431e479\\
+19cbeec35e93c901fb47313bb67c5a5c814f1f262602daa672413775b1f566eb
+\end{center}
+
+\subsection{Part one}
+For $K=\Q(\sqrt{10})$, $\mathfrak I=(2,\sqrt{10})$ and
+$\omega=\det/(2\sqrt{10})$ the dual of $R\oplus\mathfrak I$
+was $\mathfrak I^{-1}\oplus R$. Trace balls in ten fields gave
+eight integral isometries in all twelve Cartan tests.
+Eleven determinant slices and 31 orders gave 384 oriented classes,
+78 fixed classes and 231 unoriented classes. The split-prime check
+constructed 1130 matrices. Nine finite-field towers tested the
+reflection and the two-component graphs. In particular over
+$\F_{625}/\F_{25}$ the 24 graphs met four signed permutation
+orbits in $4,4,8,8$ graphs. Nonsplit Jordan flags of lengths two
+and three at $5,7,11$ gave projections of dimensions $5,13$ and
+Lagrangians of dimension 16 in dimension 32. Curve invariants,
+local traces and the three columns of Section 4 were checked
+separately from the Hilbert orbit enumeration.
+
+The length-two test at $p=4129$ left $31988160378886$
+dimensions by subtraction for signature $(2,3,7)$. At $p=13$
+with $(T_0,R_0,h)=(9,2,3)$ all 604 monomials were transformed
+both ways. There were 106 failures of the post-differentiation
+individual lower bound and none of the joint estimate. The
+integer tests checked the thresholds, Taylor translation and
+B\'ezout corrections. The counting tests covered 40466 local
+tuples, five simultaneous CRT rows and 90 solutions in 30 batches
+from the exceptional families.
+
+\subsection{Part two}
+The two local tables used 17664 calls to \texttt{elllocalred}
+above 2 and 37152 above 3. Enumerate pairs modulo 64 and 81,
+discard common divisibility and small positive valuations, and
+lift zero residues to valuations $13,17,34,85,289$ by the unit
+partial derivative in $x$ or $y$, respectively. Test all eight
+twists. The uniform statement for deeper lifts comes from
+\cite{FNS}. The checks included the 24 newspaces, the nodal signs
+through 73, the 45 sign tests at each of 163 primes and the
+Jordan pairings of Section 10. The absence of trace exclusions
+through 50000 for the two pairing examples has no role in the proof.
+
+For fifth powers the local square tests at 59 were supplemented
+at $7,11,13,17,19$ by computing $S$-units and projecting to units
+modulo 8 modulo squares. The respective dimensions and local ranks
+were $4,7,9,9,11$, increasing by one on adjoining each target
+separately. The seventh-power tests comprised level and unit sieves,
+local integrals and torsion bounds. Additional tests covered the
+degree-56 resultants, norm-four point counts and the terminal
+comparisons for the two uncertified preprints.
+
+These finite computations neither construct the exceptional sets
+of Section 2 nor evaluate the asymptotic cutoffs. The class number
+at 59 and the seventh-power rank bounds are published inputs.
+The records do not constitute a formal verification of this paper.
+
+\begin{thebibliography}{99}
+\bibitem{Abr} D. Abramovich, \emph{A high fibered power of a family of
+varieties of general type dominates a variety of general type},
+Invent. Math. \textbf{128} (1997), 481--494, \arx{alg-geom/9604024}.
+\bibitem{AV} D. Abramovich and J. F. Voloch,
+\href{https://nyjm.albany.edu/j/1996/Abramovich-Voloch.pdf}{\emph{Lang's conjectures, fibered powers, and uniformity}},
+New York J. Math. \textbf{2} (1996), 20--34.
+\bibitem{Br} Y. Brunebarbe, \emph{A strong hyperbolicity property of
+locally symmetric varieties}, Ann. Sci. \'Ec. Norm. Sup\'er. (4)
+\textbf{53} (2020), 1545--1560.
+\bibitem{Chev} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes24.pdf}{\emph{Number theory I}, Lecture 24},
+MIT, 2019, Theorem 24.9 (Chevalley's ambiguous class number formula).
+\bibitem{Eriksson} Eriksson,
+\href{https://airr.science/papers/ARR-2026-2VBSQVVEPW9CC9JR/}{\texttt{ARR-2026-2VBSQVVEPW9CC9JR}},
+2026, preprint on the seventeenth-power family.
+\bibitem{Fab} X. Faber, \emph{Finite $p$-irregular subgroups of
+$\operatorname{PGL}_2(k)$}, \arx{1112.1999}.
+\bibitem{Faltings} G. Faltings, \emph{Endlichkeitss\"atze f\"ur
+abelsche Variet\"aten \"uber Zahlk\"orpern}, Invent. Math.
+\textbf{73} (1983), 349--366, erratum \textbf{75} (1984), 381.
+\bibitem{GM} L. Greni\'e and G. Molteni, \emph{Explicit versions of
+the prime ideal theorem for Dedekind zeta functions under GRH},
+\arx{1312.4463}.
+\bibitem{Jaswal} M. Jaswal,
+\href{https://manvirjaswal.github.io/papers/x2-y3-zn/}{preprint and accompanying materials on $x^2+y^3=z^n$},
+2026, especially \S\S16--17.
+\bibitem{Cat} P. Mih\u{a}ilescu, \emph{Primary cyclotomic units and
+a proof of Catalan's conjecture}, J. Reine Angew. Math.
+\textbf{572} (2004), 167--195.
+\bibitem{EV} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+family 383, December 2026. Line numbers refer to the released TeX source.
+\bibitem{ABC} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026}{\emph{The $abc$ conjecture}},
+family 383, December 2026.
+\bibitem{ERH} OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026}{\emph{The extended Riemann hypothesis for Dedekind zeta functions}},
+family 384, December 2026.
+\bibitem{Silverman} J. H. Silverman, \emph{The Arithmetic of Elliptic
+Curves}, second ed., Graduate Texts in Math. \textbf{106}, Springer, 2009.
+\bibitem{Zar} Yu. G. Zarhin, \emph{Abelian varieties, quaternion trick
+and endomorphisms}, \arx{2010.07995}.
+\bibitem{BR} M. Baker and J. Rabinoff, \emph{The skeleton of the Jacobian, the Jacobian of the skeleton, and lifting meromorphic functions from tropical to algebraic curves}, \href{https://arxiv.org/abs/1308.3864}{arXiv:1308.3864}.
+\bibitem{BDF} A. J. Best, S. R. Dahmen and N. Freitas, \emph{On the generalized Fermat equation $x^{13}+y^{13}=z^n$}, \href{https://arxiv.org/abs/2510.12092}{arXiv:2510.12092}.
+\bibitem{Multi} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$}, \href{https://arxiv.org/abs/1703.06530}{arXiv:1703.06530}.
+\bibitem{BCI} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{On Darmon's program for the generalized Fermat equation, I}, J. Reine Angew. Math. \textbf{822}, \href{https://arxiv.org/abs/2205.15861}{arXiv:2205.15861}.
+\bibitem{BCII} N. Billerey, I. Chen, L. Dieulefait and N. Freitas, \emph{On Darmon's program for the generalized Fermat equation, II}, Math. Comp. \textbf{94}, \href{https://arxiv.org/abs/2308.07062}{arXiv:2308.07062}.
+\bibitem{BK} S. Bloch and K. Kato, \emph{$L$-functions and Tamagawa numbers of motives}, The Grothendieck Festschrift I, Progr. Math. \textbf{86} (1990), 333--400.
+\bibitem{BD} C. Breuil and F. Diamond, \href{https://www.imo.universite-paris-saclay.fr/~christophe.breuil/PUBLICATIONS/extensions.pdf}{\emph{Formes modulaires de Hilbert modulo $p$ et valeurs d'extensions entre caract\`eres galoisiens}}, Ann. Sci. \'Ec. Norm. Sup\'er. (4) \textbf{47} (2014), 905--974.
+\bibitem{CGK} P.-J. Cazorla Garc\'ia, A. Koutsianas and L. Villagra-Torcomian, \emph{The generalized Fermat equation $Ax^2+By^r=Cz^p$ and applications}, \href{https://arxiv.org/abs/2605.02632}{arXiv:2605.02632}.
+\bibitem{CK} I. Chen and A. Koutsianas, \emph{A modular approach to Fermat equations of signature $(p,p,5)$ using Frey hyperelliptic curves}, \href{https://arxiv.org/abs/2210.02316}{arXiv:2210.02316}.
+\bibitem{CKS} I. Chen and A. Koutsianas, \emph{Darmon's program: a survey}, \href{https://arxiv.org/abs/2507.15149}{arXiv:2507.15149}.
+\bibitem{CS} I. Chen and S. Siksek, \href{https://samirsiksek.github.io/siksek.github.io/papers/qr8.pdf}{\emph{Perfect powers expressible as sums of two cubes}}, J. Algebra \textbf{322} (2009).
+\bibitem{Darmon} H. Darmon, \emph{Rigid local systems, Hilbert modular forms, and Fermat's last theorem}, Duke Math. J. \textbf{102} (2000), 413--449.
+\bibitem{DM} P. Deligne and D. Mumford, \emph{The irreducibility of the space of curves of given genus}, Publ. Math. IH\'ES \textbf{36} (1969), 75--109. See also \href{https://stacks.math.columbia.edu/tag/0E99}{Stacks Project, Tag 0E99}.
+\bibitem{Fre} N. Freitas, \emph{On the Fermat-type equation $x^3+y^3=z^p$}, \href{https://arxiv.org/abs/1601.06361}{arXiv:1601.06361}.
+\bibitem{KT} C. B. Khare and J. A. Thorne, \emph{Automorphy of some residually $S_5$ Galois representations}, \href{https://arxiv.org/abs/1503.03796}{arXiv:1503.03796}.
+\bibitem{PVT} A. Pacetti and L. Villagra Torcomian, \emph{On the generalized Fermat equation of signature $(5,p,3)$}, \href{https://arxiv.org/abs/2512.17845}{arXiv:2512.17845}.
+\bibitem{PVTdata} A. Pacetti and L. Villagra Torcomian, \href{https://github.com/lucasvillagra/GFE-5p3/tree/e88f914c577ab6cf9a45e5cdd82c1993477fb423/Outputs}{\emph{GFE-5p3}, outputs at revision \texttt{e88f914}}, \texttt{TheoremA.txt} and \texttt{Data.txt}.
+\bibitem{Q13} J. S. Balakrishnan, N. Dogra, J. S. M\"uller, J. Tuitman and J. Vonk, \href{https://annals.math.princeton.edu/2019/189-3/p06}{\emph{Explicit Chabauty--Kim for the split Cartan modular curve of level 13}}, Ann. of Math. (2) \textbf{189} (2019), 885--944.
+\bibitem{BDMTV} J. S. Balakrishnan, N. Dogra, J. S. M\"uller, J. Tuitman and J. Vonk, \href{https://doi.org/10.1112/S0010437X23007170}{\emph{Quadratic Chabauty for modular curves: algorithms and examples}}, Compos. Math. \textbf{159} (2023).
+\bibitem{BPR} Y. Bilu, P. Parent and M. Rebolledo, \href{https://doi.org/10.5802/aif.2781}{\emph{Rational points on $X_0^+(p^r)$}}, Ann. Inst. Fourier \textbf{63} (2013), 957--984.
+\bibitem{Chocian} P. Chocian, \href{https://arxiv.org/abs/2609.26996}{\emph{The primitive generalized Fermat equation $x^3+y^5=z^7$: a computer-assisted proof}}, arXiv:2609.26996, \S\S2,6.
+\bibitem{DS} S. R. Dahmen and S. Siksek, \href{https://arxiv.org/abs/1309.4030}{\emph{Perfect powers expressible as sums of two fifth or seventh powers}}, Acta Arith. \textbf{164} (2014), 65--100.
+\bibitem{FNS} N. Freitas, B. Naskr\k{e}cki and M. Stoll, \href{https://doi.org/10.1112/S0010437X19007693}{\emph{The generalized Fermat equation with exponents $2,3,n$}}, Compos. Math. \textbf{156} (2020), 77--113.
+\bibitem{Liu} Q. Liu, \href{https://www.math.u-bordeaux.fr/~qliu/articles/genre2.pdf}{\emph{Courbes stables de genre 2 et leur sch\'ema de modules}}, Math. Ann. \textbf{295} (1993), 201--222.
+\bibitem{Raynaud} M. Raynaud, \href{https://doi.org/10.24033/bsmf.1779}{\emph{Sch\'emas en groupes de type $(p,\ldots,p)$}}, Bull. Soc. Math. France \textbf{102} (1974), 241--280.
+\bibitem{Stoll} M. Stoll, \href{https://doi.org/10.1007/978-3-319-70566-8_28}{\emph{Chabauty without the Mordell--Weil group}}, in \emph{Algorithmic and Experimental Methods in Algebra, Geometry, and Number Theory}, Springer, 2018. Numbering follows \href{https://arxiv.org/abs/1506.04286}{arXiv:1506.04286}.
+\bibitem{Sturm} J. Sturm, \emph{On the congruence of modular forms}, Number Theory (New York, 1984--1985), Lecture Notes in Math. \textbf{1240} (1987), 275--280.
+\end{thebibliography}
+\end{document}

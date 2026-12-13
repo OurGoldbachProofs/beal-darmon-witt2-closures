@@ -1,0 +1,679 @@
+================================================================================
+TOOL 16 DETERMINISTIC VERIFICATION SUITE (PART 1 + PART 2)
+================================================================================
+
+--- PART 1: Theorems I-IV, PVT Bypass & Repaired (4,5,p) ---
+
+== check_projective_dual ==
+R1/R2 Q(sqrt(10)), Lambda=R+J, J nonprincipal, dual=J^-1+R, pairing determinant=4; t=1/3 clears 3E
+PASS check_projective_dual
+
+== check_classes ==
+R3/R4 fields [K,h,h+,unit signs,pi,[p,narrow class],sample (a,c),w,#ideals,#M,upper,#integral U]
+R3/R4 [y^2 - 3, 1, 2, [-1; -1], 6*y + 37, [[13, [0]], [97, [0]]], [18*y + 14, 10*y - 3], 12, 9, 72, 216, 8]
+R3/R4 [y^2 - 6, 1, 2, [1; 1], 4*y + 19, [[5, [1]], [53, [1]]], [6*y + 12, 4*y + 1], 4, 5, 40, 72, 8]
+R3/R4 [y^2 - 10, 2, 2, [1; -1], 12*y + 103, [[53, [1]], [173, [1]]], [30*y + 40, 12*y + 3], 4, 5, 40, 72, 8]
+R3/R4 [y^2 - 15, 2, 4, [-1; -1], 8*y + 73, [[17, [1, 0]], [257, [1, 0]]], [16*y + 20, 8*y + 33], 4, 5, 40, 72, 8]
+R3/R4 [y^2 - 34, 2, 4, [-1; -1], 2*y + 39, [[5, [3]], [277, [1]]], [4*y + 4, 2*y + 31], 4, 3, 24, 72, 8]
+R3/R4 [y^2 - 79, 3, 6, [1; 1], 2*y + 81, [[5, [2]], [1249, [4]]], [2*y + 79, 2*y + 2], 4, 3, 24, 72, 8]
+R3/R4 [y^2 - 142, 3, 6, [-1; -1], 2*y + 147, [[53, [3]], [397, [3]]], [4*y + 4, 2*y + 139], 4, 3, 24, 72, 8]
+R3/R4 [y^3 - 4*y + 1, 1, 2, [-1, 1; 1, 1; 1, 1], -y + 8, [[13, [1]], [37, [1]]], [4*y^2 - 8, y], 4, 9, 72, 72, 8]
+R3/R4 [y^3 - 14*y + 9, 2, 2, [1, 1; -1, -1; -1, 1], 4*y^2 + 8*y + 13, [[37, [1]], [2113, [1]]], [4*y^2 + 12*y - 4, 4*y^2 - 21], 4, 5, 40, 72, 8]
+R3/R4 [y^3 - 12*y + 1, 3, 6, [-1, 1; 1, 1; 1, 1], 4*y^2 + 8*y + 5, [[61, [1]], [193, [5]]], [4*y^2 + 8*y + 3, 4*y + 4], 4, 3, 24, 72, 8]
+R3/R4 [y^2 - 3, 1, 2, [-1; -1], 5, [[5, [0]]], [4, 3], 12, 3, 24, 72, 8]
+R3/R4 [y^3 - 4*y + 1, 1, 2, [-1, 1; 1, 1; 1, 1], 5, [[5, [0]]], [4, 3], 4, 3, 24, 24, 8]
+R3 Cartan [q,type,#parameters,#scalars,#orbits]
+R3 CARTAN [5, "split", 4, 2, 2]
+R3 CARTAN [5, "nonsplit", 6, 2, 2]
+R3 CARTAN [7, "split", 6, 0, 2]
+R3 CARTAN [7, "nonsplit", 8, 0, 2]
+R3 CARTAN [9, "split", 8, 2, 3]
+R3 CARTAN [9, "nonsplit", 10, 2, 3]
+R3 CARTAN [25, "split", 24, 2, 7]
+R3 CARTAN [25, "nonsplit", 26, 2, 7]
+R3 CARTAN [27, "split", 26, 0, 7]
+R3 CARTAN [27, "nonsplit", 28, 0, 7]
+R3 CARTAN [81, "split", 80, 2, 21]
+R3 CARTAN [81, "nonsplit", 82, 2, 21]
+R4 Pic [K,delta,h,h+,hL,[N(d),[d]+,h(S),#norm fiber,h_or,Fix,h_GL],totals]
+R4 PIC [y^2 - 3, 5, 1, 2, 2, [[1, [0], 4, 2, 4, 4, 4], [2, [1], 2, 1, 2, 0, 1], [4, [0], 2, 1, 2, 2, 2]], [8, 6, 7]]
+R4 PIC [y^2 - 6, 5, 1, 2, 4, [[1, [0], 8, 4, 8, 4, 6], [2, [1], 4, 2, 4, 4, 4]], [12, 8, 10]]
+R4 PIC [y^2 - 10, 13, 2, 2, 8, [[1, [0], 16, 8, 8, 4, 6], [2, [1], 8, 4, 4, 4, 4]], [12, 8, 10]]
+R4 PIC [y^2 - 15, 7, 2, 4, 8, [[1, [0, 0], 16, 4, 8, 8, 8], [2, [1, 0], 8, 2, 4, 0, 2], [4, [0, 0], 8, 2, 4, 4, 4]], [16, 12, 14]]
+R4 PIC [y^2 - 34, 7, 2, 4, 8, [[1, [0], 16, 4, 8, 4, 6], [2, [0], 8, 2, 4, 2, 3], [4, [0], 8, 2, 4, 2, 3]], [16, 8, 12]]
+R4 PIC [y^2 - 79, 7, 3, 6, 12, [[1, [0], 24, 4, 8, 4, 6], [2, [0], 12, 2, 4, 2, 3], [4, [0], 12, 2, 4, 2, 3]], [16, 8, 12]]
+R4 PIC [y^2 - 142, 7, 3, 6, 24, [[1, [0], 48, 8, 16, 4, 10], [2, [0], 24, 4, 8, 2, 5], [4, [0], 24, 4, 8, 2, 5]], [32, 8, 20]]
+R4 PIC [y^3 - 4*y + 1, y + 4, 1, 2, 2, [[1, [0], 6, 3, 6, 2, 4], [4, [1], 2, 1, 2, 0, 1], [2, [1], 6, 3, 6, 0, 3], [8, [0], 2, 1, 2, 2, 2]], [16, 4, 10]]
+R4 PIC [y^3 - 4*y + 1, -y + 6, 1, 2, 4, [[1, [0], 12, 6, 12, 2, 7], [2, [1], 4, 2, 4, 2, 3]], [16, 4, 10]]
+R4 PIC [y^3 - 14*y + 9, y + 6, 2, 2, 56, [[1, [0], 168, 84, 84, 4, 44], [2, [1], 56, 28, 28, 4, 16]], [112, 8, 60]]
+R4 PIC [y^3 - 12*y + 1, 7, 3, 6, 48, [[1, [0], 144, 24, 48, 2, 25], [4, [5], 48, 8, 16, 0, 8], [2, [1], 144, 24, 48, 0, 24], [8, [0], 48, 8, 16, 2, 9]], [128, 4, 66]]
+R4 Min [K,m,Q,#l up to Q^(1/3g),#additional l to 10000,first,second,last]
+R4 MIN [y^2 - 3, 100000000016, 10000000003200000000253, 83, 79, 97, 157, 9949]
+R4 MIN [y^2 - 6, 100000000043, 10000000008600000001843, 74, 74, 43, 53, 9883]
+R4 MIN [y^2 - 10, 100000000053, 10000000010600000002799, 75, 69, 31, 67, 9677]
+R4 MIN [y^2 - 15, 100000000046, 10000000009200000002101, 89, 73, 59, 67, 9907]
+R4 MIN [y^2 - 34, 100000000041, 10000000008200000001647, 75, 82, 11, 139, 9973]
+R4 MIN [y^2 - 79, 100000000176, 10000000035200000030897, 71, 85, 13, 47, 9901]
+R4 MIN [y^2 - 142, 100000000023, 10000000004600000000387, 73, 65, 19, 47, 9803]
+R4 MIN [y^3 - 4*y + 1, 100000000020, 1000000000600000000119600000007919, 7, 8, 643, 1291, 9643]
+R4 MIN [y^3 - 14*y + 9, 100000000012, 1000000000360000000041800000001551, 12, 13, 353, 1063, 9473]
+R4 MIN [y^3 - 12*y + 1, 100000000020, 1000000000600000000118800000007759, 14, 9, 283, 349, 9293]
+R3/R4 GP END
+R4 totals over the tested slices [oriented, fixed, GL] [384, 78, 231] split prime samples [short cutoff, additional] [573, 557]
+PASS check_classes
+
+== check_fields ==
+R5 p=3, f=2, k0=F_(p^1), mod(low first)=(2, 1) + x^2, scalar-cosets=2, c-tested=8, N=4, |H|=6561, Fp/k rank=8/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(24, 4, 16): 1}
+R6.3 twisted pair, nonprime coefficient d0=3, both projections full, graphs=8
+R5 p=3, f=3, k0=F_(p^1), mod(low first)=(1, 2, 0) + x^3, scalar-cosets=1, c-tested=26, N=4, |H|=531441, Fp/k rank=12/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(24, 4, 16): 1}
+R6.3 twisted pair, nonprime coefficient d0=3, both projections full, graphs=28
+R5 p=3, f=4, k0=F_(p^1), mod(low first)=(2, 1, 0, 0) + x^4, scalar-cosets=2, c-tested=80, N=4, |H|=43046721, Fp/k rank=16/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(24, 4, 16): 1}
+R6.3 twisted pair, nonprime coefficient d0=3, both projections full, graphs=80
+R5 p=3, f=4, k0=F_(p^2), mod(low first)=(2, 1, 0, 0) + x^4, scalar-cosets=2, c-tested=80, N=8, |H|=43046721, Fp/k rank=16/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(12, 4, 32): 1, (24, 4, 16): 1}
+R6.3 twisted pair, nonprime coefficient d0=3, both projections full, graphs=80
+R5 p=5, f=2, k0=F_(p^1), mod(low first)=(2, 1) + x^2, scalar-cosets=2, c-tested=24, N=4, |H|=390625, Fp/k rank=8/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(12, 4, 32): 1}
+R6.3 twisted pair, nonprime coefficient d0=5, both projections full, graphs=24
+R5 p=5, f=3, k0=F_(p^1), mod(low first)=(2, 3, 0) + x^3, scalar-cosets=1, c-tested=124, N=4, |H|=244140625, Fp/k rank=12/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(12, 4, 32): 1}
+R6.3 twisted pair, nonprime coefficient d0=5, both projections full, graphs=124
+R5 p=5, f=4, k0=F_(p^1), mod(low first)=(2, 2, 1, 0) + x^4, scalar-cosets=2, c-tested=624, N=4, |H|=152587890625, Fp/k rank=16/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(12, 4, 32): 1}
+R6.3 twisted pair, nonprime coefficient d0=5, both projections full, graphs=624
+R5 p=5, f=4, k0=F_(p^2), mod(low first)=(2, 2, 1, 0) + x^4, scalar-cosets=2, c-tested=624, N=24, |H|=152587890625, Fp/k rank=16/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(12, 4, 32): 1, (24, 4, 16): 1, (48, 8, 8): 2}
+R6.3 twisted pair, nonprime coefficient d0=5, both projections full, graphs=624
+R5 p=7, f=2, k0=F_(p^1), mod(low first)=(3, 1) + x^2, scalar-cosets=2, c-tested=48, N=8, |H|=5764801, Fp/k rank=8/8, GL samples=24, (O4 orbit, in family, stabilizer):multiplicity={(48, 8, 8): 1}
+R6.3 twisted pair, nonprime coefficient d0=7, both projections full, graphs=48
+PASS check_fields
+
+== check_modules ==
+G p=5: J2/J3 nonsplit, twisted equivariant W^4 -> H(Z), dims D=(3,11), Dperp=(5,13), H(M)=2, distinct invariant Lagrangians=4, dim=16/32, projections fixed
+G p=7: J2/J3 nonsplit, twisted equivariant W^4 -> H(Z), dims D=(3,11), Dperp=(5,13), H(M)=2, distinct invariant Lagrangians=6, dim=16/32, projections fixed
+G p=11: J2/J3 nonsplit, twisted equivariant W^4 -> H(Z), dims D=(3,11), Dperp=(5,13), H(M)=2, distinct invariant Lagrangians=10, dim=16/32, projections fixed
+PASS check_modules
+
+== check_signatures ==
+B/P/10: Dickson polys, double roots, Kummer signs, discriminants, (1,1,2,2) and genus 2 PASS
+T1 unit, CS and combined residue counts=1078272,677256,910104
+T1 72a1 / 24a4 j=2048/3
+3B q 5 good/bad traces [-6, -4, -2, 0, 1, 2, 3, 4] reference [0, 3, 2, -4, -1, 2, -2]
+3B q 7 good/bad traces [-5, -3, 0, 1, 2, 4, 8] reference [-1, -1, -4, 0, -3, -3, 1]
+3B q 11 good/bad traces [-12, -6, -5, -4, -3, -2, 0, 1, 2, 3, 4] reference [0, -3, 4, 0, 3, -6, -2]
+3B q 17 good/bad traces [-18, -8, -7, -6, -4, -3, -2, -1, 0, 2, 3, 4, 5, 8] reference [0, 0, -6, -8, 4, -2, -6]
+3B: I,V and M,R local conflicts; three rational specializations PASS
+PASS check_signatures
+
+== check_pvt ==
+PVT: 37 primes, 6093 smooth specializations, 5+3 degenerations per prime; set counts [5237, 105, 55]
+PVT: canonical Data.txt sha256 135ba5d0a55f13a12e68682bd1caac374a382ca91c8f4d81b615cd982a8fab3b
+PVT: both special curves hit at every prime, 74/74. CM x^2 + 191025*x - 121287375
+PASS check_pvt
+
+== check_witt ==
+III/W2 p 4129 M 200030001 dim 38543114326050001 dim minus constraints 31988160378886 slope 2440/63 gain(K=10^6) 1872231/51200 including w1=0 1522053/25600
+III/elimination a1,a2,L 3600060000 12960432007200060000 73786976294838206464 short rows 2722258935367507707817677323896403001345 degrees+energy PASS
+III/EV thresholds minimal mask exponent 226892 log2 B 100000000 log2 log2 K 500000000 log2(X^3) < 2^ 500000006 tower4 top 500000007
+III/lifts groups 3 bound D=2^4-2 CRT+Bezout+digits PASS
+III/lifts groups 12288 bound D=2^12289-2 CRT+Bezout+digits PASS
+III/probe and simulation envelopes PASS (exact integer/rational witnesses)
+III/formal W2 mod 13 dim 604 three frame supports [60, 60, 63] degree lower-bound failures in toy derivatives 106
+III/unit target CRT, Bezout correction, Taylor translation mod ell^9 PASS
+PASS check_witt
+
+== check_uniform ==
+IV local valuation and truncation checks {'pairwise': 3180, 'd=D': 28620, 'd<D': 8666}
+IV CRT unit_base=True same coefficient bit lengths=[360573, 319744, 40830] exponents=[5, 7, 11, 13, 17], distinct reduced triples=[(1, 2, 3), (1, 4, 5), (1, 8, 9), (1, 16, 17), (1, 32, 33)]
+IV CRT unit_base=False same coefficient bit lengths=[586141, 610024, 105542] exponents=[5, 7, 11, 13, 17], distinct reduced triples=[(3, 2, 5), (9, 4, 13), (27, 8, 35), (81, 16, 97), (243, 32, 275)]
+IV [2, 7, 3] seed=[1, 129] d=-2146688 l=2 slope=49923/2 denom(2P.x)=4 multiples=[1, 3, 5] common coefficient bits=2272 primitive solutions=3
+IV [2, 8, 3] seed=[1, 257] d=-16974592 l=2 slope=198147/2 denom(2P.x)=4 multiples=[1, 3, 5] common coefficient bits=2560 primitive solutions=3
+IV [2, 9, 3] seed=[1, 513] d=-135005696 l=2 slope=789507/2 denom(2P.x)=4 multiples=[1, 3, 5] common coefficient bits=2849 primitive solutions=3
+IV [3, 4, 3] seed=[1, 17] d=-4912 l=2 slope=307/3 denom(2P.x)=9 multiples=[1, 7, 13] common coefficient bits=2405 primitive solutions=3
+IV [3, 5, 3] seed=[1, 33] d=-35936 l=2 slope=3369/17 denom(2P.x)=289 multiples=[1, 7, 13] common coefficient bits=3284 primitive solutions=3
+IV [3, 6, 3] seed=[1, 65] d=-274624 l=2 slope=4291/11 denom(2P.x)=121 multiples=[1, 7, 13] common coefficient bits=3663 primitive solutions=3
+IV [3, 7, 3] seed=[1, 129] d=-2146688 l=2 slope=50313/65 denom(2P.x)=4225 multiples=[1, 7, 13] common coefficient bits=4563 primitive solutions=3
+IV [2, 5, 4] seed=[1, 33] d=-1185920 l=2 slope=2371843/66 denom(2P.x)=4356 multiples=[1, 3, 5] common coefficient bits=1377 primitive solutions=3
+IV [2, 6, 4] seed=[1, 65] d=-17850624 l=2 slope=35701251/130 denom(2P.x)=16900 multiples=[1, 3, 5] common coefficient bits=1631 primitive solutions=3
+IV [2, 7, 4] seed=[1, 129] d=-276922880 l=2 slope=553845763/258 denom(2P.x)=66564 multiples=[1, 3, 5] common coefficient bits=1887 primitive solutions=3
+IV [2, 3, 7] seed=[1, 127] d=2048384 l=2 slope=48387/2 denom(2P.x)=4 multiples=[1, 3, 5] common coefficient bits=2265 primitive solutions=3
+IV [2, 3, 8] seed=[1, 255] d=16581376 l=2 slope=195075/2 denom(2P.x)=4 multiples=[1, 3, 5] common coefficient bits=2557 primitive solutions=3
+IV [2, 3, 9] seed=[1, 511] d=133432832 l=2 slope=783363/2 denom(2P.x)=4 multiples=[1, 3, 5] common coefficient bits=2847 primitive solutions=3
+IV [3, 3, 4] seed=[1, 15] d=3376 l=2 slope=-633/7 denom(2P.x)=49 multiples=[1, 7, 13] common coefficient bits=2545 primitive solutions=3
+IV [3, 3, 5] seed=[1, 31] d=29792 l=2 slope=-931/5 denom(2P.x)=25 multiples=[1, 7, 13] common coefficient bits=2969 primitive solutions=3
+IV [3, 3, 6] seed=[1, 63] d=250048 l=2 slope=-11721/31 denom(2P.x)=961 multiples=[1, 7, 13] common coefficient bits=3890 primitive solutions=3
+IV [3, 3, 7] seed=[1, 127] d=2048384 l=2 slope=-16003/21 denom(2P.x)=441 multiples=[1, 7, 13] common coefficient bits=4291 primitive solutions=3
+IV [2, 4, 5] seed=[2057, 1] d=4231250 l=5 slope=-4231247/4114 denom(2P.x)=16924996 multiples=[1, 3, 7] common coefficient bits=2487 primitive solutions=3
+IV [2, 4, 6] seed=[14557, 1] d=211906250 l=5 slope=-211906247/29114 denom(2P.x)=847624996 multiples=[1, 3, 7] common coefficient bits=3122 primitive solutions=3
+IV [2, 4, 7] seed=[45807, 1] d=2098281250 l=5 slope=-2098281247/91614 denom(2P.x)=8393124996 multiples=[1, 3, 7] common coefficient bits=3494 primitive solutions=3
+IV [3, 7, 2] seed=[129, 1] d=16640 l=2 slope=1/86 denom(2P.x)=7396 multiples=[1, 3, 7] common coefficient bits=2242 primitive solutions=3
+IV [3, 8, 2] seed=[257, 1] d=66048 l=2 slope=3/514 denom(2P.x)=264196 multiples=[1, 3, 7] common coefficient bits=2964 primitive solutions=3
+IV [3, 9, 2] seed=[513, 1] d=263168 l=2 slope=1/342 denom(2P.x)=116964 multiples=[1, 3, 7] common coefficient bits=2889 primitive solutions=3
+IV [3, 4, 3] seed=[17, 1] d=4912 l=2 slope=307/3 denom(2P.x)=9 multiples=[1, 7, 13] common coefficient bits=2405 primitive solutions=3
+IV [3, 5, 3] seed=[33, 1] d=35936 l=2 slope=3369/17 denom(2P.x)=289 multiples=[1, 7, 13] common coefficient bits=3284 primitive solutions=3
+IV [3, 6, 3] seed=[65, 1] d=274624 l=2 slope=4291/11 denom(2P.x)=121 multiples=[1, 7, 13] common coefficient bits=3663 primitive solutions=3
+IV [3, 7, 3] seed=[129, 1] d=2146688 l=2 slope=50313/65 denom(2P.x)=4225 multiples=[1, 7, 13] common coefficient bits=4563 primitive solutions=3
+IV [4, 5, 2] seed=[33, 1] d=1088 l=2 slope=1091/66 denom(2P.x)=4356 multiples=[1, 3, 5] common coefficient bits=657 primitive solutions=3
+IV [4, 6, 2] seed=[65, 1] d=4224 l=2 slope=4227/130 denom(2P.x)=16900 multiples=[1, 3, 5] common coefficient bits=784 primitive solutions=3
+IV [4, 7, 2] seed=[129, 1] d=16640 l=2 slope=16643/258 denom(2P.x)=66564 multiples=[1, 3, 5] common coefficient bits=911 primitive solutions=3
+IV GP END
+PASS check_uniform
+END PART 1: all assertions passed.
+
+--- PART 2: Concrete Beal Closures & Exponent Certificates ---
+A units, W, specializations, 288d1
+[-1, [0, 0], 2, [[1, 0], [0]]]
+[1, [0, 0], 6, [[2, 3], [0, 1], [-1, 0], [0, -1], [2, -3], [0]]]
+['27a1', [0, 0, 1, 0, -7], '0', -19683, 0, 0]
+['54a1', [1, -1, 0, 12, 8], '9261/8', -157464, -1, 0]
+['96a1', [0, 1, 0, -2, 0], '21952/9', 576, 0, 1]
+['288a1', [0, 0, 0, 3, 0], '1728', -1728, 0, 0]
+['864a1', [0, 0, 0, -3, 6], '-216', -13824, 0, 0]
+['864b1', [0, 0, 0, -24, 48], '-13824', -110592, 0, 0]
+['864c1', [0, 0, 0, 24, -16], '1536', -995328, 0, 0]
+[1, 0, 1, '1728v1']
+[1, -1, 0, '576f1']
+[-1, 0, 1, '1728a1']
+[-1, -1, 0, '576f1']
+[2, 0, 1, '432a1']
+[2, 1, 0, '576f2']
+[-2, 0, 1, '27a3']
+[-2, 1, 0, '576f2']
+[3, 0, 1, '1728a2']
+[3, -1, 0, '576g1']
+[-3, 0, 1, '1728v3']
+[-3, -1, 0, '576g1']
+[6, 0, 1, '27a1']
+[6, 1, 0, '576g2']
+[-6, 0, 1, '432a3']
+[-6, 1, 0, '576g2']
+[[0, 0, 0, -9, 0], 6, 0]
+X0(17) -297756989/2 -1
+X0(17) -882216989/131072 -17
+MF ['level', 1, 0, 0]
+MF ['level', 2, 0, 0]
+MF ['level', 3, 0, 0]
+MF ['level', 4, 0, 0]
+MF ['level', 6, 0, 0]
+MF ['level', 8, 0, 0]
+MF ['level', 9, 0, 0]
+MF ['level', 12, 0, 0]
+MF ['level', 16, 0, 0]
+MF ['level', 18, 0, 0]
+MF ['level', 24, 1, 1]
+MF ['rat', 24, 1, '24a1', []]
+MF ['level', 27, 1, 1]
+MF ['rat', 27, 1, '27a1', [['27a1', 1], ['27a1', -3]]]
+MF ['level', 32, 1, 1]
+MF ['rat', 32, 1, '32a1', []]
+MF ['level', 36, 1, 1]
+MF ['rat', 36, 1, '36a1', []]
+MF ['level', 48, 1, 1]
+MF ['rat', 48, 1, '48a1', []]
+MF ['level', 54, 2, 2]
+MF ['rat', 54, 1, '54b1', [['54a1', -3]]]
+MF ['rat', 54, 2, '54a1', [['54a1', 1]]]
+MF ['level', 72, 1, 1]
+MF ['rat', 72, 1, '72a1', []]
+MF ['level', 96, 2, 2]
+MF ['rat', 96, 1, '96a1', [['96a1', 1]]]
+MF ['rat', 96, 2, '96b1', [['96a1', -1]]]
+MF ['level', 108, 1, 1]
+MF ['rat', 108, 1, '108a1', []]
+MF ['level', 144, 2, 2]
+MF ['rat', 144, 1, '144b1', []]
+MF ['rat', 144, 2, '144a1', []]
+MF ['level', 216, 4, 4]
+MF ['rat', 216, 1, '216d1', []]
+MF ['rat', 216, 2, '216c1', []]
+MF ['rat', 216, 3, '216b1', []]
+MF ['rat', 216, 4, '216a1', []]
+MF ['level', 288, 5, 5]
+MF ['rat', 288, 1, '288e1', [['288a1', 3], ['288a1', -3]]]
+MF ['rat', 288, 2, '288d1', [['288d1', 1]]]
+MF ['rat', 288, 3, '288a1', [['288a1', 1], ['288a1', -1]]]
+MF ['rat', 288, 4, '288c1', [['96a1', 3]]]
+MF ['rat', 288, 5, '288b1', [['96a1', -3]]]
+MF ['level', 432, 8, 8]
+MF ['rat', 432, 1, '432g1', []]
+MF ['rat', 432, 2, '432e1', [['54a1', -1]]]
+MF ['rat', 432, 3, '432c1', []]
+MF ['rat', 432, 4, '432d1', []]
+MF ['rat', 432, 5, '432f1', [['54a1', 3]]]
+MF ['rat', 432, 6, '432h1', []]
+MF ['rat', 432, 7, '432a1', [['27a1', -1], ['27a1', 3]]]
+MF ['rat', 432, 8, '432b1', []]
+MF ['level', 864, 16, 14]
+MF ['rat', 864, 1, '864f1', [['864b1', -1]]]
+MF ['rat', 864, 2, '864h1', [['864c1', -3]]]
+MF ['rat', 864, 3, '864e1', [['864c1', 3]]]
+MF ['rat', 864, 4, '864b1', [['864b1', 1]]]
+MF ['rat', 864, 5, '864g1', [['864a1', 3]]]
+MF ['rat', 864, 6, '864j1', [['864a1', -3]]]
+MF ['rat', 864, 7, '864d1', [['864a1', -1]]]
+MF ['rat', 864, 8, '864a1', [['864a1', 1]]]
+MF ['rat', 864, 9, '864l1', [['864b1', 3]]]
+MF ['rat', 864, 10, '864c1', [['864c1', 1]]]
+MF ['rat', 864, 11, '864k1', [['864c1', -1]]]
+MF ['rat', 864, 12, '864i1', [['864b1', -3]]]
+MF ['irr', 864, 13, 'y^2 - y - 3', 13, 13, 13, 0]
+MF ['irr', 864, 14, 'y^2 - y - 3', 13, 13, 13, 0]
+sqrt13 5 [3, -4, -9, -12, -13, -12, -9, -4, 3, 23] mod17 [3, 13, 8, 5, 4, 5, 8, 13, 3, 6] primes [2, 3, 13, 23]
+sqrt13 7 [12, 3, -4, -9, -12, -13, -12, -9, -4, 3, 12, 51] mod17 [12, 3, 13, 8, 5, 4, 5, 8, 13, 3, 12, 0] primes [2, 3, 13, 17]
+Fq twist + direct nodal counts 5 192 160 32
+Fq twist + direct nodal counts 7 384 336 48
+Fq twist + direct nodal counts 11 960 880 80
+Fq twist + direct nodal counts 13 1344 1248 96
+Fq twist + direct nodal counts 17 2304 2176 128
+Fq twist + direct nodal counts 19 2880 2736 144
+Fq twist + direct nodal counts 23 4224 4048 176
+Fq twist + direct nodal counts 29 6720 6496 224
+Fq twist + direct nodal counts 31 7680 7440 240
+Fq twist + direct nodal counts 37 10944 10656 288
+Fq twist + direct nodal counts 41 13440 13120 320
+Fq twist + direct nodal counts 43 14784 14448 336
+Fq twist + direct nodal counts 47 17664 17296 368
+Fq twist + direct nodal counts 53 22464 22048 416
+Fq twist + direct nodal counts 59 27840 27376 464
+Fq twist + direct nodal counts 61 29760 29280 480
+Fq twist + direct nodal counts 67 35904 35376 528
+Fq twist + direct nodal counts 71 40320 39760 560
+Fq twist + direct nodal counts 73 42624 42048 576
+Spectrum 5 [-4, -2, 0, 1, 2, 3, 4] [0, 3, 2, -4, -1, 2, -2]
+Spectrum 7 [-5, -3, 0, 1, 2, 4] [-1, -1, -4, 0, -3, -3, 1]
+Spectrum 11 [-6, -5, -4, -3, -2, 0, 1, 2, 3, 4] [0, -3, 4, 0, 3, -6, -2]
+Spectrum 13 [-6, -5, -4, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7] [5, -4, -2, -6, 0, -3, 1]
+Spectrum 17 [-8, -7, -6, -4, -3, -2, -1, 0, 2, 3, 4, 5, 8] [0, 0, -6, -8, 4, -2, -6]
+Spectrum 19 [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 4, 5, 8] [-7, 2, -4, 0, -6, 3, -5]
+Spectrum 23 [-9, -8, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8] [0, -6, 0, 0, -6, -6, 6]
+Spectrum 29 [-10, -8, -6, -5, -4, -2, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] [0, 6, 2, 4, -2, -8, -8]
+Spectrum 31 [-11, -10, -9, -8, -6, -5, -4, -2, -1, 0, 2, 3, 4, 5, 6, 7, 8, 10] [-4, 5, 4, 0, -9, 0, 8]
+branch 13 IV.54a1.1.-1 s2,s3 -1 1 trace gaps [7] first test sign
+branch 13 IV.54a1.-3.-1 s2,s3 -1 1 trace gaps [5, 7] first test sign
+branch 13 JH.288a1.1.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 JH.288a1.-1.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 JH.288a1.3.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 JH.288a1.-3.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 JT.864b1.1.+1 s2,s3 1 1 trace gaps [19] first test q19
+branch 13 JT.864b1.-1.+1 s2,s3 1 1 trace gaps [7, 11] first test q7
+branch 13 JT.864b1.3.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 13 JT.864b1.-3.+1 s2,s3 1 1 trace gaps [11, 19] first test q11
+branch 13 JV.864a1.1.-1 s2,s3 -1 1 trace gaps [5] first test sign
+branch 13 JV.864a1.-1.-1 s2,s3 -1 1 trace gaps [5, 7] first test sign
+branch 13 JV.864a1.3.-1 s2,s3 -1 1 trace gaps [7] first test sign
+branch 13 JV.864a1.-3.-1 s2,s3 -1 1 trace gaps [] first test sign
+branch 13 KH.288a1.2.-1 s2,s3 -1 0 trace gaps [] first test split
+branch 13 KH.288a1.-2.-1 s2,s3 -1 0 trace gaps [] first test split
+branch 13 KH.288a1.6.-1 s2,s3 -1 0 trace gaps [] first test split
+branch 13 KH.288a1.-6.-1 s2,s3 -1 0 trace gaps [] first test split
+branch 13 KT.864b1.2.-1 s2,s3 -1 1 trace gaps [11] first test sign
+branch 13 KT.864b1.-2.-1 s2,s3 -1 1 trace gaps [7, 19] first test sign
+branch 13 KT.864b1.6.-1 s2,s3 -1 1 trace gaps [7, 11, 19] first test sign
+branch 13 KT.864b1.-6.-1 s2,s3 -1 1 trace gaps [] first test sign
+branch 13 KV.864a1.2.+1 s2,s3 1 1 trace gaps [] first test local
+branch 13 KV.864a1.-2.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 13 KV.864a1.6.+1 s2,s3 1 1 trace gaps [5, 7] first test q5
+branch 13 KV.864a1.-6.+1 s2,s3 1 1 trace gaps [5] first test q5
+branch 13 LT.27a1.-2.+1 s2,s3 0 1 trace gaps [] first test split
+branch 13 LT.27a1.6.+1 s2,s3 0 1 trace gaps [] first test split
+branch 13 MR.96a1.6.+1 s2,s3 1 -1 trace gaps [] first test sign
+branch 13 MT.864c1.2.+1 s2,s3 1 1 trace gaps [] first test local
+branch 13 MT.864c1.-2.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 13 MT.864c1.6.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 13 MT.864c1.-6.+1 s2,s3 1 1 trace gaps [] first test local
+branch 13 NH.288a1.2.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 NH.288a1.-2.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 NH.288a1.6.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 NH.288a1.-6.+1 s2,s3 1 0 trace gaps [] first test split
+branch 13 NT.864b1.2.+1 s2,s3 1 1 trace gaps [11] first test q11
+branch 13 NT.864b1.-2.+1 s2,s3 1 1 trace gaps [7, 19] first test q7
+branch 13 NT.864b1.6.+1 s2,s3 1 1 trace gaps [7, 11, 19] first test q7
+branch 13 NT.864b1.-6.+1 s2,s3 1 1 trace gaps [] first test local
+branch 13 NV.864a1.2.-1 s2,s3 -1 1 trace gaps [] first test sign
+branch 13 NV.864a1.-2.-1 s2,s3 -1 1 trace gaps [7] first test sign
+branch 13 NV.864a1.6.-1 s2,s3 -1 1 trace gaps [5, 7] first test sign
+branch 13 NV.864a1.-6.-1 s2,s3 -1 1 trace gaps [5] first test sign
+p 13 {'sign': 15, 'split': 14, 'q19': 1, 'q7': 7, 'q11': 2, 'local': 4, 'q5': 2} KV.864a1.2.+1,MT.864c1.2.+1,MT.864c1.-6.+1,NT.864b1.-6.+1
+branch 17 IV.54a1.1.+1 s2,s3 1 -1 trace gaps [7, 23] first test sign
+branch 17 IV.54a1.-3.+1 s2,s3 1 1 trace gaps [5, 7] first test q5
+branch 17 JH.288a1.1.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 JH.288a1.-1.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 JH.288a1.3.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 JH.288a1.-3.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 JT.864b1.1.+1 s2,s3 1 1 trace gaps [23] first test q23
+branch 17 JT.864b1.-1.+1 s2,s3 1 1 trace gaps [7, 11] first test q7
+branch 17 JT.864b1.3.+1 s2,s3 1 -1 trace gaps [7, 23] first test sign
+branch 17 JT.864b1.-3.+1 s2,s3 1 -1 trace gaps [11] first test sign
+branch 17 JV.864a1.1.+1 s2,s3 1 1 trace gaps [5, 23] first test q5
+branch 17 JV.864a1.-1.+1 s2,s3 1 1 trace gaps [5, 7, 19] first test q5
+branch 17 JV.864a1.3.+1 s2,s3 1 -1 trace gaps [7, 19, 23] first test sign
+branch 17 JV.864a1.-3.+1 s2,s3 1 -1 trace gaps [] first test sign
+branch 17 KH.288a1.2.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 KH.288a1.-2.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 KH.288a1.6.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 KH.288a1.-6.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 KT.864b1.2.+1 s2,s3 1 1 trace gaps [11, 23] first test q11
+branch 17 KT.864b1.-2.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 17 KT.864b1.6.+1 s2,s3 1 -1 trace gaps [7, 11, 23] first test sign
+branch 17 KT.864b1.-6.+1 s2,s3 1 -1 trace gaps [] first test sign
+branch 17 KV.864a1.2.+1 s2,s3 1 1 trace gaps [19, 23] first test q19
+branch 17 KV.864a1.-2.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 17 KV.864a1.6.+1 s2,s3 1 -1 trace gaps [5, 7, 23] first test sign
+branch 17 KV.864a1.-6.+1 s2,s3 1 -1 trace gaps [5, 19] first test sign
+branch 17 LT.27a1.-2.-1 s2,s3 0 -1 trace gaps [] first test local
+branch 17 LT.27a1.6.+1 s2,s3 0 1 trace gaps [] first test local
+branch 17 MR.96a1.6.+1 s2,s3 1 -1 trace gaps [] first test sign
+branch 17 MT.864c1.2.+1 s2,s3 1 -1 trace gaps [] first test sign
+branch 17 MT.864c1.-2.+1 s2,s3 1 -1 trace gaps [7, 23] first test sign
+branch 17 MT.864c1.6.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 17 MT.864c1.-6.+1 s2,s3 1 1 trace gaps [23] first test q23
+branch 17 NH.288a1.2.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 NH.288a1.-2.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 NH.288a1.6.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 NH.288a1.-6.+1 s2,s3 1 0 trace gaps [] first test split
+branch 17 NT.864b1.2.+1 s2,s3 1 1 trace gaps [11, 23] first test q11
+branch 17 NT.864b1.-2.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 17 NT.864b1.6.+1 s2,s3 1 -1 trace gaps [7, 11, 23] first test sign
+branch 17 NT.864b1.-6.+1 s2,s3 1 -1 trace gaps [] first test sign
+branch 17 NV.864a1.2.+1 s2,s3 1 1 trace gaps [19, 23] first test q19
+branch 17 NV.864a1.-2.+1 s2,s3 1 1 trace gaps [7] first test q7
+branch 17 NV.864a1.6.+1 s2,s3 1 -1 trace gaps [5, 7, 23] first test sign
+branch 17 NV.864a1.-6.+1 s2,s3 1 -1 trace gaps [5, 19] first test sign
+p 17 {'sign': 16, 'q5': 3, 'split': 12, 'q23': 2, 'q7': 6, 'q11': 2, 'q19': 2, 'local': 2} LT.27a1.-2.-1,LT.27a1.6.+1
+p 19 {'sign': 16, 'q5': 3, 'local': 14, 'q13': 1, 'q7': 6, 'q23': 1, 'split': 2, 'q17': 1, 'q11': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.-1,KH.288a1.2.-1,KH.288a1.-2.-1,KH.288a1.6.-1,KH.288a1.-6.-1,KT.864b1.-6.-1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1
+p 23 {'sign': 3, 'local': 18, 'q13': 1, 'q7': 11, 'q11': 3, 'q5': 6, 'q19': 2, 'q17': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.+1,KH.288a1.2.+1,KH.288a1.-2.+1,KH.288a1.6.+1,KH.288a1.-6.+1,KT.864b1.-6.+1,LT.27a1.-2.+1,LT.27a1.6.+1,MT.864c1.2.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1,NT.864b1.-6.+1
+p 29 {'q7': 7, 'sign': 15, 'split': 12, 'q13': 1, 'local': 4, 'q19': 1, 'q17': 2, 'q11': 1, 'q5': 2} JV.864a1.-3.-1,KT.864b1.-6.-1,LT.27a1.-2.-1,LT.27a1.6.+1
+p 31 {'q7': 7, 'sign': 15, 'local': 12, 'q13': 1, 'q5': 2, 'q11': 2, 'q19': 2, 'split': 2, 'q17': 2} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,KH.288a1.2.+1,KH.288a1.-2.+1,KH.288a1.6.+1,KH.288a1.-6.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1
+p 37 {'sign': 15, 'split': 14, 'q13': 1, 'q7': 7, 'q11': 2, 'q19': 1, 'q5': 2, 'local': 2, 'q17': 1} MT.864c1.2.+1,NT.864b1.-6.+1
+p 41 {'sign': 16, 'q5': 3, 'split': 12, 'q13': 1, 'q7': 6, 'q11': 2, 'q19': 2, 'local': 2, 'q17': 1} LT.27a1.-2.-1,LT.27a1.6.+1
+p 43 {'sign': 16, 'q5': 3, 'local': 14, 'q13': 1, 'q7': 6, 'q19': 1, 'split': 2, 'q17': 1, 'q11': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.-1,KH.288a1.2.-1,KH.288a1.-2.-1,KH.288a1.6.-1,KH.288a1.-6.-1,KT.864b1.-6.-1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1
+p 47 {'sign': 3, 'local': 18, 'q13': 1, 'q7': 11, 'q11': 3, 'q5': 6, 'q19': 2, 'q17': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.+1,KH.288a1.2.+1,KH.288a1.-2.+1,KH.288a1.6.+1,KH.288a1.-6.+1,KT.864b1.-6.+1,LT.27a1.-2.+1,LT.27a1.6.+1,MT.864c1.2.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1,NT.864b1.-6.+1
+p 53 {'q7': 7, 'sign': 15, 'split': 12, 'q13': 1, 'local': 4, 'q19': 1, 'q17': 2, 'q11': 1, 'q5': 2} JV.864a1.-3.-1,KT.864b1.-6.-1,LT.27a1.-2.-1,LT.27a1.6.+1
+p 59 {'q7': 8, 'q5': 3, 'local': 16, 'q13': 1, 'q11': 2, 'sign': 12, 'q19': 1, 'q17': 2} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,KH.288a1.2.-1,KH.288a1.-2.-1,KH.288a1.6.-1,KH.288a1.-6.-1,LT.27a1.-2.+1,LT.27a1.6.+1,MT.864c1.2.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1,NT.864b1.-6.+1
+p 61 {'sign': 15, 'split': 14, 'q13': 1, 'q7': 7, 'q11': 2, 'q19': 1, 'q5': 2, 'local': 2, 'q17': 1} MT.864c1.2.+1,NT.864b1.-6.+1
+p 67 {'sign': 16, 'q5': 3, 'local': 14, 'q13': 1, 'q7': 6, 'q19': 1, 'split': 2, 'q17': 1, 'q11': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.-1,KH.288a1.2.-1,KH.288a1.-2.-1,KH.288a1.6.-1,KH.288a1.-6.-1,KT.864b1.-6.-1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1
+p 71 {'sign': 3, 'local': 18, 'q13': 1, 'q7': 11, 'q11': 3, 'q5': 6, 'q19': 2, 'q17': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.+1,KH.288a1.2.+1,KH.288a1.-2.+1,KH.288a1.6.+1,KH.288a1.-6.+1,KT.864b1.-6.+1,LT.27a1.-2.+1,LT.27a1.6.+1,MT.864c1.2.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1,NT.864b1.-6.+1
+p 73 {'q7': 12, 'q5': 7, 'split': 14, 'q13': 1, 'q11': 3, 'local': 4, 'q19': 2, 'q17': 2} JV.864a1.-3.+1,KT.864b1.-6.+1,MT.864c1.2.+1,NT.864b1.-6.+1
+p 79 {'q7': 7, 'sign': 15, 'local': 12, 'q13': 1, 'q5': 2, 'q11': 2, 'q19': 2, 'split': 2, 'q17': 2} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,KH.288a1.2.+1,KH.288a1.-2.+1,KH.288a1.6.+1,KH.288a1.-6.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1
+p 83 {'q7': 8, 'q5': 3, 'local': 16, 'q13': 1, 'q11': 2, 'sign': 12, 'q19': 1, 'q17': 2} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,KH.288a1.2.-1,KH.288a1.-2.-1,KH.288a1.6.-1,KH.288a1.-6.-1,LT.27a1.-2.+1,LT.27a1.6.+1,MT.864c1.2.+1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1,NT.864b1.-6.+1
+p 89 {'sign': 16, 'q5': 3, 'split': 12, 'q13': 1, 'q7': 6, 'q11': 2, 'q19': 2, 'local': 2, 'q17': 1} LT.27a1.-2.-1,LT.27a1.6.+1
+p 97 {'q7': 12, 'q5': 7, 'split': 14, 'q13': 1, 'q11': 3, 'local': 4, 'q19': 2, 'q17': 2} JV.864a1.-3.+1,KT.864b1.-6.+1,MT.864c1.2.+1,NT.864b1.-6.+1
+p 101 {'q7': 7, 'sign': 15, 'split': 12, 'q13': 1, 'local': 4, 'q19': 1, 'q17': 2, 'q11': 1, 'q5': 2} JV.864a1.-3.-1,KT.864b1.-6.-1,LT.27a1.-2.-1,LT.27a1.6.+1
+p 163 {'sign': 16, 'q5': 3, 'local': 14, 'q13': 1, 'q7': 6, 'q19': 1, 'split': 2, 'q17': 1, 'q11': 1} JH.288a1.1.+1,JH.288a1.-1.+1,JH.288a1.3.+1,JH.288a1.-3.+1,JV.864a1.-3.-1,KH.288a1.2.-1,KH.288a1.-2.-1,KH.288a1.6.-1,KH.288a1.-6.-1,KT.864b1.-6.-1,NH.288a1.2.+1,NH.288a1.-2.+1,NH.288a1.6.+1,NH.288a1.-6.+1
+exact gaps <=23 JT 864b1 1 [13, 19, 23]
+exact gaps <=23 JT 864b1 -1 [7, 11, 13]
+exact gaps <=23 JT 864b1 3 [7, 13, 23]
+exact gaps <=23 JT 864b1 -3 [11, 13, 19]
+exact gaps <=23 JV 864a1 1 [5, 23]
+exact gaps <=23 JV 864a1 -1 [5, 7, 19]
+exact gaps <=23 JV 864a1 3 [7, 19, 23]
+exact gaps <=23 JV 864a1 -3 []
+exact gaps <=23 KT 864b1 2 [11, 23]
+exact gaps <=23 KT 864b1 -2 [7, 19]
+exact gaps <=23 KT 864b1 6 [7, 11, 19, 23]
+exact gaps <=23 KT 864b1 -6 []
+exact gaps <=23 KV 864a1 2 [19, 23]
+exact gaps <=23 KV 864a1 -2 [7]
+exact gaps <=23 KV 864a1 6 [5, 7, 23]
+exact gaps <=23 KV 864a1 -6 [5, 19]
+exact gaps <=23 MT 864c1 2 []
+exact gaps <=23 MT 864c1 -2 [7, 23]
+exact gaps <=23 MT 864c1 6 [7, 17]
+exact gaps <=23 MT 864c1 -6 [17, 23]
+exact gaps <=23 NT 864b1 2 [11, 23]
+exact gaps <=23 NT 864b1 -2 [7, 19]
+exact gaps <=23 NT 864b1 6 [7, 11, 19, 23]
+exact gaps <=23 NT 864b1 -6 []
+exact gaps <=23 NV 864a1 2 [19, 23]
+exact gaps <=23 NV 864a1 -2 [7]
+exact gaps <=23 NV 864a1 6 [5, 7, 23]
+exact gaps <=23 NV 864a1 -6 [5, 19]
+before negative pairing refinement 163 1490
+negative impossible p,q,W,t,all short models isomorphic 19 5 864a1 -1 2
+negative impossible p,q,W,t,all short models isomorphic 19 7 864b1 -3 3
+negative impossible p,q,W,t,all short models isomorphic 43 31 864a1 -9 15
+negative impossible p,q,W,t,all short models isomorphic 43 13 864b1 -3 6
+negative impossible p,q,W,t,all short models isomorphic 67 19 864b1 3 9
+FMS numerical predicate 864a1 19 (5, -1, 1) matched negative 1
+FMS numerical predicate 864a1 43 (31, -9, 1) matched negative 1
+FMS numerical predicate 864a1 211 (73, 9, 1) matched negative 1
+FMS numerical predicate 864a1 307 (97, -9, 1) matched negative 1
+FMS numerical predicate 864a1 499 (127, 3, 1) matched negative 1
+FMS numerical predicate 864a1 523 (6869, 43, 7) matched negative 1
+FMS numerical predicate 864a1 547 (557, -41, 1) matched negative 1
+FMS numerical predicate 864a1 571 (173, 11, 1) matched negative 1
+FMS numerical predicate 864a1 739 (5431, 57, 5) matched negative 1
+FMS numerical predicate 864a1 787 (199, 3, 1) matched negative 1
+FMS numerical predicate 864a1 859 (7349, 89, 5) matched negative 1
+FMS numerical predicate 864a1 907 (12437, 221, 1) matched negative 1
+FMS numerical predicate 864b1 19 (7, -3, 1) matched negative 1
+FMS numerical predicate 864b1 43 (13, -3, 1) matched negative 1
+FMS numerical predicate 864b1 67 (19, 3, 1) matched negative 1
+FMS numerical predicate 864b1 307 (97, 9, 1) matched negative 1
+FMS numerical predicate 864b1 331 (2719, 51, 5) matched negative 1
+FMS numerical predicate 864b1 571 (199, -15, 1) matched negative 1
+FMS numerical predicate 864b1 619 (211, -15, 1) matched negative 1
+FMS numerical predicate 864b1 643 (163, -3, 1) matched negative 1
+FMS numerical predicate 864b1 691 (8971, -45, 7) matched negative 1
+FMS numerical predicate 864b1 787 (379, 27, 1) matched negative 1
+FMS numerical predicate 864b1 811 (11827, 87, 7) matched negative 1
+FMS numerical predicate 864b1 859 (271, 15, 1) matched negative 1
+FMS numerical predicate 864c1 211 (73, 9, 1) matched negative 0
+FMS numerical predicate 864c1 331 (193, -21, 1) matched negative 0
+FMS numerical predicate 864c1 499 (3907, -123, 1) matched negative 0
+FMS numerical predicate 864c1 523 (151, -9, 1) matched negative 0
+FMS numerical predicate 864c1 571 (13669, -201, 5) matched negative 0
+FMS numerical predicate 864c1 643 (271, -21, 1) matched negative 0
+FMS numerical predicate 864c1 691 (27271, -303, 5) matched negative 0
+FMS numerical predicate 864c1 859 (6067, 153, 1) matched negative 0
+Negative comparison only, counts [12, 12, 8] 24 remain 1466
+Tate 2 Counter({'unit': 2048, 'imprimitive': 1024, 'low valuation': 992, 'liftable': 32}) calls 17664 nonunits n=13,17,34,85,289
+key (row,d,allowed); data (f,Kod adjusted,ap,vDelta-n,root):count
+local 2 ('I', -6, False) {(6, -6, 0, 12, 1): 160}
+local 2 ('I', -3, True) {(1, -2, 1, -6, -1): 160}
+local 2 ('I', -2, False) {(6, -6, 0, 12, -1): 160}
+local 2 ('I', -1, False) {(4, -2, 0, 6, -1): 160}
+local 2 ('I', 1, True) {(1, -2, -1, -6, 1): 160}
+local 2 ('I', 2, False) {(6, -6, 0, 12, 1): 160}
+local 2 ('I', 3, False) {(4, -2, 0, 6, -1): 160}
+local 2 ('I', 6, False) {(6, -6, 0, 12, -1): 160}
+local 2 ('J', -6, False) {(6, -6, 0, 12, -1): 512}
+local 2 ('J', -3, True) {(5, 3, 0, 6, -1): 256, (5, 3, 0, 6, 1): 256}
+local 2 ('J', -2, False) {(6, -6, 0, 12, -1): 512}
+local 2 ('J', -1, True) {(5, 3, 0, 6, -1): 256, (5, 3, 0, 6, 1): 256}
+local 2 ('J', 1, True) {(5, 3, 0, 6, -1): 256, (5, 3, 0, 6, 1): 256}
+local 2 ('J', 2, False) {(6, -6, 0, 12, -1): 512}
+local 2 ('J', 3, True) {(5, 3, 0, 6, -1): 256, (5, 3, 0, 6, 1): 256}
+local 2 ('J', 6, False) {(6, -6, 0, 12, -1): 512}
+local 2 ('K', -6, True) {(5, -7, 0, 12, -1): 256, (5, -7, 0, 12, 1): 256}
+local 2 ('K', -3, False) {(6, 2, 0, 6, -1): 512}
+local 2 ('K', -2, True) {(5, -7, 0, 12, -1): 256, (5, -7, 0, 12, 1): 256}
+local 2 ('K', -1, False) {(6, 2, 0, 6, -1): 512}
+local 2 ('K', 1, False) {(6, 2, 0, 6, -1): 512}
+local 2 ('K', 2, True) {(5, -7, 0, 12, -1): 256, (5, -7, 0, 12, 1): 256}
+local 2 ('K', 3, False) {(6, 2, 0, 6, -1): 512}
+local 2 ('K', 6, True) {(5, -7, 0, 12, -1): 256, (5, -7, 0, 12, 1): 256}
+local 2 ('L', -6, False) {(4, -2, 0, 12, -1): 256}
+local 2 ('L', -3, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('L', -2, True) {(0, 1, 0, 0, 1): 256}
+local 2 ('L', -1, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('L', 1, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('L', 2, False) {(4, -2, 0, 12, -1): 256}
+local 2 ('L', 3, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('L', 6, True) {(0, 1, 0, 0, 1): 256}
+local 2 ('M', -6, True) {(5, -3, 0, 12, -1): 256}
+local 2 ('M', -3, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('M', -2, True) {(5, -3, 0, 12, -1): 256}
+local 2 ('M', -1, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('M', 1, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('M', 2, True) {(5, -3, 0, 12, 1): 256}
+local 2 ('M', 3, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('M', 6, True) {(5, -3, 0, 12, 1): 256}
+local 2 ('N', -6, True) {(5, -3, 0, 12, 1): 256}
+local 2 ('N', -3, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('N', -2, True) {(5, -3, 0, 12, -1): 256}
+local 2 ('N', -1, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('N', 1, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('N', 2, True) {(5, -3, 0, 12, -1): 256}
+local 2 ('N', 3, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('N', 6, True) {(5, -3, 0, 12, 1): 256}
+local 2 ('X', -6, False) {(4, -2, 0, 12, -1): 256}
+local 2 ('X', -3, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('X', -2, True) {(0, 1, -2, 0, 1): 256}
+local 2 ('X', -1, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('X', 1, False) {(6, 2, 0, 6, -1): 256}
+local 2 ('X', 2, False) {(4, -2, 0, 12, -1): 256}
+local 2 ('X', 3, False) {(6, 2, 0, 6, 1): 256}
+local 2 ('X', 6, True) {(0, 1, 2, 0, 1): 256}
+Tate 3 Counter({'unit': 4374, 'low valuation': 1404, 'imprimitive': 729, 'liftable': 54}) calls 37152 nonunits n=13,17,34,85,289
+key (row,d,allowed); data (f,Kod adjusted,ap,vDelta-n,root):count
+local 3 ('R', -6, False) {(1, 1, -1, -3, 1): 270}
+local 3 ('R', -3, True) {(1, 1, 1, -3, -1): 270}
+local 3 ('R', -2, False) {(2, -1, 0, 3, -1): 270}
+local 3 ('R', -1, False) {(2, -1, 0, 3, -1): 270}
+local 3 ('R', 1, False) {(2, -1, 0, 3, -1): 270}
+local 3 ('R', 2, False) {(2, -1, 0, 3, -1): 270}
+local 3 ('R', 3, False) {(1, 1, -1, -3, 1): 270}
+local 3 ('R', 6, True) {(1, 1, 1, -3, -1): 270}
+local 3 ('S', -6, True) {(2, -3, 0, 9, 1): 1458}
+local 3 ('S', -3, True) {(2, -3, 0, 9, 1): 1458}
+local 3 ('S', -2, True) {(2, 3, 0, 3, 1): 1458}
+local 3 ('S', -1, True) {(2, 3, 0, 3, 1): 1458}
+local 3 ('S', 1, True) {(2, 3, 0, 3, 1): 1458}
+local 3 ('S', 2, True) {(2, 3, 0, 3, 1): 1458}
+local 3 ('S', 3, True) {(2, -3, 0, 9, 1): 1458}
+local 3 ('S', 6, True) {(2, -3, 0, 9, 1): 1458}
+local 3 ('T', -6, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('T', -3, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('T', -2, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('T', -1, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('T', 1, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('T', 2, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('T', 3, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('T', 6, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('U', -6, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('U', -3, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('U', -2, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('U', -1, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('U', 1, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('U', 2, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('U', 3, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('U', 6, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('V', -6, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('V', -3, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('V', -2, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('V', -1, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('V', 1, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('V', 2, True) {(3, 2, 0, 3, -1): 486, (3, 2, 0, 3, 1): 486}
+local 3 ('V', 3, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('V', 6, True) {(3, -4, 0, 9, -1): 486, (3, -4, 0, 9, 1): 486}
+local 3 ('W', -6, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('W', -3, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('W', -2, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('W', -1, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('W', 1, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('W', 2, True) {(2, 3, 0, 3, 1): 486}
+local 3 ('W', 3, True) {(2, -3, 0, 9, 1): 486}
+local 3 ('W', 6, True) {(2, -3, 0, 9, 1): 486}
+13 all auxiliary primes 5130 q=13k+1 428 max 49999
+13 witness sha256 1617297fab28fb60a2a64eb34b50eaf74ea107a68e06ef81de8db49693918ea6
+branch KV 2 bad-only []
+branch MT -6 bad-only []
+last [[49993, [[3, 1, -22, -9], [2, 1, -351, -351]]], [49999, [[29, 1, 231, -315], [2, 1, 304, 304]]]]
+shadow -3 -1/9 1/3 8/729 -3 6
+shadow -6 -2/9 1/3 1/729 -24 48
+shadow 2 2 1 9 24 -16
+P local 17 2 7 1 16 1 4 4 bad -18
+P local 29 -6 11 1 28 26 5 -8 bad -30
+P local 29 -6 17 1 9 26 -8 -8 bad -30
+Weil q,n,lambda,A,B,t,v13(#),log,chi 17 156 2 -3 6 4 3 1 1
+Weil q,n,lambda,A,B,t,v13(#),log,chi 17 156 2 16 1 4 3 2 -1
+Weil q,n,lambda,A,B,t,v13(#),log,chi 29 39 9 24 -16 -8 3 1 1
+Weil q,n,lambda,A,B,t,v13(#),log,chi 29 39 9 28 26 5 3 7 -1
+Weil q,n,lambda,A,B,t,v13(#),log,chi 29 39 9 9 26 -8 3 8 -1
+55 S-unit log mod8 7 1 2 6 [32, 16, 8, 4, 4, 4, 2, 2] [8, 4] 4 [5, 5, 5]
+55 S-unit log mod8 11 1 3 9 [64, 16, 16, 8, 8, 4, 4, 4, 4, 4, 2, 2] [12, 7] 7 [8, 8, 8]
+55 S-unit log mod8 13 1 4 11 [64, 32, 16, 8, 8, 8, 4, 4, 4, 4, 4, 4, 2, 2] [14, 9] 9 [10, 10, 10]
+55 S-unit log mod8 17 1 2 11 [128, 32, 16, 16, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2] [18, 9] 9 [10, 10, 10]
+55 S-unit log mod8 19 1 3 13 [128, 32, 16, 16, 16, 8, 8, 8, 8, 4, 4, 4, 4, 4, 4, 4, 4, 4, 2, 2] [20, 11] 11 [12, 12, 12]
+55 local p,Fermat quotient,sigma offsets 7 2 [2, 6]
+55 local p,Fermat quotient,sigma offsets 11 5 [2, 6, 8, 10]
+55 local p,Fermat quotient,sigma offsets 13 3 [2, 6, 8, 10]
+55 local p,Fermat quotient,sigma offsets 17 13 [2, 6, 8, 10, 14]
+55 local p,Fermat quotient,sigma offsets 19 3 [2, 6, 8, 10, 14, 18]
+55 local p,Fermat quotient,sigma offsets 23 17 [2, 6, 8, 10, 14, 18, 22]
+55 local p,Fermat quotient,sigma offsets 29 1 [2, 6, 8, 10, 14, 18, 22, 24, 26]
+55 local p,Fermat quotient,sigma offsets 31 6 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30]
+55 local p,Fermat quotient,sigma offsets 37 1 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30, 32, 34]
+55 local p,Fermat quotient,sigma offsets 41 23 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30, 32, 34, 38, 40]
+55 local p,Fermat quotient,sigma offsets 43 25 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30, 32, 34, 38, 40, 42]
+55 local p,Fermat quotient,sigma offsets 47 44 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30, 32, 34, 38, 40, 42, 46]
+55 local p,Fermat quotient,sigma offsets 53 36 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30, 32, 34, 38, 40, 42, 46, 50]
+55 local p,Fermat quotient,sigma offsets 59 8 [2, 6, 8, 10, 14, 18, 22, 24, 26, 30, 32, 34, 38, 40, 42, 46, 50, 54, 56, 58]
+59 ['field', [1, 29], 1, [1, 29, 29], 59]
+59 ['tester', 'x^32 + x^5 + 1', 25, [[5, 1, 2]], [2, 0, 0], [0, 0, 1], [1, -1, 1]]
+59 ['tester', 'x^3 + x^2 - x - 1', 9, [[3, 1, 2]], [0, 0, 0], [0, 1, 0], [-1, -1, 1]]
+59 ['tester', 'x^4 - x^3 + x - 1', 9, [[3, 1, 2]], [0, 0, 0], [1, 1, 1], [-1, -1, 1]]
+59 ['tester', 'x^58 - x^30 + x - 1', 288230375077969921, [[233, 1, 2], [1103, 1, 2], [2089, 1, 2]], [0, 0, 0], [0, 0, 1], [-1, -1, -1]]
+59 parity target [1, 1, 1, 1] matches [(0, 0, 0)]
+59 parity target [1, -1, -1, -1] matches []
+59 parity target [-1, -1, -1, -1] matches []
+59 parity target [1, 1, 1, -1] matches []
+59 logarithmic derivative checksum [[1, 0, 1, 0], [2, 1, 1, 0], [3, 1, 1, 0], [4, 1, 1, 1]]
+13 descent fields [-13824, 1, [2, 6], 1, '[2, 18; 3, 14; 13, 13]', [[[2, 1], [4, 2], [2, 2]], [[2, 1], [6, 1], [3, 2]], [[13, 1], [1, 1]]]]
+13 descent fields [3144241152, 56, 1]
+13 descent fields [1536, 1, [2, 6], 1, '[2, 18; 3, 14; 13, 13]', [[[2, 1], [2, 2], [4, 2]], [[2, 1], [6, 1], [3, 2]], [[1, 1], [13, 1]]]]
+13 descent fields [479232, 56, 1]
+13 descent fields [0, [[14], [1, 1, 4, 4, 4]]]
+BDF endpoint algebra only [13, 1, [1, 2]]
+BDF endpoint algebra only [5, 1, 1]
+BDF endpoint algebra only [1, [2, 2]]
+BDF endpoint algebra only [7, 1, 1]
+77 form gaps 5 [(196, 1, '196b1', [3, 19]), (196, 2, '196a1', []), (196, 3, 'y^2 - 2', [3, 11]), (392, 1, '392e1', [11, 23]), (392, 2, '392b1', [3, 19]), (392, 3, '392a1', [3]), (392, 4, '392c1', []), (392, 5, '392d1', [13]), (392, 6, '392f1', [3, 11]), (392, 7, 'y^2 - 2', [3, 13]), (392, 8, 'y^2 - 2', [3, 13])]
+77 form gaps 11 [(196, 1, '196b1', [3, 19]), (196, 2, '196a1', []), (196, 3, 'y^2 - 2', [3, 5]), (392, 1, '392e1', [23]), (392, 2, '392b1', [3, 19]), (392, 3, '392a1', [3, 5]), (392, 4, '392c1', []), (392, 5, '392d1', [3, 5]), (392, 6, '392f1', [3, 23]), (392, 7, 'y^2 - 2', [3, 5]), (392, 8, 'y^2 - 2', [3, 5])]
+77 descent ['irreducible', 5, 1, 1, -7] [5, 3, 3, 'x^4 + 729', 730] [5, 11, 3, 'x^4 + 81*x^3 + 3251*x^2 + 107811*x + 1771561', 1882705]
+77 descent ['irreducible', 11, 1, 1, -7] [11, 5, 3, 'x^10 - 114750*x^5 + 30517578125', 30517463376] [11, 13, 1, 'x^10 + 371293', 371294]
+77 exponent sieve p,d,q,traces,counts 5 1 71 [0, 0] 25 2 [(0, 0, 0), (1, 3, 0)]
+77 exponent sieve p,d,q,traces,counts 5 1 281 [30, 6] 2 1 [(0, 0, 0)]
+77 residual p,d,(r,s,index) 5 1 [(0, 0, 0)]
+77 exponent sieve p,d,q,traces,counts 5 7 71 [0, 0] 25 1 [(0, 0, 1)]
+77 residual p,d,(r,s,index) 5 7 [(0, 0, 1)]
+77 exponent sieve p,d,q,traces,counts 11 1 463 [-16, -16] 121 2 [(0, 0, 0), (3, 7, 0)]
+77 exponent sieve p,d,q,traces,counts 11 1 617 [6, 30] 2 1 [(0, 0, 0)]
+77 residual p,d,(r,s,index) 11 1 [(0, 0, 0)]
+77 exponent sieve p,d,q,traces,counts 11 7 463 [-16, -16] 121 1 [(0, 0, 1)]
+77 residual p,d,(r,s,index) 11 7 [(0, 0, 1)]
+PVT copied exceptions (unverified Hilbert space input) [2, 3, 5, 7, 11, 13, 19, 29, 31, 41, 61, 71, 79, 89, 101, 109]
+PVT p,5/p,exceptional levels 7 -1 [23, 32, 33]
+PVT p,5/p,exceptional levels 11 1 [22, 23, 32, 33]
+PVT p,5/p,exceptional levels 13 -1 [23, 33]
+PVT p,5/p,exceptional levels 17 -1 []
+PVT p,5/p,exceptional levels 19 1 [22, 23, 32, 33]
+PVT p,5/p,exceptional levels 23 -1 []
+PVT p,5/p,exceptional levels 29 1 [22, 23, 32, 33]
+PVT p,5/p,exceptional levels 37 -1 []
+PVT a,c mod2 0 1 counts [3, 5] affine singular []
+PVT a,c mod2 1 0 counts [3, 7] affine singular []
+PVT a,c mod2 1 1 counts [3, 7] affine singular [(2, 3), (3, 2)]
+PVT inert; epsilon^9,epsilon^36 [[16, 4, 1]] ray traces [5, 12]
+PVT CM upper set mod17 in basis 1,sqrt5 [(1, 0), (2, 0), (4, 0), (8, 7), (8, 10), (9, 7), (9, 10), (13, 0), (15, 0), (16, 0)]
+ghost outside 2,3 7 -1/8 28 30 valuations c [(2, -174), (3, 60)]
+ghost outside 2,3 7 9/8 28 30 valuations c [(2, -174), (3, 56)]
+ghost outside 2,3 11 -1/8 33 40 valuations c [(2, -219), (3, 80)]
+ghost outside 2,3 11 9/8 33 40 valuations c [(2, -219), (3, 66)]
+ghost outside 2,3 13 -1/8 13 30 valuations c [(2, -129), (3, 60)]
+ghost outside 2,3 13 9/8 13 30 valuations c [(2, -129), (3, 26)]
+ghost outside 2,3 17 -1/8 68 45 valuations c [(2, -339), (3, 90)]
+ghost outside 2,3 17 9/8 68 45 valuations c [(2, -339), (3, 136)]
+ghost outside 2,3 19 -1/8 38 25 valuations c [(2, -189), (3, 50)]
+ghost outside 2,3 19 9/8 38 25 valuations c [(2, -189), (3, 76)]
+ghost outside 2,3 23 -1/8 23 15 valuations c [(2, -114), (3, 30)]
+ghost outside 2,3 23 9/8 23 15 valuations c [(2, -114), (3, 46)]
+ghost outside 2,3 29 -1/8 58 135 valuations c [(2, -579), (3, 270)]
+ghost outside 2,3 29 9/8 58 135 valuations c [(2, -579), (3, 116)]
+ghost outside 2,3 37 -1/8 148 160 valuations c [(2, -924), (3, 320)]
+ghost outside 2,3 37 9/8 148 160 valuations c [(2, -924), (3, 296)]
+Chocian downstream only [10, 14, [1, -1, 57, -29, 841], [1, 6, 6], [6, 1, 5, 1, 1, 5]]
+Chocian downstream only [14, 10, [1, -8, 69, -232, 841], [1, 6, 4], [4, 2, 3, 1, 6, 3]]
+Chocian downstream only [24, 25, [1, 7, 69, 203, 841], [1, 0, 4], [4, 2, 6, 1, 1, 1]]
+Chocian downstream only [28, 15, [1, -5, 33, -145, 841], [1, 2, 3], [3, 2, 6, 2, 4, 3]]
+END PART 2: all assertions passed.
+
+================================================================================
+ALL TOOL 16 PART 1 & PART 2 ASSERTIONS PASSED.
+================================================================================
