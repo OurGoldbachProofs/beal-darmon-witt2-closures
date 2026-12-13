@@ -13,4 +13,4 @@ Six standalone, pure-Mathlib Lean `v4.36.0` (`mathlib` rev `fc4f59e577feb1a49566
 
 ## Compilation & Verification Discipline
 - **Inside `lean/`**: ZERO `sorry`, `admit`, `native_decide`, `axiom`, or `Float`. Every theorem compiles with 0 errors and 0 warnings, and `#print axioms` is strictly `⊆ [propext, Classical.choice, Quot.sound]`.
-- **Inside `community_tasks/`**: Each standalone file imports `Mathlib` only (zero `open`, zero custom imports), elaborates cleanly under `lean` v4.36.0 on `moark` with only the single intentional target `sorry`, and uses exact verbatim interface signatures matching `lean/BealWave14B/CommunityInterfaces.lean`.
+- **Inside `community_tasks/`**: Each standalone file imports `Mathlib` only (zero `open`, zero custom imports), elaborates cleanly under `lean` v4.36.0 with only the single intentional target `sorry`, and uses exact verbatim interface signatures matching `lean/BealWave14B/CommunityInterfaces.lean`.

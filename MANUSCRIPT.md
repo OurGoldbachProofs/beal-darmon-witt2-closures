@@ -8,7 +8,7 @@
 
 ## 0　核心定理全景、基线输入与审稿修复清单
 
-本手稿直接使用已确立的 OpenAI 2026 年 12 月 12 日定理栈作为基线定理——**有效截断 Vojta 不等式**（`383` Theorem A，`Vojta/main.tex` L252–289）、**强 Bombieri–Lang 定理**（`383` Theorem C(i)，`Vojta/main.tex` L436–452）、**有效 `abc` 定理**（`ABC/main.tex` L124–137）与 **Dedekind 广义黎曼猜想**（`384` Theorem `r:main`，`ERH/main.tex` L104–107）。所有具体指数闭合仅依赖经同行评议的已发表文献、已证 12 月 12 日定理栈与本文自包含证明及远程 `moark` 确定性证书；所有 2026 年未审稿预印本（如 Eriksson、Jaswal、Chocian、Best–Dahmen–Freitas）仅用于比对与去重，**绝不作为黑箱闭合前提**。
+本手稿直接使用已确立的 OpenAI 2026 年 12 月 12 日定理栈作为基线定理——**有效截断 Vojta 不等式**（`383` Theorem A，`Vojta/main.tex` L252–289）、**强 Bombieri–Lang 定理**（`383` Theorem C(i)，`Vojta/main.tex` L436–452）、**有效 `abc` 定理**（`ABC/main.tex` L124–137）与 **Dedekind 广义黎曼猜想**（`384` Theorem `r:main`，`ERH/main.tex` L104–107）。所有具体指数闭合仅依赖经同行评议的已发表文献、已证 12 月 12 日定理栈与本文自包含证明及确定性证书；所有 2026 年未审稿预印本（如 Eriksson、Jaswal、Chocian、Best–Dahmen–Freitas）仅用于比对与去重，**绝不作为黑箱闭合前提**。
 
 ### 0.1　八项核心定理总览
 
@@ -304,9 +304,9 @@ python3 -B scripts/verify_wave14a.py | cmp - scripts/verify_wave14a.log
 shasum -a 256 scripts/verify_wave14a.log scripts/lean_verify.log
 ```
 
-- `scripts/verify_wave14a.log` SHA-256（远程 `moark` 纯标准库双回放 `cmp` 退出码 `0`，涵盖 768 位有向舍入塔界、24 组 Cauchy–beta 满秩与零进位检验、4/4 组 $`\overline{\mathbb{F}}_p`$ 精确 Bareiss Sylvester 结式无基点验证、Pasten 四次矩与 `A5` 丢秩门槛、CM 雅可比 $`\ell=11,31,41`$ 判别式及 $`p=2,3`$ 形式对数像表与 $`p\ge 7`$ 取整恒等式）：
+- `scripts/verify_wave14a.log` SHA-256（纯标准库双回放 `cmp` 退出码 `0`，涵盖 768 位有向舍入塔界、24 组 Cauchy–beta 满秩与零进位检验、4/4 组 $`\overline{\mathbb{F}}_p`$ 精确 Bareiss Sylvester 结式无基点验证、Pasten 四次矩与 `A5` 丢秩门槛、CM 雅可比 $`\ell=11,31,41`$ 判别式及 $`p=2,3`$ 形式对数像表与 $`p\ge 7`$ 取整恒等式）：
   `469c854313f81b513b70ebba2f3b99ea1729de95f4de4473df395c2a753016f4`
-- `scripts/lean_verify.log` SHA-256（远程 `moark` Lean 4.36.0 全量编译与 37 项 `#print axioms` 审计日志）：
+- `scripts/lean_verify.log` SHA-256（Lean 4.36.0 全量编译与 37 项 `#print axioms` 审计日志）：
   `c5a1eaf025117d38b9222546848d8a8c6bd3fc515c60573ea4437fd53cee00fe`
 - 诚实边界说明 / Honest scope: Escape E5 构造短核基（优于 Hadamard $`O(m 2^m)`$）与 CM 雅可比 4 维同型类群分量的低代价上界均明确标为 Type B 开放问题；单靠纯幂接触整除 $`n_i \mid e_p`$ 作为第二算术腿由特征 $`\lambda`$ Frobenius 反例（`A5`）Type-A 排除。
 
@@ -357,9 +357,9 @@ T(u) = \frac{(1 + 4u - 20u^3 - 40u^4 - 32u^5 - 8u^6)^2}{64 u^5 (1 + u)^5 (u^2 + 
 
 ## Lean 4.36.0 核验、社区任务接口与确定性回放 / Lean 4.36.0 Verification, Community Tasks, and Replay
 
-- **Lean 4.36.0 核心库 (`lean/BealWave14B/`)**：完整编译于 `moark`（`leanprover/lean4:v4.36.0`，`mathlib` rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`），`lean/` 下 **0** `sorry` / `admit` / `native_decide` / `axiom` / `Float`，0 错误 0 警告；全部 35 条主定理 `#print axioms` 严格属于 `[propext, Classical.choice, Quot.sound]`（见 `scripts/lean_verify.log`）。
+- **Lean 4.36.0 核心库 (`lean/BealWave14B/`)**：完整编译通过（`leanprover/lean4:v4.36.0`，`mathlib` rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`），`lean/` 下 **0** `sorry` / `admit` / `native_decide` / `axiom` / `Float`，0 错误 0 警告；全部 35 条主定理 `#print axioms` 严格属于 `[propext, Classical.choice, Quot.sound]`（见 `scripts/lean_verify.log`）。
 - **6 个独立社区任务 (`community_tasks/Task01..Task06.lean` + `MANIFEST.md`)**：仅 `import Mathlib`、零 `open`、零自定义依赖，与 `lean/BealWave14B/CommunityInterfaces.lean` 签名逐字一致，均可直接作为 `480` 分任务发布至 `www.goldbach.tech` 并在求解后无缝回插 `MainAssembly.lean`。
-- **纯标准库确定性双回放 (`scripts/verify_wave14b.py`)**：零第三方依赖、零浮点、零时间戳，已在 `moark` 完成双回放 `cmp` 退出码 `0`。
+- **纯标准库确定性双回放 (`scripts/verify_wave14b.py`)**：零第三方依赖、零浮点、零时间戳，已完成双回放 `cmp` 退出码 `0`。
 
 ```sh
 set -o pipefail

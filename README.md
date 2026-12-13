@@ -1,6 +1,6 @@
 # Beal 猜想与广义 Fermat 方程：高维 Darmon 大像、一致 Frey–Mazur、Witt-2 塔高压缩、系数一致计数及具体指数闭合 / Uniform Residual Images, Length-Two Witt Vectors, and Generalized Fermat Equations (Beal Closures)
 
-依托已确立的强 Bombieri–Lang 定理（OpenAI, Dec 2026, `383` Theorem C(i)）、有效截断 Vojta 定理（`383` Theorem A）、有效 `abc`（`382`）与 Dedekind 广义黎曼猜想（`384` Theorem `r:main`），本文围绕广义 Fermat 方程 $`x^r + y^s = z^t`$ 与 Beal 猜想建立八项结构性与具体指数定理：（1）**Theorem I（完整高维 Darmon 大像定理）**：对每个全实域 $`K`$ 与维数 / 次数界，通过非极大阶饱和、射影对偶、统一分裂/非分裂 Cartan 计数、Borel 类数增长（及 Dedekind ERH 独立备援）与四份正交反射粘合，证明有界次数下的高维 Darmon 残余大像；（2）**Theorem II（一致 Frey–Mazur 与非半单共同次商定理）**：通过 Zarhin 技巧、带 2 倍因子的双曲配对与非半单旗拉格朗日提升，证明任意两个存在共同简单模 $`p`$ 次商的阿贝尔簇在大 $`p`$ 时必有非零同态，并给出绕过 PVT（`2512.17845`）异常的干净 $`(5, p, 3)`$ 证法；（3）**Theorem III（Witt 长度二纯幂塔高压缩）**：仅用长度二的 Witt 喷流与极化，将互素双曲幂和的有效高度塔高从 $`\operatorname{tow}_6`$ 压缩两层至 $`\operatorname{tow}_4(500{,}000{,}007)`$，并彻底消解微分分次数陷阱；（4）**Theorem IV（$`(\mathbb{P}^1)^n`$ 上系数一致广义 Fermat 计数）**：直接由有效截断 Vojta 证明固定签名下的系数无关解数上界，并精确刻画全部三族整体互素无穷解族 $`\{(2, 3, r), (2, 4, r), (3, 3, r)\}`$；（5）**Theorem V（修复版 $`x^4 + y^5 = z^p`$ 独立模方法渐近定理）**：通过 Baker–Rabinoff 单值配对、显式 Kummer 结晶提升与 Breuil–Diamond 定理 3.2.2 保持惯性型给出完整无缺口模方法证明；（6）**Theorem VI（完整闭合 $`x^3 + y^4 = z^{17}`$ 与全部 $`(3r, 4m, 17k)`$）**：独立闭合全部 45 条分支与三种正整数方向；（7）**Theorem VII（证明 Stoll 猜想 8.6 二分公式并闭合全部 $`(5, 5, 7..59)`$）**：从第一性原理证明 Stoll 猜想 8.6 的 2-进形式群二分公式，并借 $`\mathbb{Q}(2^{1/59})`$ 上四行可重放 Hilbert 符号证书首次闭合 $`a^5 + b^5 = c^{59}`$，合并已发表工作与 Dedekind ERH 闭合全部 15 个素数 $`7 \le p \le 59`$；（8）**Theorem VIII（Weil 配对闭合无限族 $`(3r, 4m, pk)`$）**：以 $`\mathbb{F}_{17^{156}}`$ 与 $`\mathbb{F}_{29^{39}}`$ 精确 mod-13 Weil 配对离散对数证书将 $`(3, 4, 13)`$ 从 4 条分支压至 2 条（迫出 $`v_2(x) = 1`$），从而完整闭合全部 $`(3r, 4m, pk)`$（$`r \ge 2, m, k \ge 1`$，$`p = 13`$ 及全部 $`p \equiv 13 \pmod{24}`$）。**证据为已通过逐行敌对审稿的纸面证明稿与远程 Python/SymPy/PARI-GP 确定性证书重放，未经独立同行评议，未作完整 Lean 4 形式化。**
+依托已确立的强 Bombieri–Lang 定理（OpenAI, Dec 2026, `383` Theorem C(i)）、有效截断 Vojta 定理（`383` Theorem A）、有效 `abc`（`382`）与 Dedekind 广义黎曼猜想（`384` Theorem `r:main`），本文围绕广义 Fermat 方程 $`x^r + y^s = z^t`$ 与 Beal 猜想建立八项结构性与具体指数定理：（1）**Theorem I（完整高维 Darmon 大像定理）**：对每个全实域 $`K`$ 与维数 / 次数界，通过非极大阶饱和、射影对偶、统一分裂/非分裂 Cartan 计数、Borel 类数增长（及 Dedekind ERH 独立备援）与四份正交反射粘合，证明有界次数下的高维 Darmon 残余大像；（2）**Theorem II（一致 Frey–Mazur 与非半单共同次商定理）**：通过 Zarhin 技巧、带 2 倍因子的双曲配对与非半单旗拉格朗日提升，证明任意两个存在共同简单模 $`p`$ 次商的阿贝尔簇在大 $`p`$ 时必有非零同态，并给出绕过 PVT（`2512.17845`）异常的干净 $`(5, p, 3)`$ 证法；（3）**Theorem III（Witt 长度二纯幂塔高压缩）**：仅用长度二的 Witt 喷流与极化，将互素双曲幂和的有效高度塔高从 $`\operatorname{tow}_6`$ 压缩两层至 $`\operatorname{tow}_4(500{,}000{,}007)`$，并彻底消解微分分次数陷阱；（4）**Theorem IV（$`(\mathbb{P}^1)^n`$ 上系数一致广义 Fermat 计数）**：直接由有效截断 Vojta 证明固定签名下的系数无关解数上界，并精确刻画全部三族整体互素无穷解族 $`\{(2, 3, r), (2, 4, r), (3, 3, r)\}`$；（5）**Theorem V（修复版 $`x^4 + y^5 = z^p`$ 独立模方法渐近定理）**：通过 Baker–Rabinoff 单值配对、显式 Kummer 结晶提升与 Breuil–Diamond 定理 3.2.2 保持惯性型给出完整无缺口模方法证明；（6）**Theorem VI（完整闭合 $`x^3 + y^4 = z^{17}`$ 与全部 $`(3r, 4m, 17k)`$）**：独立闭合全部 45 条分支与三种正整数方向；（7）**Theorem VII（证明 Stoll 猜想 8.6 二分公式并闭合全部 $`(5, 5, 7..59)`$）**：从第一性原理证明 Stoll 猜想 8.6 的 2-进形式群二分公式，并借 $`\mathbb{Q}(2^{1/59})`$ 上四行可重放 Hilbert 符号证书首次闭合 $`a^5 + b^5 = c^{59}`$，合并已发表工作与 Dedekind ERH 闭合全部 15 个素数 $`7 \le p \le 59`$；（8）**Theorem VIII（Weil 配对闭合无限族 $`(3r, 4m, pk)`$）**：以 $`\mathbb{F}_{17^{156}}`$ 与 $`\mathbb{F}_{29^{39}}`$ 精确 mod-13 Weil 配对离散对数证书将 $`(3, 4, 13)`$ 从 4 条分支压至 2 条（迫出 $`v_2(x) = 1`$），从而完整闭合全部 $`(3r, 4m, pk)`$（$`r \ge 2, m, k \ge 1`$，$`p = 13`$ 及全部 $`p \equiv 13 \pmod{24}`$）。**证据为已通过逐行敌对审稿的纸面证明稿与Python/SymPy/PARI-GP 确定性证书重放，未经独立同行评议，未作完整 Lean 4 形式化。**
 
 Using established Strong Bombieri–Lang (`383` Theorem C(i)), Effective Truncated Vojta (`383` Theorem A), Effective `abc` (`382`), and Dedekind ERH (`384` Theorem `r:main`), we prove eight structural and concrete theorems on generalized Fermat equations $`x^r + y^s = z^t`$ and the Beal conjecture: (1) **Theorem I (Full Higher-Dimensional Darmon Big Image)** in bounded degree via order saturation, projective duality, unified split/non-split Cartan bounds, Borel class-number growth (with Dedekind ERH backup), and 4-fold orthogonal reflection gluing; (2) **Theorem II (Uniform Frey–Mazur for Common Simple Subquotients)** via Zarhin's trick, hyperbolic cross-pairing, and non-semisimple flag lifting, together with a clean bypass of the PVT (`2512.17845`) level-`(3,2)` discrepancy for $`(5, p, 3)`$; (3) **Theorem III (Length-Two Witt Tower Collapse)** shortening the effective height tower for coprime hyperbolic power sums by two levels from $`\operatorname{tow}_6`$ to $`\operatorname{tow}_4(500{,}000{,}007)`$ while resolving the post-differentiation partial-degree trap; (4) **Theorem IV (Coefficient-Independent GFE Counting on $`(\mathbb{P}^1)^n`$)** bounding term-triple counts uniformly in coefficients and sharply characterizing the three unbounded overall-coprime families $`\{(2, 3, r), (2, 4, r), (3, 3, r)\}`$; (5) **Theorem V (Repaired Modular Asymptotic Proof for $`x^4 + y^5 = z^p`$)** via Baker–Rabinoff monodromy, explicit unit Kummer crystalline lifts, and Breuil–Diamond Theorem 3.2.2; (6) **Theorem VI (Complete Closure of $`x^3 + y^4 = z^{17}`$ and All $`(3r, 4m, 17k)`$)** across all 45 branches and all three positive-integer orientations; (7) **Theorem VII (Proof of Stoll Conjecture 8.6 & Closure of All $`(5, 5, 7..59)`$)** proving Stoll's 2-adic formal-group halving formula from first principles and closing $`a^5 + b^5 = c^{59}`$ via a 4-row replayable Hilbert-symbol certificate over $`\mathbb{Q}(2^{1/59})`$, closing all 15 primes $`7 \le p \le 59`$ together with Stoll (2018) + Dahmen–Siksek (2014) + Dedekind ERH; and (8) **Theorem VIII (Infinite Beal Family $`(3r, 4m, pk)`$)** via exact mod-13 Weil-pairing discrete-log certificates in $`\mathbb{F}_{17^{156}}`$ and $`\mathbb{F}_{29^{39}}`$ cutting $`(3, 4, 13)`$ from 4 branches to 2 and forcing $`v_2(x) = 1`$, closing all $`(3r, 4m, pk)`$ for $`r \ge 2, m, k \ge 1`$ and every prime $`p \equiv 13 \pmod{24}`$. **The evidence consists of a hostile-referee-audited paper manuscript and deterministic Python/SymPy/PARI-GP verification certificates. It has not undergone independent peer review or full Lean 4 formalization.**
 
@@ -43,7 +43,7 @@ x^{3r} + y^{4m} = z^{pk} \;\; (r \ge 2,\; p \equiv 13 \pmod{24}) \implies xyz = 
 
 ## 构建与核验 / Build and verification
 
-本仓库 `scripts/verify.py`（依赖 Python 3、NumPy、SymPy 与 PARI/GP + `pari-elldata`，禁用 `-O`，无随机源、主机名或时间戳，任意 GP 诊断即失败）已在远程 **`moark`**（Python 3.12.3, NumPy 1.26.4, SymPy 1.13.1, PARI/GP 2.15.4）完成独立双回放 `cmp` 逐字节一致校验。LaTeX 预印本已在远程 **`moark`**（TeX Live 2023 `latexmk` / `pdflatex`）零报错、零警告、零溢出框编译为 29 页 PDF。 / `scripts/verify.py` (Python 3, NumPy, SymPy, PARI/GP + `pari-elldata`, assertions active, zero nondeterministic randomness) passed independent double-replay `cmp` verification on `moark`. The LaTeX preprint compiled cleanly on `moark` to 56 pages with zero errors, warnings, or overfull boxes.
+本仓库 `scripts/verify.py`（依赖 Python 3、NumPy、SymPy 与 PARI/GP + `pari-elldata`，禁用 `-O`，无随机源、主机名或时间戳，任意 GP 诊断即失败）已完成独立双回放 `cmp` 逐字节一致校验。LaTeX 预印本经 `latexmk` / `pdflatex` 零报错、零警告、零溢出框编译为 29 页 PDF。 / `scripts/verify.py` (Python 3, NumPy, SymPy, PARI/GP + `pari-elldata`, assertions active, zero nondeterministic randomness) passed independent double-replay `cmp` verification. The LaTeX preprint compiled cleanly to 56 pages with zero errors, warnings, or overfull boxes.
 
 ```sh
 (cd paper && latexmk -pdf -interaction=nonstopmode main.tex)
@@ -52,7 +52,7 @@ python3 -B scripts/verify.py | cmp - scripts/verify.log
 shasum -a 256 scripts/verify.log
 ```
 
-首次生成基准日志的命令如下（复核时请运行上方 `cmp` 比对命令）： / Command used to generate the baseline log on `moark` (use the `cmp` command above to verify against it):
+首次生成基准日志的命令如下（复核时请运行上方 `cmp` 比对命令）： / Command used to generate the baseline log (use the `cmp` command above to verify against it):
 
 ```sh
 python3 -B scripts/verify.py > scripts/verify.log
@@ -85,8 +85,8 @@ python3 -B scripts/verify.py > scripts/verify.log
 
 | 贡献 / Contribution | 提交者与证据 / Contributor and evidence | 时间、事件与时区 / Time, event, and timezone |
 | --- | --- | --- |
-| 敌对审稿、$`(4, 5, p)`$ 修复与 Part 1+2 双回放 / Hostile audit, $`(4, 5, p)`$ repair & deterministic replay | Anon. · [脚本](scripts/verify.py) · [日志](scripts/verify.log) | 2026-12-13 UTC+8 / 2026-12-13 UTC · `moark` 双回放 `cmp` 退出码 `0` |
-| 英文 AMS 预印本成稿与远程零警告编译 / Preprint drafting & remote compilation | Anon. · [TeX](paper/main.tex) · [PDF](paper/main.pdf) | 2026-12-13 UTC+8 · 29 页，0 错误 / 0 警告 / 0 溢出框 |
+| 敌对审稿、$`(4, 5, p)`$ 修复与 Part 1+2 双回放 / Hostile audit, $`(4, 5, p)`$ repair & deterministic replay | Anon. · [脚本](scripts/verify.py) · [日志](scripts/verify.log) | 2026-12-13 UTC+8 / 2026-12-13 UTC · 双回放 `cmp` 退出码 `0` |
+| 英文 AMS 预印本成稿与零警告编译 / Preprint drafting & clean compilation | Anon. · [TeX](paper/main.tex) · [PDF](paper/main.pdf) | 2026-12-13 UTC+8 · 29 页，0 错误 / 0 警告 / 0 溢出框 |
 | 中文独立纸笔推理手稿与双语总览 / Chinese notebook & bilingual README | Anon. · [中文手稿](MANUSCRIPT.md) · [README](README.md) | 2026-12-13 UTC+8 · 全量 GFM 数学渲染门通过 |
 
 ## 论文、引用与许可证 / Paper, citation, and license
@@ -168,9 +168,9 @@ python3 -B scripts/verify_wave14a.py | cmp - scripts/verify_wave14a.log
 shasum -a 256 scripts/verify_wave14a.log scripts/lean_verify.log
 ```
 
-- `scripts/verify_wave14a.log` SHA-256（远程 `moark` 纯标准库双回放 `cmp` 退出码 `0`，涵盖 768 位有向舍入塔界、24 组 Cauchy–beta 满秩与零进位检验、4/4 组 $`\overline{\mathbb{F}}_p`$ 精确 Bareiss Sylvester 结式无基点验证、Pasten 四次矩与 `A5` 丢秩门槛、CM 雅可比 $`\ell=11,31,41`$ 判别式及 $`p=2,3`$ 形式对数像表与 $`p\ge 7`$ 取整恒等式）：
+- `scripts/verify_wave14a.log` SHA-256（纯标准库双回放 `cmp` 退出码 `0`，涵盖 768 位有向舍入塔界、24 组 Cauchy–beta 满秩与零进位检验、4/4 组 $`\overline{\mathbb{F}}_p`$ 精确 Bareiss Sylvester 结式无基点验证、Pasten 四次矩与 `A5` 丢秩门槛、CM 雅可比 $`\ell=11,31,41`$ 判别式及 $`p=2,3`$ 形式对数像表与 $`p\ge 7`$ 取整恒等式）：
   `469c854313f81b513b70ebba2f3b99ea1729de95f4de4473df395c2a753016f4`
-- `scripts/lean_verify.log` SHA-256（远程 `moark` Lean 4.36.0 全量编译与 37 项 `#print axioms` 审计日志）：
+- `scripts/lean_verify.log` SHA-256（Lean 4.36.0 全量编译与 37 项 `#print axioms` 审计日志）：
   `c5a1eaf025117d38b9222546848d8a8c6bd3fc515c60573ea4437fd53cee00fe`
 - 诚实边界说明 / Honest scope: Escape E5 构造短核基（优于 Hadamard $`O(m 2^m)`$）与 CM 雅可比 4 维同型类群分量的低代价上界均明确标为 Type B 开放问题；单靠纯幂接触整除 $`n_i \mid e_p`$ 作为第二算术腿由特征 $`\lambda`$ Frobenius 反例（`A5`）Type-A 排除。
 
@@ -219,9 +219,9 @@ T(u) = \frac{(1 + 4u - 20u^3 - 40u^4 - 32u^5 - 8u^6)^2}{64 u^5 (1 + u)^5 (u^2 + 
 
 ## Lean 4.36.0 核验、社区任务接口与确定性回放 / Lean 4.36.0 Verification, Community Tasks, and Replay
 
-- **Lean 4.36.0 核心库 (`lean/BealWave14B/`)**：完整编译于 `moark`（`leanprover/lean4:v4.36.0`，`mathlib` rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`），`lean/` 下 **0** `sorry` / `admit` / `native_decide` / `axiom` / `Float`，0 错误 0 警告；全部 35 条主定理 `#print axioms` 严格属于 `[propext, Classical.choice, Quot.sound]`（见 `scripts/lean_verify.log`）。
+- **Lean 4.36.0 核心库 (`lean/BealWave14B/`)**：完整编译通过（`leanprover/lean4:v4.36.0`，`mathlib` rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`），`lean/` 下 **0** `sorry` / `admit` / `native_decide` / `axiom` / `Float`，0 错误 0 警告；全部 35 条主定理 `#print axioms` 严格属于 `[propext, Classical.choice, Quot.sound]`（见 `scripts/lean_verify.log`）。
 - **6 个独立社区任务 (`community_tasks/Task01..Task06.lean` + `MANIFEST.md`)**：仅 `import Mathlib`、零 `open`、零自定义依赖，与 `lean/BealWave14B/CommunityInterfaces.lean` 签名逐字一致，均可直接作为 `480` 分任务发布至 `www.goldbach.tech` 并在求解后无缝回插 `MainAssembly.lean`。
-- **纯标准库确定性双回放 (`scripts/verify_wave14b.py`)**：零第三方依赖、零浮点、零时间戳，已在 `moark` 完成双回放 `cmp` 退出码 `0`。
+- **纯标准库确定性双回放 (`scripts/verify_wave14b.py`)**：零第三方依赖、零浮点、零时间戳，已完成双回放 `cmp` 退出码 `0`。
 
 ```sh
 set -o pipefail
