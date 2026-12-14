@@ -43,7 +43,7 @@ x^{3r} + y^{4m} = z^{pk} \;\; (r \ge 2,\; p \equiv 13 \pmod{24}) \implies xyz = 
 
 ## 构建与核验 / Build and verification
 
-本仓库 `scripts/verify.py`（依赖 Python 3、NumPy、SymPy 与 PARI/GP + `pari-elldata`，禁用 `-O`，无随机源、主机名或时间戳，任意 GP 诊断即失败）已完成独立双回放 `cmp` 逐字节一致校验。LaTeX 预印本经 `latexmk` / `pdflatex` 零报错、零警告、零溢出框编译为 29 页 PDF。 / `scripts/verify.py` (Python 3, NumPy, SymPy, PARI/GP + `pari-elldata`, assertions active, zero nondeterministic randomness) passed independent double-replay `cmp` verification. The LaTeX preprint compiled cleanly to 56 pages with zero errors, warnings, or overfull boxes.
+本仓库 `scripts/verify.py`（依赖 Python 3、NumPy、SymPy 与 PARI/GP + `pari-elldata`，禁用 `-O`，无随机源、主机名或时间戳，任意 GP 诊断即失败）已完成独立双回放 `cmp` 逐字节一致校验。LaTeX 预印本经 `latexmk` / `pdflatex` 零报错、零警告、零溢出框编译为 56 页 PDF。 / `scripts/verify.py` (Python 3, NumPy, SymPy, PARI/GP + `pari-elldata`, assertions active, zero nondeterministic randomness) passed independent double-replay `cmp` verification. The LaTeX preprint compiled cleanly to 56 pages with zero errors, warnings, or overfull boxes.
 
 ```sh
 (cd paper && latexmk -pdf -interaction=nonstopmode main.tex)
@@ -86,7 +86,7 @@ python3 -B scripts/verify.py > scripts/verify.log
 | 贡献 / Contribution | 提交者与证据 / Contributor and evidence | 时间、事件与时区 / Time, event, and timezone |
 | --- | --- | --- |
 | 敌对审稿、$`(4, 5, p)`$ 修复与 Part 1+2 双回放 / Hostile audit, $`(4, 5, p)`$ repair & deterministic replay | Anon. · [脚本](scripts/verify.py) · [日志](scripts/verify.log) | 2026-12-13 UTC+8 / 2026-12-13 UTC · 双回放 `cmp` 退出码 `0` |
-| 英文 AMS 预印本成稿与零警告编译 / Preprint drafting & clean compilation | Anon. · [TeX](paper/main.tex) · [PDF](paper/main.pdf) | 2026-12-13 UTC+8 · 29 页，0 错误 / 0 警告 / 0 溢出框 |
+| 英文 AMS 预印本成稿与零警告编译 / Preprint drafting & clean compilation | Anon. · [TeX](paper/main.tex) · [PDF](paper/main.pdf) | 2026-12-13 UTC+8 · 56 页，0 错误 / 0 警告 / 0 溢出框 |
 | 中文独立纸笔推理手稿与双语总览 / Chinese notebook & bilingual README | Anon. · [中文手稿](MANUSCRIPT.md) · [README](README.md) | 2026-12-13 UTC+8 · 全量 GFM 数学渲染门通过 |
 
 ## 论文、引用与许可证 / Paper, citation, and license
