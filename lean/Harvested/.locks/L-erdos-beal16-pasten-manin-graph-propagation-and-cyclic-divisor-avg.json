@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/Beal16PastenManinGraphPropagationAndCyclicDivisorAvg.lean": "11a318aa937269d3d1abff59dc1428d0168057ffe4f5c8ef5a41fef4b8dc1f9c"
+  },
+  "harvested_at": "2026-12-17T14:23:08Z",
+  "module": "Conjectures.Erdos.Beal16PastenManinGraphPropagationAndCyclicDivisorAvg",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs, Uniform residual images, length-two Witt vectors and generalized Fermat equations (Manuscript 16, Dec 2026), Section 12 §12.5",
+  "task_id": "L-erdos-beal16-pasten-manin-graph-propagation-and-cyclic-divisor-avg",
+  "upstream_commit": "9eb8e9b6862a9eb0ebcbfc3eee5f97513ef2cc71"
+}

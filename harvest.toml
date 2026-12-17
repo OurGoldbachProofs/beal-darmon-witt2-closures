@@ -1,0 +1,15 @@
+# goldbach-harvest configuration (v0.2.1)
+# Uses an explicit clean task_ids allow-list to exclude earlier deprecated wrapper tasks.
+[harvest]
+api_base_url = "https://www.goldbach.tech"
+task_ids = [
+  "L-erdos-beal16-selberg-prime-fourth-moment",
+  "L-erdos-beal16-pasten-simplex-determinant",
+  "L-erdos-beal16-ev-discrepancy-split-and-jet-translation-core",
+  "L-erdos-beal16-darmon-cartan-lagrangians-and-local-denominator-exclusion",
+  "L-erdos-beal16-rigid-unipotent-pair-dickson-cover-and-2adic-q8",
+  "L-erdos-beal16-pasten-manin-graph-propagation-and-cyclic-divisor-avg",
+]
+target_dir = "lean/Harvested"
+require_verified_index = true
+max_tasks_per_pr = 10

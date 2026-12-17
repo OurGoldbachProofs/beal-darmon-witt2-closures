@@ -1,12 +1,47 @@
 name = "beal_darmon_witt2_closures"
 version = "0.2.0"
-defaultTargets = ["BealWave14A", "BealWave14B"]
+defaultTargets = ["BealWave14A", "BealWave14B", "Harvested"]
 allowNonModules = true
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "VendorGoldbachProofs"
+srcDir = "lean/Vendor/GoldbachProofs"
+roots = [
+  "Conjectures.Goldbach.CentralSieveUpper",
+  "Conjectures.Goldbach.Mahler1933SUnitEquationFiniteness.SlabEstimates",
+  "Conjectures.Goldbach.Mahler1933SUnitEquationFiniteness.RadicalFactors",
+  "Conjectures.Goldbach.Mahler1933SUnitEquationFiniteness.SlabHeight",
+  "Conjectures.Goldbach.Mahler1933SUnitEquationFiniteness.SlabInjectivity",
+  "Conjectures.JoshiAbc.RadicalSupport",
+]
+allowNonModules = true
+
+[[lean_lib]]
+name = "Harvested"
+srcDir = "lean/Harvested"
+roots = [
+  "Conjectures.Erdos.Beal16SelbergPrimeFourthMoment",
+  "Conjectures.Erdos.Beal16PastenSimplexDeterminant",
+  "Conjectures.Erdos.Beal16EvDiscrepancySplitAndJetTranslationCore",
+  "Conjectures.Erdos.Beal16DarmonCartanLagrangiansAndLocalDenominatorExclusion",
+  "Conjectures.Erdos.Beal16RigidUnipotentPairDicksonCoverAnd2adicQ8",
+  "Conjectures.Erdos.Beal16PastenManinGraphPropagationAndCyclicDivisorAvg",
+]
+globs = [
+  "Conjectures.Erdos.Beal16SelbergPrimeFourthMoment",
+  "Conjectures.Erdos.Beal16PastenSimplexDeterminant",
+  "Conjectures.Erdos.Beal16PastenSimplexDeterminant.+",
+  "Conjectures.Erdos.Beal16EvDiscrepancySplitAndJetTranslationCore",
+  "Conjectures.Erdos.Beal16DarmonCartanLagrangiansAndLocalDenominatorExclusion",
+  "Conjectures.Erdos.Beal16RigidUnipotentPairDicksonCoverAnd2adicQ8",
+  "Conjectures.Erdos.Beal16PastenManinGraphPropagationAndCyclicDivisorAvg",
+]
+allowNonModules = true
 
 [[lean_lib]]
 name = "BealWave14A"

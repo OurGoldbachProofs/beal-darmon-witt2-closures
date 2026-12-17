@@ -1,6 +1,6 @@
 # Beal 猜想：高维 Darmon 大像、一致 Frey–Mazur、Witt-2 塔高压缩、系数一致计数与具体指数闭合
 
-**Anon. · 工具 16 · 定理 I–IV、修复版 $`(4,5,p)`$ 模方法渐近证明及 $`x^3+y^4=z^{17}`$、Stoll 猜想 8.6 / $`(5,5,7..59)`$ 与 $`(3r,4m,pk)`$ 闭合**
+**OurGoldbachProofs · 工具 16 · 定理 I–IV、修复版 $`(4,5,p)`$ 模方法渐近证明及 $`x^3+y^4=z^{17}`$、Stoll 猜想 8.6 / $`(5,5,7..59)`$ 与 $`(3r,4m,pk)`$ 闭合**
 
 > **文档性质**：独立纸笔推理手稿（Chinese derivation notebook）。系统整理经零容忍敌对审稿核验与修复后的八项主定理完整推理、全部关键反例与修复补丁、以及具体指数的清晰开放边界。英文预印本见 [`paper/main.tex`](paper/main.tex) / [`paper/main.pdf`](paper/main.pdf)，确定性核验见 [`scripts/verify.py`](scripts/verify.py) / [`scripts/verify.log`](scripts/verify.log)。
 
@@ -247,15 +247,13 @@ B_i(z, z) = \begin{cases} 0, & i \text{ 偶}, \\ z_{(i-1)/2}^2, & i \text{ 奇}.
 
 ---
 
-# Wave 14A 增补手稿（进位插值降塔与非迭代引擎）
+## 10　Wave 14A 增补手稿：进位插值降塔、非迭代零塔 Pasten 与四维 CM Kummer 商 / Wave 14A Expansion: Carry-Interpolation Tower Collapse, Non-Iterative Zero-Tower Pasten, and 4D CM Kummer Quotient
 
-# Wave 14A 增补：进位插值降塔、非迭代零塔 Pasten 与四维 CM Kummer 商 / Wave 14A Addendum: Carry-Interpolation Tower Collapse, Non-Iterative Zero-Tower Pasten, and 4D CM Kummer Quotient
+本部分已原地合入 `#16`（`16-beal-darmon-big-image-witt2-and-concrete-closures`）第 11–14 节，在已确立的 OpenAI 2026 年 12 月 12 日定理栈（有效 `abc`、有效截断 Vojta / 强 Bombieri–Lang、已证 Dedekind ERH `384`）之上，交付 Wave 14A 的四项主推进、Lean 4.36.0 形式化核心证明链、6 项独立纯 Mathlib 社区任务接口及纯标准库确定性双回放证书。
 
-本增补面向 `#16`（`16-beal-darmon-big-image-witt2-and-concrete-closures`）原地合入，在已确立的 OpenAI 2026 年 12 月 12 日定理栈（有效 `abc`、有效截断 Vojta / 强 Bombieri–Lang、已证 Dedekind ERH `384`）之上，交付 Wave 14A 的四项主推进、Lean 4.36.0 形式化核心证明链、6 项独立纯 Mathlib 社区任务接口及纯标准库确定性双回放证书。
+Integrated into Sections 11–14 of `#16` (`16-beal-darmon-big-image-witt2-and-concrete-closures`) atop the established OpenAI Dec 2026 theorem stack (Effective `abc`, Effective Truncated Vojta / Strong Bombieri–Lang, and proved Dedekind ERH `384`), this part delivers four main Wave 14A advances, a Lean 4.36.0 core proof chain, six standalone pure-Mathlib community task interfaces, and a zero-dependency deterministic double-replay certificate.
 
-This addendum is staged for in-place merger into `#16` (`16-beal-darmon-big-image-witt2-and-concrete-closures`). Built on the established OpenAI Dec 2026 theorem stack (Effective `abc`, Effective Truncated Vojta / Strong Bombieri–Lang, and proved Dedekind ERH `384`), it delivers four main Wave 14A advances, a Lean 4.36.0 core proof chain, six standalone pure-Mathlib community task interfaces, and a zero-dependency deterministic double-replay certificate.
-
-## 主要新增结果 / Key New Results
+### 10.1　主要新增结果 / Key New Results
 
 ```math
 U_1 + U_2 = U_3 \;\bigl(U_i = A_i^{e_i},\;\textstyle\sum e_i^{-1} < 1\bigr) \implies
@@ -282,7 +280,7 @@ U_3 < \operatorname{tow}_2(576 X_1 + 1) < \operatorname{tow}_3(556), & e_i \ge 2
 | **ERH 有效化 Pasten JNT 2024 与 $`8/3`$ 锁定 / Effective JNT 2024 & $`8/3`$ lock** | 含 Siegel 零与非 Siegel 无效环节 / Ineffective | 在已证 ERH 下配 Katz / Mazur / Darmon–Merel / 正则模型分量图完全修复有效性，得 $`d(abc) \le R^{8/3}\exp(O_{\rm eff}(s + \sqrt{W\log(2+W)}))`$；证明 $`2g-2 = N^{1+o(1)}`$ 对 $`\sum_{d\le X} h(-d) \ll X^{3/2}\log X`$ 锁定 $`8/3`$ 指数；`A5` 反例在 $`m \ge 36`$ 强制丢秩 / Fully effectivized; proves $`8/3`$ exponent lock and `A5` rank-drop ($`m \ge 36`$) | [`PastenNonIterative.lean`](lean/BealWave14A/PastenNonIterative.lean) |
 | **固定 CM 雅可比四维不分歧 Kummer 商 / 4D CM Jacobian Kummer quotient** | 启发式 $`N_*`$ 下界 / Heuristic | 固定 $`J = \operatorname{Jac}(X^2 - X + Y^5 = 0)`$：全群局部深度 $`k_p = \lfloor(e_p-1)/5\rfloor`$（$`p \ge 7`$）、$`p=2,3`$ 精确对数像表（$`512, 81`$）、$`v \mid 5`$ 中心惯性元 $`-I`$ 推出 $`H^1(G, J[p^k]) = 0`$、$`\ell=11,31`$ 判别式 $`\gcd = 2^{12} 3^4 5^{21} 11^4`$ + $`p=11`$ Weil 配对非平方证绝对不可约，得无条件 $`\operatorname{Cl}(K(J[M])) \twoheadrightarrow (\mathbb{Z}/N_*\mathbb{Z})^4`$ / Unconditional 4D unramified Kummer quotient + honest Type-B isolation of isotypic class-group upper bound | [`CMKummerQuotient.lean`](lean/BealWave14A/CMKummerQuotient.lean) · [`MainAssembly.lean`](lean/BealWave14A/MainAssembly.lean) |
 
-## 768 位有向舍入精确参数表 / 768-Bit Outward-Rounded Certified Parameters
+### 10.2　768 位有向舍入精确参数表 / 768-Bit Outward-Rounded Certified Parameters
 
 下表参数由纯 Python 3 标准库脚本 [`scripts/verify_wave14a.py`](scripts/verify_wave14a.py) 在 768 位向外舍入区间算术下严格验证，并与 Lean 4 模块 [`TowerCollapse.lean`](lean/BealWave14A/TowerCollapse.lean) 精确对齐：
 
@@ -292,35 +290,33 @@ U_3 < \operatorname{tow}_2(576 X_1 + 1) < \operatorname{tow}_3(556), & e_i \ge 2
 | Beal 双曲 $`e_i \ge 3`$ / Beal $`e_i \ge 3`$ | `12` | `590` | $`3.809 \times 10^{82}`$（83 位） | $`7.341 \times 10^{95}`$（96 位） | $`< \operatorname{tow}_4(320)`$ | $`< \operatorname{tow}_3(320)`$ |
 | 大指数 $`e_i \ge 2^{P_1}`$ / Large-exponent | `1` | `540` | $`9.149 \times 10^{75}`$（76 位） | $`8.510 \times 10^{87}`$（88 位） | $`< \operatorname{tow}_2(576 X_1 + 1) < \operatorname{tow}_3(556)`$ | $`< \operatorname{tow}_2(557)`$ |
 
-## Lean 4.36.0 形式化与社区任务接口 / Lean 4.36.0 Formalization & Community Interfaces
+### 10.3　Lean 4.36.0 形式化与社区任务接口 / Lean 4.36.0 Formalization & Community Interfaces
 
-- **工具链与零污染 TCB 门 / Toolchain & TCB Gate**：`leanprover/lean4:v4.36.0` + Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`；`lean/` 目录共 9 个文件（含 7 个核心模块 + 根入口 `BealWave14A.lean` + 公理审计 `VerifyAll.lean`，全部模块严格 `≤ 450` 行），`0 sorry`、`0 admit`、`0 native_decide`、`0 axiom`、`0 Float`、`0` 警告；全部 37 项导出定理的 `#print axioms` 输出严格包含于 `{propext, Classical.choice, Quot.sound}`（见 [`scripts/lean_verify.log`](scripts/lean_verify.log)）。
-- **6 项即插即用纯 Mathlib 社区任务（`points_base = 480`） / Six Standalone Community Tasks**：[`community_tasks/MANIFEST.md`](community_tasks/MANIFEST.md) 列出 6 个仅 `import Mathlib`、零 `open`、与 [`CommunityInterfaces.lean`](lean/BealWave14A/CommunityInterfaces.lean) 签名逐字定义等价的独立任务文件（`L_beal_ev_core_height_without_elim.lean`、`L_beal_selberg_prime_fourth_moment.lean`、`L_beal_pasten_simplex_determinant.lean`、`L_beal_pasten_two_base_sunit_height.lean`、`L_beal_erh_effective_shimura_product.lean`、`L_beal_cm_jacobian_kummer_quotient.lean`），完成后可直接无缝接入 `BealWave14A.MainAssembly`。
+- **工具链与零污染 TCB 门 / Toolchain & TCB Gate**：`leanprover/lean4:v4.36.0` + Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`；`lean/BealWave14A/` 与 `lean/BealWave14A.lean` 共 9 个文件（含 7 个核心模块 + 根入口 + 公理审计 `VerifyAll.lean`，全部模块严格 `≤ 450` 行），`0 sorry`、`0 admit`、`0 native_decide`、`0 axiom`、`0 Float`、`0` 警告；全部 37 项导出定理的 `#print axioms` 输出严格包含于 `{propext, Classical.choice, Quot.sound}`（见 [`scripts/lean_verify_wave14a.log`](scripts/lean_verify_wave14a.log)）。
+- **6 项即插即用纯 Mathlib 社区任务（`points_base = 480`） / Six Standalone Community Tasks**：[`community_tasks/wave14a/MANIFEST.md`](community_tasks/wave14a/MANIFEST.md) 列出 6 个仅 `import Mathlib`、零 `open`、与 [`BealWave14A/CommunityInterfaces.lean`](lean/BealWave14A/CommunityInterfaces.lean) 签名逐字定义等价的独立任务文件（`L_beal_ev_core_height_without_elim.lean`、`L_beal_selberg_prime_fourth_moment.lean`、`L_beal_pasten_simplex_determinant.lean`、`L_beal_pasten_two_base_sunit_height.lean`、`L_beal_erh_effective_shimura_product.lean`、`L_beal_cm_jacobian_kummer_quotient.lean`），完成后可直接无缝接入 `BealWave14A.MainAssembly`。
 
-## 确定性复算与文件校验 / Deterministic Replay & Hashes
+### 10.4　确定性复算与文件校验 / Deterministic Replay & Hashes
 
 ```sh
 python3 -B scripts/verify_wave14a.py | cmp - scripts/verify_wave14a.log
-shasum -a 256 scripts/verify_wave14a.log scripts/lean_verify.log
+shasum -a 256 scripts/verify_wave14a.log scripts/lean_verify_wave14a.log
 ```
 
 - `scripts/verify_wave14a.log` SHA-256（纯标准库双回放 `cmp` 退出码 `0`，涵盖 768 位有向舍入塔界、24 组 Cauchy–beta 满秩与零进位检验、4/4 组 $`\overline{\mathbb{F}}_p`$ 精确 Bareiss Sylvester 结式无基点验证、Pasten 四次矩与 `A5` 丢秩门槛、CM 雅可比 $`\ell=11,31,41`$ 判别式及 $`p=2,3`$ 形式对数像表与 $`p\ge 7`$ 取整恒等式）：
   `469c854313f81b513b70ebba2f3b99ea1729de95f4de4473df395c2a753016f4`
-- `scripts/lean_verify.log` SHA-256（Lean 4.36.0 全量编译与 37 项 `#print axioms` 审计日志）：
+- `scripts/lean_verify_wave14a.log` SHA-256（Lean 4.36.0 全量编译与 37 项 `#print axioms` 审计日志）：
   `c5a1eaf025117d38b9222546848d8a8c6bd3fc515c60573ea4437fd53cee00fe`
 - 诚实边界说明 / Honest scope: Escape E5 构造短核基（优于 Hadamard $`O(m 2^m)`$）与 CM 雅可比 4 维同型类群分量的低代价上界均明确标为 Type B 开放问题；单靠纯幂接触整除 $`n_i \mid e_p`$ 作为第二算术腿由特征 $`\lambda`$ Frobenius 反例（`A5`）Type-A 排除。
 
 ---
 
-# Wave 14B 增补手稿（三素数超几何 Beal 与 Thue–Morse）
+## 11　Wave 14B 增补手稿：三素数超几何 Frey 簇渐近闭合、$`\mathbb{Q}(\sqrt{5})`$ 四尖点 $`(2,5,p)`$、Thue–Morse 无限族 $`(5,5,p)`$ 与零 BSD 秩证书 / Wave 14B Expansion: Three-Prime Hypergeometric Frey Closures, $`\mathbb{Q}(\sqrt{5})`$ 4-Cusp $`(2,5,p)`$, Infinite Thue–Morse $`(5,5,p)`$, and Zero-BSD Rank Certificates
 
-# Wave 14B 增补：三素数超几何 Frey 簇渐近闭合、$`\mathbb{Q}(\sqrt{5})`$ 四尖点 $`(2,5,p)`$、Thue–Morse 无限族 $`(5,5,p)`$ 与零 BSD 秩证书 / Wave 14B Addendum: Three-Prime Hypergeometric Frey Closures, $`\mathbb{Q}(\sqrt{5})`$ 4-Cusp $`(2,5,p)`$, Infinite Thue–Morse $`(5,5,p)`$, and Zero-BSD Rank Certificates
+本部分已原地合入 `#16`（`16-beal-darmon-big-image-witt2-and-concrete-closures`）第 15–18 节，汇总 Wave 14B 在 Beal 猜想 $`x^r + y^q = z^p`$（$`\gcd(x, y, z) = 1`$）上的六项原创突破、11 条 A 类障碍隔离、Lean 4.36.0 机器形式化核心链与 6 个独立社区任务接口，以及零依赖 Python 3 标准库双回放核验结果。所有定理在 `#16` 定理 I–II 及已确立的 2026 年 12 月 12 日定理栈（有效 `abc`、有效截断 Vojta `383`、Dedekind ERH `384`）上成立。
 
-本增补文档面向 `#16`（`16-beal-darmon-witt2-closures`）原地合并，汇总 Wave 14B 在 Beal 猜想 $`x^r + y^q = z^p`$（$`\gcd(x, y, z) = 1`$）上的六项原创突破、11 条 A 类障碍隔离、Lean 4.36.0 机器形式化核心链与 6 个独立社区任务接口，以及零依赖 Python 3 标准库双回放核验结果。所有定理在 `#16` 定理 I–II 及已确立的 2026 年 12 月 12 日定理栈（有效 `abc`、有效截断 Vojta `383`、Dedekind ERH `384`）上成立。
+Integrated into Sections 15–18 of `#16` (`16-beal-darmon-big-image-witt2-and-concrete-closures`), this part summarizes the six original Wave 14B breakthroughs on the Beal conjecture $`x^r + y^q = z^p`$ ($`\gcd(x, y, z) = 1`$), eleven isolated Type-A walls, the Lean 4.36.0 formalization core chain plus six standalone community task interfaces, and deterministic pure-stdlib Python replay verification. All asymptotic theorems build on `#16` Theorems I–II and the established Dec 2026 theorem stack (effective `abc`, effective truncated Vojta `383`, and Dedekind ERH `384`).
 
-This addendum is designed for in-place merge into `#16` (`16-beal-darmon-witt2-closures`). It summarizes the six original Wave 14B breakthroughs on the Beal conjecture $`x^r + y^q = z^p`$ ($`\gcd(x, y, z) = 1`$), eleven isolated Type-A walls, the Lean 4.36.0 formalization core chain plus six standalone community task interfaces, and deterministic pure-stdlib Python replay verification. All asymptotic theorems build on `#16` Theorems I–II and the established Dec 2026 theorem stack (effective `abc`, effective truncated Vojta `383`, and Dedekind ERH `384`).
-
-## 新增核心定理 / New Flagship Results
+### 11.1　新增核心定理 / New Flagship Results
 
 ```math
 2 g_{\mathrm{orb}} - 2 \;\ge\; q - 6 - \frac{q - 2}{r} + \frac{2}{q} \;\ge\; \frac{2}{7} \;>\; 0 \qquad (5 \le r < q \text{ primes}),
@@ -341,7 +337,7 @@ T(u) = \frac{(1 + 4u - 20u^3 - 40u^4 - 32u^5 - 8u^6)^2}{64 u^5 (1 + u)^5 (u^2 + 
 | **Proposition 4** · 无 BSD 的 $`J_{\mathrm{ns}}^+(p)`$ 精确秩证书 | 用向外舍入有理二维 Bernstein 最小化（$`6 \times 28 = 168`$ 系数全严格高于误差上界）+ Gross–Zagier / Kolyvagin–Logachev，不依赖 BSD 无条件证明 $`p \in \{19, 23, 29, 31, 41, 43\}`$ 上 $`\operatorname{rank}_{\mathrm{MW}} J_{\mathrm{ns}}^+(p)(\mathbb{Q}) = g \in \{8, 13, 24, 28, 54, 60\}`$ / Unconditional zero-BSD outward-rounded rational Bernstein certificates proving $`\operatorname{rank}_{\mathrm{MW}} J_{\mathrm{ns}}^+(p)(\mathbb{Q}) = g`$ for $`p \in \{19, 23, 29, 31, 41, 43\}`$ | [LaTeX 增补](paper/part_wave14b.tex) · `ZeroBSDRanks.lean` · [核验日志](scripts/verify_wave14b.log) |
 | **Prop 3, Eq. (9) & Props 5–6** · 第二 $`\mathbb{Q}(\sqrt{2})`$ RM 曲面与局部收紧 | 构造 $`(3,4,p)`$ 的独立第二 Frey 阿贝尔曲面 $`A_t`$（$`(\pm 1/3; \pm 1/8)`$，单值 $`(4,\infty,3)`$，$`q = 73, 97, 193`$ 迹严格区分）、绕过 56 次域的 $`(3,4,13)`$ 14 次域亏格 2 模型 Eq. (9)，以及 $`(3,5,17)`$ 四支分裂素数与模 9 / 模 25 野惯性收紧 / Second $`\mathbb{Q}(\sqrt{2})`$ RM Frey surface for $`(3,4,p)`$, degree-14 genus-2 curve Eq. (9) for $`(3,4,13)`$, and sharp local tightenings on $`(3,5,17)`$ | [LaTeX 增补](paper/part_wave14b.tex) · [核验脚本](scripts/verify_wave14b.py) |
 
-## 11 条 A 类障碍与诚实边界 / Eleven Isolated Type-A Walls & Honest Scope
+### 11.2　11 条 A 类障碍与诚实边界 / Eleven Isolated Type-A Walls & Honest Scope
 
 1. **有理 Runge 条件失效 / Rational Runge fails on $`X_{\mathrm{ns}}^+(p)`$**：$`X_{\mathrm{ns}}^+(p)`$ 在 $`\mathbb{Q}`$ 上仅 1 个尖点轨道（$`1 \not> 1`$），在任意子域 $`K \subseteq \mathbb{Q}(\zeta_p)^+`$ 上尖点轨道数恒等于实无穷位数（零余量），且模单位赋值 $`v_{\mathfrak{q}}(V(P)) = m_c v_\ell(z)`$ 不含额外因子 $`p`$。
 2. **裸 $`p`$ 次幂分母 / Bare $`p`$-th power denominator**：正密度无平方因子 $`A, A - 1728\ell^p`$ 阻止仅由分母压低 $`\operatorname{rad}(AT)`$。
@@ -355,16 +351,16 @@ T(u) = \frac{(1 + 4u - 20u^3 - 40u^4 - 32u^5 - 8u^6)^2}{64 u^5 (1 + u)^5 (u^2 + 
 10. **$`(5, 7, p)`$ 局部主系列反模型 / Local principal-series countermodel**：$`v = 2, 5, 7`$ 可同时构造容许主系列的局部本原解，证明单靠三坏处惯性型无法强迫离散系列。
 11. **三变动素数定维障碍 / Fixed-dimension 3-varying-prime no-go**：任意实现原单值谱的特征 0 族必有 Betti 秩 $`2h \ge (q - 1)(r - 1)/2 \to \infty`$；同时 $`(3,4,p)`$ 的小实用阈值、$`(5,5,79/83)`$ 的类数奇偶证明与 $`(3,4,13)`$ Eq. (9) 的全局点界仍为明确标定的 B 类开放前沿。
 
-## Lean 4.36.0 核验、社区任务接口与确定性回放 / Lean 4.36.0 Verification, Community Tasks, and Replay
+### 11.3　Lean 4.36.0 核验、社区任务接口与确定性回放 / Lean 4.36.0 Verification, Community Tasks, and Replay
 
-- **Lean 4.36.0 核心库 (`lean/BealWave14B/`)**：完整编译通过（`leanprover/lean4:v4.36.0`，`mathlib` rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`），`lean/` 下 **0** `sorry` / `admit` / `native_decide` / `axiom` / `Float`，0 错误 0 警告；全部 35 条主定理 `#print axioms` 严格属于 `[propext, Classical.choice, Quot.sound]`（见 `scripts/lean_verify.log`）。
-- **6 个独立社区任务 (`community_tasks/Task01..Task06.lean` + `MANIFEST.md`)**：仅 `import Mathlib`、零 `open`、零自定义依赖，与 `lean/BealWave14B/CommunityInterfaces.lean` 签名逐字一致，均可直接作为 `480` 分任务发布至 `www.goldbach.tech` 并在求解后无缝回插 `MainAssembly.lean`。
+- **Lean 4.36.0 核心库 (`lean/BealWave14B/`)**：完整编译通过（`leanprover/lean4:v4.36.0`，`mathlib` rev `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`），`lean/` 下 **0** `sorry` / `admit` / `native_decide` / `axiom` / `Float`，0 错误 0 警告；全部 35 条主定理 `#print axioms` 严格属于 `[propext, Classical.choice, Quot.sound]`（见 [`scripts/lean_verify_wave14b.log`](scripts/lean_verify_wave14b.log)，SHA-256 `bc9ab5e5e66dbe45c7c28b052ea1b4aab203f61f401960a03b092ee2aa5b7e6d`）。
+- **6 个独立社区任务 (`community_tasks/wave14b/Task01..Task06.lean` + [`MANIFEST.md`](community_tasks/wave14b/MANIFEST.md))**：仅 `import Mathlib`、零 `open`、零自定义依赖，与 [`lean/BealWave14B/CommunityInterfaces.lean`](lean/BealWave14B/CommunityInterfaces.lean) 签名逐字一致，均可直接作为 `480` 分任务发布至 `www.goldbach.tech` 并在求解后无缝回插 `MainAssembly.lean`。
 - **纯标准库确定性双回放 (`scripts/verify_wave14b.py`)**：零第三方依赖、零浮点、零时间戳，已完成双回放 `cmp` 退出码 `0`。
 
 ```sh
 set -o pipefail
 python3 -B scripts/verify_wave14b.py | cmp - scripts/verify_wave14b.log
-shasum -a 256 scripts/verify_wave14b.log
+shasum -a 256 scripts/verify_wave14b.log scripts/lean_verify_wave14b.log
 ```
 
 `scripts/verify_wave14b.log` SHA-256  

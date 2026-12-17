@@ -1,0 +1,22 @@
+{
+  "files": {
+    "Conjectures/Erdos/Beal16PastenSimplexDeterminant.lean": "82133cddc028932ac808d9050cd156c90ffe7481b9cdef582cd12ca6e058eab3",
+    "Conjectures/Erdos/Beal16PastenSimplexDeterminant/Boxes.lean": "bb36884b0d954ef4b83276cedfbba11ec7556870eda23acd7f8cdd82daae5331",
+    "Conjectures/Erdos/Beal16PastenSimplexDeterminant/ClosedArc.lean": "ed859fd5ba2b8a019339c0e9c40886fd9f1985559b127e2c5577d0717d5dd404",
+    "Conjectures/Erdos/Beal16PastenSimplexDeterminant/Determinant.lean": "f005908e15171f95249158302d30892e12ce9da606a3b3692dfaaf9e7df98fc4",
+    "Conjectures/Erdos/Beal16PastenSimplexDeterminant/Height.lean": "ffcaf763a0c9846e704f45975b6e727439f20d2c1400b3e984bb42ea86d3c384",
+    "Conjectures/Erdos/Beal16PastenSimplexDeterminant/PrimeSelect.lean": "8a1e599478c12d3861ba67ed01a562f1f88e3603d887bb6724bc8826c56f6b4d",
+    "Conjectures/Goldbach/Mahler1933SUnitEquationFiniteness/RadicalFactors.lean": "968e21d26d17b81ef009689073b9d7b6edb17dcf3ee7b4d889271a6ada18605f",
+    "Conjectures/Goldbach/Mahler1933SUnitEquationFiniteness/SlabEstimates.lean": "914298f9cf9566d0880e6a7ea99c265c8a3e9cee6ce7dd7fc093e65881724838",
+    "Conjectures/Goldbach/Mahler1933SUnitEquationFiniteness/SlabHeight.lean": "c1bddeb0b38688511bb99581c872d8155577ee668d6a90a6d0afda1ca575c5a1",
+    "Conjectures/Goldbach/Mahler1933SUnitEquationFiniteness/SlabInjectivity.lean": "d0645fbb9b736c033cf8eaa0415c12ea7c407d86c690277e2c4727c943869c0e",
+    "Conjectures/JoshiAbc/RadicalSupport.lean": "f3d00800faf99c42eeb246c44809ee963af6d4a014d025206898937834bb923d"
+  },
+  "harvested_at": "2026-12-17T14:23:08Z",
+  "module": "Conjectures.Erdos.Beal16PastenSimplexDeterminant",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs, Manuscript 16 (Dec 2026), Wave 14A Front 2 §1.1 eq. (1), §1.3, §2.1 & BealWave14A.PastenSimplexDeterminantProp",
+  "task_id": "L-erdos-beal16-pasten-simplex-determinant",
+  "upstream_commit": "9eb8e9b6862a9eb0ebcbfc3eee5f97513ef2cc71"
+}

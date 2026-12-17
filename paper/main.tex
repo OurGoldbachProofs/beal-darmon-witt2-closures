@@ -5,7 +5,7 @@
 \IfFileExists{rsfs10.tfm}{\usepackage{mathrsfs}}{\let\mathscr\mathcal}
 \usepackage[margin=1.25in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Uniform residual images, Witt vectors and generalized Fermat equations},pdfauthor={Anon.}}
+\hypersetup{pdftitle={Uniform residual images, Witt vectors and generalized Fermat equations},pdfauthor={OurGoldbachProofs}}
 \emergencystretch=1.5em
 \raggedbottom
 \numberwithin{equation}{section}
@@ -35,26 +35,18 @@
 \DeclareMathOperator{\rad}{rad}
 \allowdisplaybreaks
 \title[Residual images and generalized Fermat equations]{Uniform residual images, length-two Witt vectors and generalized Fermat equations}
-\author{Anon.}
+\author{OurGoldbachProofs}
 \date{December 2026}
 \begin{document}
 \begin{abstract}
-We use uniform point counts on Siegel moduli spaces to prove a
-bounded-degree form of Darmon's large image assertion and a
-Frey--Mazur theorem for common simple subquotients. The two arguments
-count polarizations and gluings, respectively. For coprime hyperbolic
-sums of powers we shorten the effective height tower by two levels
-using length-two Witt vectors. A separate argument on products of
-projective lines gives coefficient-independent bounds for the number
-of term triples and identifies three exceptional families.
-We give a modular asymptotic argument for signature $(4,5,p)$.
-At fixed exponents we exclude $(3,4,17)$, prove the local halving
-formula proposed by Stoll and apply it to $(5,5,59)$, and use
-Weil pairings to exclude $(3r,4m,pk)$ for $r\ge2$ and primes
-$p\equiv13\bmod24$. The last argument leaves two branches when
-$r=1$ and $p=13$.
+Uniform point counts on Siegel moduli spaces yield a bounded-degree form of Darmon's large image theorem and a Frey--Mazur theorem for common simple subquotients without semisimplicity.
+Using length-two Witt vectors and an unconditional $R_0 = 1$ carry-interpolation lemma, we compress the effective height bound for coprime hyperbolic sums of powers to $\tow_4(331)$ ($\tow_4(320)$ for exponents at least $3$ and $\tow_3(556)$ for large exponents), prove an explicit non-iterative height bound via dyadic prime fourth moments, and construct an unconditional four-dimensional unramified Kummer class-group quotient on a fixed CM Jacobian.
+On products of projective lines we obtain coefficient-independent counting bounds for generalized Fermat triples and classify the three unbounded exceptional families.
+Using hypergeometric Frey varieties, rigid family comparison, and an orbifold hyperbolicity bound, we establish cofinite Hilbert modularity for all three-prime minus-sign families and asymptotic exclusions for signatures $(4,5,p)$, $(3,q,p)$, $(2,q,p)$, $(4,q,p)$, and $(r,q,p)$, including a four-cusp Legendre curve over $\Q(\sqrt{5})$ for the mod-$5$ reducible branch of $(2,5,p)$.
+At fixed exponents we exclude $(3,4,17)$, prove Stoll's local halving formula and apply it to $(5,5,p)$ for $7 \le p \le 59$ and a density-$\ge 1/12$ Thue--Morse prime family, exclude $(3r,4m,pk)$ for $r \ge 2$ and $p \equiv 13 \pmod{24}$ via Weil pairings, and certify $\operatorname{rank}_{\mathrm{MW}} J_{\mathrm{ns}}^+(p)(\Q) = g(X_{\mathrm{ns}}^+(p))$ without BSD for $p \in \{19,23,29,31,41,43\}$.
 \end{abstract}
 \maketitle
+\tableofcontents
 
 \section{Introduction and main results}
 
@@ -74,7 +66,7 @@ of the torsion. The uniformity we need concerns one field at a time.
 Throughout, $G_F$ denotes the absolute Galois group of a number field
 $F$, and $p$ denotes a rational prime unless specified otherwise.
 
-\begin{mainthm}[Darmon large image]
+\begin{mainthm}
 For every totally real field $K$ of degree $g$ and integer $d\ge1$
 there is a $P(K,d)$ with the following property. If $[F:\Q]\le d$,
 $A/F$ is an abelian variety of dimension $g$ and
@@ -84,11 +76,11 @@ $\End_F^0 A=\End_{\bar F}^0 A=K$, then for every $p>P(K,d)$,
  \bar\rho_{A,\mathfrak p}(G_F)\supseteq\SL_2(k_{\mathfrak p})
  \quad(\mathfrak p\mid p).
 \]
-Here $k_{\mathfrak p}=\OO_K/\mathfrak p$ and reduction may use any
+Here $k_{\mathfrak p}:=\OO_K/\mathfrak p$ and reduction may use any
 stable $\OO_{K,\mathfrak p}$-lattice in the local rational Tate module.
 \end{mainthm}
 
-\begin{mainthm}[Common simple subquotients]
+\begin{mainthm}
 Given positive integers $g_1,g_2,d$, there is a $P$ such that for
 $[F:\Q]\le d$, abelian varieties $X_i/F$ of dimensions at most $g_i$
 and $p>P$, a common nonzero simple $\F_p[G_F]$-subquotient of
@@ -99,16 +91,16 @@ In particular two elliptic curves with isomorphic $p$-torsion are
 then $F$-isogenous. Neither theorem gives a small numerical cutoff.
 For an explicit bound we instead use a feature of pure powers.
 Call integers $e_i\ge2$ hyperbolic if $\sum_i1/e_i<1$, and set
-$\tow_0(t)=t$, $\tow_{j+1}(t)=2^{\tow_j(t)}$.
+$\tow_0(t):=t$, $\tow_{j+1}(t):=2^{\tow_j(t)}$.
 
-\begin{mainthm}[Length two]
+\begin{mainthm}
 Let $U_1+U_2=U_3$ be coprime positive integers and $(e_i)$ hyperbolic.
 If $U_i=X_i^{e_i}$ with positive integral $X_i$, then
 $U_3\le\tow_4(500\,000\,007)$. The same holds if each positive prime
 valuation of $U_i$ is merely required to be at least $e_i$.
 \end{mainthm}
 
-\begin{mainthm}[Uniform counting]
+\begin{mainthm}
 There are computable absolute constants $D_4,D_7$. Fix arbitrary
 positive integers $a,b,c$. Count distinct ordered triples of terms in
 \[
@@ -132,15 +124,15 @@ We call a signature excluded if no signed sum of the three powers of
 nonzero integers with overall gcd one vanishes. The signs are
 independent. Exclusion passes to positive multiples in each slot.
 
-\begin{mainthm}[A modular asymptotic result]
+\begin{mainthm}
 There is an absolute $P$ such that for all primes $p>P$ the equation
 $x^4+y^5=z^p$ has no primitive integer solution with $xyz\ne0$.
 \end{mainthm}
-\begin{mainthm}[The seventeenth power]
+\begin{mainthm}
 Every primitive integer solution of $x^3+y^4=z^{17}$ has $xyz=0$.
 Thus $(3r,4m,17k)$ is excluded for all integers $r,m,k\ge1$.
 \end{mainthm}
-\begin{mainthm}[Halving and fifth powers]
+\begin{mainthm}
 For each prime $p=2g+1\ge7$ put $\lambda^p=2$.
 On $5Y^2=4X^p+1$ take the points in the dyadic disc of $(1,1)$
 with $X=1\pm4$. The unique local halves of their Abel differences
@@ -149,11 +141,11 @@ from $(1,1)$ have the same descent class, represented by
  1+2\sum_{\substack{1\le j\le g\\v_2(j)\ {\rm even}}}\lambda^{2j}
  \quad\text{in }\Q_2(\lambda)^\times/\Q_2(\lambda)^{\times2}.
 \]
-This is \cite[Conjecture 8.6]{Stoll}. For every prime $7\le p\le59$,
+This proves \cite[Conjecture 8.6]{Stoll}. For every prime $7\le p\le59$,
 $a^5+b^5=c^p$ has no primitive nonzero integral solution.
 The signatures $(7,7,5)$ and $(7,7,11)$ are also excluded.
 \end{mainthm}
-\begin{mainthm}[A valuation obstruction]
+\begin{mainthm}
 For every prime $p\equiv13\pmod{24}$ a primitive solution of
 $x^3+y^4=z^p$ with $xyz\ne0$ satisfies
 \[
@@ -218,8 +210,45 @@ $-3$ is a square. The fourteen primes in the third row include Stoll's range thr
 $53$ and the additional prime $59$. Eriksson
 \cite{Eriksson} explicitly treats the seventeenth-power family.
 Jaswal's claims \cite{Jaswal} overlap both that family and the
-higher powers at $13$. We make no priority claim. In particular,
-Theorem VIII does not settle $(3,4,13)$.
+higher powers at $13$. Theorem VIII leaves two branches open for
+$(3,4,13)$.
+
+\subsection{Lean formalisation}
+Sections~2--10 are paper proofs supported by deterministic Python and
+PARI/GP certificates (Appendix~A). The algebraic, combinatorial,
+arithmetic, and outward-rounded rational cores of Sections~11--17 are
+formalised in Lean~\texttt{v4.36.0} using \texttt{mathlib} revision
+\texttt{fc4f59e577fe} across 18 modules (\texttt{lean/BealWave14A/}
+and \texttt{lean/BealWave14B/}, 72 exported theorems). Both libraries
+build cleanly, and none of the 72 exported theorems depends on
+\texttt{sorryAx}, \texttt{Lean.ofReduceBool}, or custom axioms: every
+\texttt{\#print axioms} output lies strictly within
+$\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$.
+The unconditional cores---including the full characteristic-$p$
+carry-interpolation basepoint-freeness theorem, symbolic tower-folding
+and six-variable encoding bounds, invariant-line orbifold hyperbolicity,
+four-cusp $\Q(\sqrt{5})$ rational identities, Thue--Morse parity and
+telescoping Artin tail, and all $6\times 28=168$ Bernstein positivity
+certificates---require no external interfaces. The conditional assembly
+theorems in Sections~\ref{sec:w14a-lean} and~\ref{sec:w14b-lean} accept
+the twelve unformalised analytic or arithmetic-geometric inputs below as
+explicit typed \texttt{Prop} hypotheses, whose proofs remain on paper in
+Sections~11--17:
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Library & Typed \texttt{Prop} interface in \texttt{CommunityInterfaces.lean}\\
+\midrule
+\texttt{BealWave14A} & \texttt{EVCoreHeightWithoutEliminationProp}, \texttt{SelbergPrimeFourthMomentProp},\\
+& \texttt{PastenSimplexDeterminantProp}, \texttt{PastenTwoBaseSUnitHeightProp},\\
+& \texttt{ERHEffectiveShimuraProductProp}, \texttt{CMJacobianLocalToGlobalKummerProp}\\
+\addlinespace
+\texttt{BealWave14B} & \texttt{KhareThorneCofiniteModularityLadder}, \texttt{DarmonBigImageAndFreyMazurElimination},\\
+& \texttt{FourCuspQSqrt5LegendreElimination}, \texttt{Aurifeuillean2AdicSteinbergReciprocity},\\
+& \texttt{ThueMorseArtinPrimeDensity}, \texttt{GrossZagierKolyvaginJnsRankBridge}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \section{Uniform counting on Siegel moduli spaces}
 
@@ -2004,7 +2033,7 @@ square determinants. Hence the square class of
 $h=\log_{e_{13}(P_W,Q_W)}e_{13}(P,Q)$ is intrinsic.
 
 Here is the precise replay rule for the basis-dependent integers.
-In GP 2.15.4 set \texttt{setrand(20261213)} once. For each $q$ in
+In PARI/GP set \texttt{setrand(20261213)} once. For each $q$ in
 order use \texttt{ffgen} on \texttt{ffinit} of degree
 $n=13\operatorname{ord}(\lambda)$ over $\F_q$.
 Process the reference once before its candidates in table order.
@@ -2182,6 +2211,10 @@ $(3,5,7)$ in \cite{Chocian} do not certify the respective Selmer
 and Chabauty computations or the upstream field classifications.
 
 
+\input{part_wave14a}
+
+\input{part_wave14b}
+
 \appendix
 \section{Deterministic verification ledger}
 
@@ -2192,7 +2225,7 @@ From the tool directory the replay command is
 The combined program requires assertions, Python 3, NumPy, SymPy,
 PARI/GP and the elliptic curve database. It rejects optimized Python,
 orders the output of the parallel prime calculations and uses fixed
-seeds. It caps the worker pool at 64. The underlying two-part
+seeds. The underlying two-part
 calculation was recorded on 13 December 2026 using Python~3,
 NumPy, SymPy, PARI/GP and \texttt{pari-elldata}. The combined
 log records successful completion of both parts. The SHA-256 digests
@@ -2252,11 +2285,10 @@ comparisons for the two uncertified preprints.
 These finite computations neither construct the exceptional sets
 of Section 2 nor evaluate the asymptotic cutoffs. The class number
 at 59 and the seventh-power rank bounds are published inputs.
-The records do not constitute a formal verification of this paper.
-
-\input{part_wave14a}
-
-\input{part_wave14b}
+Sections~2--10 rest on the paper proofs and these deterministic
+certificates, while the Lean~4.36.0 formalisation of the cores of
+Sections~11--17 is detailed in Sections~\ref{sec:w14a-lean}
+and~\ref{sec:w14b-lean}.
 
 \begin{thebibliography}{99}
 \bibitem{Abr} D. Abramovich, \emph{A high fibered power of a family of

@@ -9,7 +9,7 @@ The following refinement of Theorem III concerns pure powers.
 In each row we count the union of occupied ranges over all admissible
 signatures in that row.
 
-\begin{mainthm}[Tower collapse]
+\begin{mainthm}
 With the row parameters specified below, $H<(900X+3\log X)e^{399X}$.
 The entries in the last two columns are strict upper bounds.
 \[
@@ -37,7 +37,7 @@ dividing over $\Z$ first. For integers $d_i\ge2$ put
 $(A,B',C)=(p-\lceil p/d_i\rceil)_{i=1}^3$,
 $D=A+B'+C-2p$ and $r=\lfloor D/2\rfloor$.
 
-\begin{lemma}[Carry interpolation]
+\begin{lemma}
 If $D\ge2$, the following system of weight $3p-r$ and positive-slot
 degree at most $R_0=1$ has no geometric base point over
 $\PP^1\setminus\{0,-1,\infty\}$:
@@ -508,7 +508,7 @@ of the other two terms. Both signed parts of $E$ have logarithmic
 weight at most $H$. For positive integral box counts $b_l$ put
 $B_{\rm box}=\prod b_l$, $\Delta=\sum(\log g_l)/b_l$.
 
-\begin{mainthm}[Explicit zero-tower bound]
+\begin{mainthm}
 For $T\ge10^{16}$ take $m$ maximal with $16(m+1)^22^m\le T$,
 so $m\ge36$, and put $G=32T/(m+1)$. If
 \[
@@ -866,7 +866,7 @@ Define
  k_p=\lfloor(e_p-1)/5\rfloor,\quad
  M=\prod_{\substack{p\mid abc\\p>7}}p^{k_p},\quad L=K(J[M]).
 \]
-\begin{mainthm}[Unramified quotient]
+\begin{mainthm}
 Choose $[M]Q=P$ and put $L'=L(Q)$. For $M>1$ let $m_P$ be the
 content of $P$ in the free Mordell--Weil lattice and
 $N_*=M/\gcd(M,m_P)$. For $M=1$ set $N_*=1$. Then
@@ -1098,7 +1098,7 @@ number. An upper bound at this scale for the specified isotypic
 quotient remains a Type B problem. A total class number estimate
 at discriminant scale does not supply it.
 
-\section{Lean 4.36.0 verification and deterministic replay}
+\section{Lean 4.36.0 verification and deterministic replay}\label{sec:w14a-lean}
 
 \subsection{Scope of the formal results}
 The modules under \texttt{lean/BealWave14A/} use Lean 4.36.0.
@@ -1130,7 +1130,7 @@ properties. Its identification with $K(J[M])$ is made in the proof
 above.
 
 \subsection{Community interfaces}
-Each standalone task in \texttt{community\_tasks/} uses only
+Each standalone task in \texttt{community\_tasks/wave14a/} uses only
 \texttt{import Mathlib}, has no \texttt{open} declaration and carries
 \texttt{points\_base = 480}. Prefix the left column by
 \texttt{L\_beal\_} and append \texttt{.lean}. Append \texttt{Prop}
@@ -1175,11 +1175,5 @@ including zero carry at $(3,1)$ modulo 13, and four saturated
 Sylvester computations in characteristics $5,7,7,11$.
 It also checks the determinant constants and A5 threshold, the
 Frobenius computations at $11,31,41$, the two finite logarithm
-images and sample floor identities. 
-
-% Suggested bibliography additions for main.tex
-% Existing keys for the inline sources: \cite{ABC}, \cite{EV}, \cite{ERH}.
-% H. Pasten, A bound related to the abc conjecture, arXiv:2612.02284v1.
-% H. Pasten, J. Number Theory (2024), arXiv:1705.09251v4, Thm. 16.7.
-% K. Gyory, Publ. Math. Debrecen (2019), Theorem A, paper 2308.
+images and sample floor identities.
 

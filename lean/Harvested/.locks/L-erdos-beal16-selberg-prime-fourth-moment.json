@@ -1,0 +1,13 @@
+{
+  "files": {
+    "Conjectures/Erdos/Beal16SelbergPrimeFourthMoment.lean": "4836b067b80c9888f39db67913bbb4ce50dfdb641a47d98bc9664e1808e14ac4",
+    "Conjectures/Goldbach/CentralSieveUpper.lean": "7487dad329408522551ae4636d32541bd303fd9a9173f28946ac58ffd3c28f06"
+  },
+  "harvested_at": "2026-12-17T14:23:08Z",
+  "module": "Conjectures.Erdos.Beal16SelbergPrimeFourthMoment",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs, Manuscript 16 (Dec 2026), Wave 14A Front 2 §2.1 eq. (6) & BealWave14A.SelbergPrimeFourthMomentProp",
+  "task_id": "L-erdos-beal16-selberg-prime-fourth-moment",
+  "upstream_commit": "9eb8e9b6862a9eb0ebcbfc3eee5f97513ef2cc71"
+}

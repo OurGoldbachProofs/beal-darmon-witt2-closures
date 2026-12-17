@@ -1,0 +1,21 @@
+import BealWave14A.Community.HarvestedBundle
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option Elab.async false
+
+#print axioms Conjectures.Erdos.Beal16SelbergPrimeFourthMoment
+#print axioms Conjectures.Erdos.Beal16PastenSimplexDeterminant
+#print axioms Conjectures.Erdos.Beal16EvDiscrepancySplitAndJetTranslationCore
+#print axioms Conjectures.Erdos.Beal16DarmonCartanLagrangiansAndLocalDenominatorExclusion
+#print axioms Conjectures.Erdos.Beal16RigidUnipotentPairDicksonCoverAnd2adicQ8
+#print axioms Conjectures.Erdos.Beal16PastenManinGraphPropagationAndCyclicDivisorAvg
+
+#print axioms BealWave14A.harvested_selberg_prime_fourth_moment
+#print axioms BealWave14A.harvested_pasten_simplex_determinant
+#print axioms BealWave14A.pasten_zero_tower_master_bound_harvested
+#print axioms BealWave14A.main_pasten_zero_tower_two_base_harvested
+#print axioms BealWave14A.Community.CommunityHarvestBundle.ofTasks
+#print axioms BealWave14A.Community.harvestedCommunityBundle
+#print axioms BealWave14A.Community.glue_selberg_prime_fourth_moment
+#print axioms BealWave14A.Community.glue_pasten_simplex_determinant

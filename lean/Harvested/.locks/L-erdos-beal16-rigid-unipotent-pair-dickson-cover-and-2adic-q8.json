@@ -1,0 +1,12 @@
+{
+  "files": {
+    "Conjectures/Erdos/Beal16RigidUnipotentPairDicksonCoverAnd2adicQ8.lean": "48ef23f10b224ecb83085757933dd85927e69af1af0c0cb80ec2f3460637355a"
+  },
+  "harvested_at": "2026-12-17T14:23:08Z",
+  "module": "Conjectures.Erdos.Beal16RigidUnipotentPairDicksonCoverAnd2adicQ8",
+  "needs_shim": false,
+  "schema_version": 2,
+  "source": "OurGoldbachProofs, Uniform residual images, length-two Witt vectors and generalized Fermat equations (Manuscript 16, Dec 2026), Theorem II §4.3, Theorem V §§7.1 & 7.3, and Wave 14B Lemma 15.1 (part_wave14b.tex Lemma 1.1)",
+  "task_id": "L-erdos-beal16-rigid-unipotent-pair-dickson-cover-and-2adic-q8",
+  "upstream_commit": "9eb8e9b6862a9eb0ebcbfc3eee5f97513ef2cc71"
+}
